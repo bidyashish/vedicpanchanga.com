@@ -593,8 +593,8 @@ const es: Record<string, string> = {
   heat_period_night: "Noche (del atardecer al amanecer)",
   heat_fav_title: "Horarios favorables",
   heat_fav_sub:
-    "Tramos de 30 minutos o más calificados como auspiciosos o mejor, por Lagna ascendente",
-  heat_fav_none: "No hay ningún tramo favorable de 30 minutos o más en este día",
+    "Buen momento = todo el día menos las ventanas inauspiciosas, los Tyajyam a evitar y los evitables especiales. Tramos continuos de 30 minutos o más, por Lagna ascendente y Nakshatra, ordenados según sus indicadores favorables",
+  heat_fav_none: "No hay ningún buen momento de 30 minutos o más en este día",
   heat_tap_hint: "Toca un bloque para ver qué afecta a esa hora.",
   heat_no_events: "Sin tiempos especiales - bloque ordinario.",
   heat_favourable: "Favorable",
@@ -625,6 +625,12 @@ const es: Record<string, string> = {
   heat_ev_ashubha_hora: "Hora maléfica",
   heat_lagna: "Lagna",
   heat_result: "Resultado",
+  heat_grp_panchang: "Panchangam y Lagna",
+  heat_grp_auspicious: "Ventanas auspiciosas",
+  heat_grp_inauspicious: "Ventanas inauspiciosas",
+  heat_grp_tyajyam: "Tyajyam a evitar",
+  heat_grp_special: "Evitables especiales",
+  heat_ev_yoga_tyajyam: "Yoga Tyajyam",
   heat_timeline_title: "Cronología detallada",
   heat_table_title: "Bloque a bloque",
   heat_rules:

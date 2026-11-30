@@ -3,30 +3,33 @@ import { useI18n } from "@/i18n";
 import { useAstro } from "@/i18n/astro";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { FavourableTimingsList } from "@/components/panchang/FavourableTimings";
+import { useEventName } from "@/components/panchang/heatEventName";
 import { formatHour, formatTime, hoursToHM } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import {
   buildHeatmap,
   CATEGORIES,
+  GROUP_ROWS,
   type HeatCategory,
   type HeatEvent,
   type HeatHit,
   type HeatKind,
-  type HeatNameKind,
   type HeatRun,
   type HeatStrip,
   type LagnaSpan,
+  type LimbSpan,
 } from "@/lib/auspiciousHeatmap";
 import type { PanchangData } from "@/types/api";
 
 // Auspicious Time Planner for one panchang day (github issue #92).
 //
-//   period toggle + favourable timings (30 min or more, per Lagna)
+//   period toggle + favourable timings (Good Time by exclusion, ranked)
 //   5-minute strip with an hour axis (drawn as merged runs, so the DOM stays
 //   small; tapping a run selects it)
 //   per-category totals (doubles as the legend)
 //   detail card for the tapped run
-//   timeline: one row per window type, Lagna on top
+//   timeline: one row per window type, in five groups (Panchangam & Lagna,
+//   Auspicious, Inauspicious, Tyajyam Avoidables, Special Avoidables)
 //   run-by-run table with verdict and recommendation
 //
 // All of it is derived client-side by lib/auspiciousHeatmap.ts.
@@ -70,45 +73,11 @@ const KIND_COLOR: Record<HeatKind, string> = {
 // Bars narrower than this (% of the strip) get no inline text.
 const MIN_LABEL_PCT = 3.5;
 
-const KIND_RANK: Record<HeatKind, number> = { block: 0, avoid: 1, major: 2, minor: 3, soft: 4 };
-
 const isFavourable = (h: { kind: HeatKind }) => h.kind === "major" || h.kind === "minor";
 
 const tint = (color: string, pct: number) => `color-mix(in oklab, ${color} ${pct}%, transparent)`;
 
 const iso = (ms: number) => new Date(ms).toISOString();
-
-// Localize an event's backend name by its kind (planet, nakshatra, dosha
-// code, ...). Returns undefined when the event carries no name.
-function useEventName() {
-  const { t } = useI18n();
-  const a = useAstro();
-  return (e: { name?: string; nameKind?: HeatNameKind }): string | undefined => {
-    if (!e.name) return undefined;
-    switch (e.nameKind) {
-      case "planet":
-        return a.planet(e.name);
-      case "gowri":
-        return a.gowri(e.name);
-      case "nakshatra":
-        return a.nakshatra(e.name);
-      case "tithi":
-        return a.tithi(e.name);
-      case "karana":
-        return a.karana(e.name);
-      case "yoga":
-        return a.yoga(e.name);
-      case "yogam":
-        return a.yogam(e.name);
-      case "sign":
-        return a.sign(e.name);
-      case "dosha":
-        return t(`dosha_${e.name}`);
-      default:
-        return e.name;
-    }
-  };
-}
 
 const pctOf = (t: number, startMs: number, endMs: number) =>
   ((t - startMs) / (endMs - startMs)) * 100;
@@ -310,7 +279,7 @@ function SlotDetail({ slot, tz }: { slot: HeatRun; tz?: string }) {
   );
 }
 
-// ---- Timeline (one row per window type) ----
+// ---- Timeline (one row per window type, in five groups) ----
 
 interface Bar {
   startMs: number;
@@ -322,13 +291,36 @@ interface Row {
   id: string;
   label: string;
   color: string;
+  // Lagna and the running limbs are drawn as outlined, uncoloured bars.
+  plain?: boolean;
   bars: Bar[];
 }
+
+interface RowGroup {
+  id: string;
+  label: string;
+  rows: Row[];
+}
+
+const LIMB_ROWS: { limb: LimbSpan["limb"]; labelKey: string }[] = [
+  { limb: "tithi", labelKey: "limb_tithi" },
+  { limb: "nakshatra", labelKey: "limb_nakshatra" },
+  { limb: "yoga", labelKey: "limb_yoga" },
+  { limb: "karana", labelKey: "limb_karana" },
+];
+
+const EVENT_GROUPS: { id: keyof typeof GROUP_ROWS; labelKey: string }[] = [
+  { id: "auspicious", labelKey: "heat_grp_auspicious" },
+  { id: "inauspicious", labelKey: "heat_grp_inauspicious" },
+  { id: "tyajyam", labelKey: "heat_grp_tyajyam" },
+  { id: "special", labelKey: "heat_grp_special" },
+];
 
 function Timeline({
   strip,
   events,
   lagnas,
+  limbs,
   tz,
   selected,
   onSelectTime,
@@ -336,6 +328,7 @@ function Timeline({
   strip: HeatStrip;
   events: HeatEvent[];
   lagnas: LagnaSpan[];
+  limbs: LimbSpan[];
   tz?: string;
   selected: HeatRun | null;
   onSelectTime: (ms: number) => void;
@@ -346,46 +339,74 @@ function Timeline({
   const { startMs, endMs } = strip;
   const ticks = useMemo(() => hourTicks(startMs, endMs, tz), [startMs, endMs, tz]);
 
-  const rows = useMemo<Row[]>(() => {
+  const groups = useMemo<RowGroup[]>(() => {
     const inRange = (e: { startMs: number; endMs: number }) =>
       e.startMs < endMs && e.endMs > startMs;
     // Bar text shows the part visible in this strip; the tooltip has the full span.
     const range = (e: { startMs: number; endMs: number }) =>
       `${formatTime(iso(Math.max(e.startMs, startMs)), tz)} - ${formatTime(iso(Math.min(e.endMs, endMs)), tz)}`;
-    const out: Row[] = [];
+    const out: RowGroup[] = [];
+
+    // 1. Panchangam & Lagna: the rising sign and the four running limbs.
+    const limbName: Record<LimbSpan["limb"], (n: string) => string> = {
+      tithi: a.tithi,
+      nakshatra: a.nakshatra,
+      yoga: a.yoga,
+      karana: a.karana,
+    };
+    const panchang: Row[] = [];
     const lagnaBars = lagnas.filter(inRange).map((l) => ({
       startMs: l.startMs,
       endMs: l.endMs,
       text: a.sign(l.rashi),
     }));
     if (lagnaBars.length)
-      out.push({ id: "lagna", label: t("heat_lagna"), color: "var(--ink)", bars: lagnaBars });
+      panchang.push({
+        id: "lagna",
+        label: t("heat_lagna"),
+        color: "var(--ink)",
+        plain: true,
+        bars: lagnaBars,
+      });
+    for (const { limb, labelKey } of LIMB_ROWS) {
+      const bars = limbs
+        .filter((l) => l.limb === limb && inRange(l))
+        .map((l) => ({ startMs: l.startMs, endMs: l.endMs, text: limbName[limb](l.name) }));
+      if (bars.length)
+        panchang.push({ id: limb, label: t(labelKey), color: "var(--ink)", plain: true, bars });
+    }
+    if (panchang.length)
+      out.push({ id: "panchang", label: t("heat_grp_panchang"), rows: panchang });
 
+    // 2-5. Window rows, in the fixed order of GROUP_ROWS.
     const byId = new Map<string, HeatEvent[]>();
     for (const e of events) {
-      if (!inRange(e)) continue;
+      if (e.group === "limb" || !inRange(e)) continue;
       const list = byId.get(e.id);
       if (list) list.push(e);
       else byId.set(e.id, [e]);
     }
-    const groups = [...byId.values()].sort(
-      (x, y) => KIND_RANK[x[0].kind] - KIND_RANK[y[0].kind] || x[0].startMs - y[0].startMs,
-    );
-    for (const list of groups) {
-      const first = list[0];
-      out.push({
-        id: first.id,
-        label: t(first.labelKey),
-        color: KIND_COLOR[first.kind],
-        bars: list.map((e) => ({
-          startMs: e.startMs,
-          endMs: e.endMs,
-          text: nameOf(e) ?? range(e),
-        })),
-      });
+    for (const g of EVENT_GROUPS) {
+      const rows: Row[] = [];
+      for (const id of GROUP_ROWS[g.id]) {
+        const list = byId.get(id);
+        if (!list) continue;
+        const first = list[0];
+        rows.push({
+          id,
+          label: t(first.labelKey),
+          color: KIND_COLOR[first.kind],
+          bars: list.map((e) => ({
+            startMs: e.startMs,
+            endMs: e.endMs,
+            text: nameOf(e) ?? range(e),
+          })),
+        });
+      }
+      if (rows.length) out.push({ id: g.id, label: t(g.labelKey), rows });
     }
     return out;
-  }, [events, lagnas, startMs, endMs, tz, t, a, nameOf]);
+  }, [events, lagnas, limbs, startMs, endMs, tz, t, a, nameOf]);
 
   return (
     <div className="overflow-x-auto" data-testid="heat-timeline">
@@ -396,65 +417,75 @@ function Timeline({
             <HourAxis ticks={ticks} startMs={startMs} endMs={endMs} tz={tz} />
           </div>
         </div>
-        {rows.map((row) => (
-          <div key={row.id} className="flex items-stretch border-t border-parchment-200">
+        {groups.map((group) => (
+          <div key={group.id} role="group" aria-label={group.label}>
             <div
-              className="w-28 sm:w-36 shrink-0 py-1.5 pe-2 text-mini font-medium truncate"
-              style={{ color: row.color }}
-              title={row.label}
+              className="table-head border-t border-parchment-200 bg-parchment-100 px-2 py-1"
+              data-testid={`heat-group-${group.id}`}
             >
-              {row.label}
+              {group.label}
             </div>
-            <div className="relative flex-1 min-w-0 h-8">
-              {ticks.map((tk) => (
-                <span
-                  key={tk}
-                  className="absolute top-0 bottom-0 w-px bg-parchment-200/70"
-                  style={{ left: `${pctOf(tk, startMs, endMs)}%` }}
-                  aria-hidden="true"
-                />
-              ))}
-              {selected && (
-                <span
-                  className="absolute top-0 bottom-0 pointer-events-none"
-                  style={{
-                    left: `${pctOf(selected.startMs, startMs, endMs)}%`,
-                    width: `${pctOf(selected.endMs, startMs, endMs) - pctOf(selected.startMs, startMs, endMs)}%`,
-                    backgroundColor: "color-mix(in oklab, var(--ink) 14%, transparent)",
-                  }}
-                  aria-hidden="true"
-                />
-              )}
-              {row.bars.map((bar) => {
-                const s = Math.max(bar.startMs, startMs);
-                const e = Math.min(bar.endMs, endMs);
-                const left = pctOf(s, startMs, endMs);
-                const width = pctOf(e, startMs, endMs) - left;
-                const full = `${formatTime(iso(bar.startMs), tz)} - ${formatTime(iso(bar.endMs), tz)}`;
-                const title = `${row.label}: ${bar.text === full ? full : `${bar.text} (${full})`}`;
-                return (
-                  <button
-                    key={bar.startMs}
-                    type="button"
-                    title={title}
-                    aria-label={title}
-                    onClick={() => onSelectTime(s)}
-                    className="absolute top-1.5 bottom-1.5 rounded-[3px] px-1 text-[10px] leading-none truncate text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-saffron"
-                    style={{
-                      left: `${left}%`,
-                      width: `${width}%`,
-                      backgroundColor:
-                        row.id === "lagna" ? "var(--color-parchment-100)" : tint(row.color, 18),
-                      color: row.color,
-                      border:
-                        row.id === "lagna" ? "1px solid var(--color-parchment-200)" : undefined,
-                    }}
-                  >
-                    {width >= MIN_LABEL_PCT ? bar.text : ""}
-                  </button>
-                );
-              })}
-            </div>
+            {group.rows.map((row) => (
+              <div key={row.id} className="flex items-stretch border-t border-parchment-200">
+                <div
+                  className="w-28 sm:w-36 shrink-0 py-1.5 pe-2 text-mini font-medium truncate"
+                  style={{ color: row.color }}
+                  title={row.label}
+                >
+                  {row.label}
+                </div>
+                <div className="relative flex-1 min-w-0 h-8">
+                  {ticks.map((tk) => (
+                    <span
+                      key={tk}
+                      className="absolute top-0 bottom-0 w-px bg-parchment-200/70"
+                      style={{ left: `${pctOf(tk, startMs, endMs)}%` }}
+                      aria-hidden="true"
+                    />
+                  ))}
+                  {selected && (
+                    <span
+                      className="absolute top-0 bottom-0 pointer-events-none"
+                      style={{
+                        left: `${pctOf(selected.startMs, startMs, endMs)}%`,
+                        width: `${pctOf(selected.endMs, startMs, endMs) - pctOf(selected.startMs, startMs, endMs)}%`,
+                        backgroundColor: "color-mix(in oklab, var(--ink) 14%, transparent)",
+                      }}
+                      aria-hidden="true"
+                    />
+                  )}
+                  {row.bars.map((bar) => {
+                    const s = Math.max(bar.startMs, startMs);
+                    const e = Math.min(bar.endMs, endMs);
+                    const left = pctOf(s, startMs, endMs);
+                    const width = pctOf(e, startMs, endMs) - left;
+                    const full = `${formatTime(iso(bar.startMs), tz)} - ${formatTime(iso(bar.endMs), tz)}`;
+                    const title = `${row.label}: ${bar.text === full ? full : `${bar.text} (${full})`}`;
+                    return (
+                      <button
+                        key={bar.startMs}
+                        type="button"
+                        title={title}
+                        aria-label={title}
+                        onClick={() => onSelectTime(s)}
+                        className="absolute top-1.5 bottom-1.5 rounded-[3px] px-1 text-[10px] leading-none truncate text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-saffron"
+                        style={{
+                          left: `${left}%`,
+                          width: `${width}%`,
+                          backgroundColor: row.plain
+                            ? "var(--color-parchment-100)"
+                            : tint(row.color, 18),
+                          color: row.color,
+                          border: row.plain ? "1px solid var(--color-parchment-200)" : undefined,
+                        }}
+                      >
+                        {width >= MIN_LABEL_PCT ? bar.text : ""}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
           </div>
         ))}
       </div>
@@ -635,6 +666,7 @@ export function AuspiciousHeatmap({ data, tz }: { data: PanchangData; tz?: strin
           strip={strip}
           events={model.events}
           lagnas={model.lagnas}
+          limbs={model.limbs}
           tz={tz}
           selected={selected}
           onSelectTime={selectTime}

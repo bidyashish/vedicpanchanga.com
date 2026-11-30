@@ -594,8 +594,8 @@ const de: Record<string, string> = {
   heat_period_night: "Nacht (Sonnenuntergang bis Sonnenaufgang)",
   heat_fav_title: "Günstige Zeiten",
   heat_fav_sub:
-    "Abschnitte von 30 Minuten oder mehr, die günstig oder besser bewertet sind, nach aufgehendem Lagna",
-  heat_fav_none: "An diesem Tag gibt es keinen günstigen Abschnitt von 30 Minuten oder mehr",
+    "Gute Zeit = der ganze Tag abzüglich der ungünstigen Zeitfenster, der Tyajyam-Meidezeiten und der besonderen Meidezeiten. Durchgehende Abschnitte ab 30 Minuten, nach aufsteigendem Lagna und Nakshatra, geordnet nach ihren günstigen Merkmalen",
+  heat_fav_none: "An diesem Tag gibt es keine gute Zeit von 30 Minuten oder mehr",
   heat_tap_hint: "Tippe auf einen Block, um zu sehen, was diese Zeit beeinflusst.",
   heat_no_events: "Keine besonderen Zeiten - gewöhnlicher Block.",
   heat_favourable: "Günstig",
@@ -626,6 +626,12 @@ const de: Record<string, string> = {
   heat_ev_ashubha_hora: "Ungünstige Hora",
   heat_lagna: "Lagna",
   heat_result: "Ergebnis",
+  heat_grp_panchang: "Panchangam und Lagna",
+  heat_grp_auspicious: "Günstige Zeitfenster",
+  heat_grp_inauspicious: "Ungünstige Zeitfenster",
+  heat_grp_tyajyam: "Tyajyam-Meidezeiten",
+  heat_grp_special: "Besondere Meidezeiten",
+  heat_ev_yoga_tyajyam: "Yoga-Tyajyam",
   heat_timeline_title: "Detaillierte Zeitleiste",
   heat_table_title: "Block für Block",
   heat_rules:

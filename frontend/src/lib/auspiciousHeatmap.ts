@@ -27,9 +27,18 @@
 // Weights only matter inside step 3 and for ordering; they are named
 // constants so they are easy to tune.
 //
-// On top of the strips, favourableWindows() lists every span of at least
-// MIN_FAVOURABLE_MINUTES graded Favourable or better, split by the rising
-// Lagna - the "Favourable timings" list the Muhurta page reuses.
+// Every window also belongs to one timeline group (issue #92 follow-up):
+// Auspicious Windows, Inauspicious Windows, Tyajyam Avoidables or Special
+// Avoidables (the running limbs form the Panchangam & Lagna group).
+//
+// On top of the strips, goodTimeWindows() builds the "Favourable timings"
+// list the Muhurta page reuses, by exclusion only:
+//
+//   Good Time = All Day - Inauspicious Windows - Tyajyam Avoidables
+//               - Special Avoidables
+//
+// worked on the exact window timestamps (not on the 5-minute blocks). The
+// favourable windows never decide eligibility; they only rank the result.
 
 import type { LabelledSegment, PanchangData } from "@/types/api";
 
@@ -47,6 +56,59 @@ export type HeatCategory =
 //   major - favourable muhurta / yoga window.
 //   minor - favourable but weak (benefic Hora, favourable Gowri, ...).
 export type HeatKind = "block" | "avoid" | "major" | "minor" | "soft";
+
+// Timeline group of a window (issue #92 follow-up). "limb" is the quality of
+// a running Nakshatra / Tithi / Karana / Yoga; the timeline draws the full
+// limb sequences in its Panchangam & Lagna group instead.
+export type HeatGroup = "auspicious" | "inauspicious" | "tyajyam" | "special" | "limb";
+
+// Display order of the groups' rows. Anything missing here is a limb.
+// Varjyam and Bhadra sit with the Inauspicious Windows, the Dosha periods
+// with the Special Avoidables.
+export const GROUP_ROWS: Record<Exclude<HeatGroup, "limb">, string[]> = {
+  auspicious: [
+    "nalla_neram",
+    "amrit_kalam",
+    "abhijit",
+    "vijay_muhurta",
+    "godhuli",
+    "brahma_muhurta",
+    "sarvartha",
+    "amrita_yoga",
+    "ravi_yoga",
+    "amritadi",
+    "gowri_shubha",
+    "shubha_hora",
+  ],
+  inauspicious: [
+    "rahu_kalam",
+    "yamaganda",
+    "gulika",
+    "durmuhurtam",
+    "varjyam",
+    "bhadra",
+    "ashubha_hora",
+    "gowri_ashubha",
+  ],
+  tyajyam: [
+    "tyajyam_lagna",
+    "tyajyam_nakshatra",
+    "tyajyam_tithi",
+    "tyajyam_vara",
+    "tyajyam_yoga",
+    "tyajyam_karana",
+  ],
+  special: ["tyajyam_tithi_lagna", "tyajyam_tamil_month", "tyajyam_dosha"],
+};
+
+const GROUP_OF = new Map<string, HeatGroup>(
+  (Object.keys(GROUP_ROWS) as Exclude<HeatGroup, "limb">[]).flatMap((g) =>
+    GROUP_ROWS[g].map((id): [string, HeatGroup] => [id, g]),
+  ),
+);
+
+// Groups whose windows are removed from the day to get Good Time.
+const EXCLUDED_GROUPS = new Set<HeatGroup>(["inauspicious", "tyajyam", "special"]);
 
 // How the UI localizes an event's `name` (planet via useAstro().planet, a
 // dosha code via t("dosha_<code>"), ...).
@@ -69,6 +131,7 @@ export interface HeatEvent {
   id: string;
   labelKey: string;
   kind: HeatKind;
+  group: HeatGroup;
   weight: number;
   startMs: number;
   endMs: number;
@@ -119,15 +182,32 @@ export interface HeatStrip {
   totals: Record<HeatCategory, number>;
 }
 
-// A contiguous span graded Favourable or better, split by rising Lagna.
+// A Good Time span: free of every Inauspicious Window, Tyajyam Avoidable and
+// Special Avoidable, with one rising Lagna and one Nakshatra throughout.
 export interface FavourableWindow {
   startMs: number;
   endMs: number;
   // Rashi name of the Lagna rising throughout; null when the payload has no
   // lagna data.
   lagna: string | null;
-  // "highly-auspicious" when every slot is Excellent, else "auspicious".
+  // Nakshatra running throughout; null when the payload has no sequence.
+  nakshatra: string | null;
+  // Time-weighted pooled score of the favourable indicators (ranking only).
+  score: number;
+  // 1 = best of the day.
+  rank: number;
+  // Rank band from the score: "highly-auspicious", "auspicious" or "neutral".
   category: HeatCategory;
+  // Favourable windows active inside the span, strongest first.
+  indicators: HeatHit[];
+}
+
+// One span of a running panchang limb, for the Panchangam & Lagna rows.
+export interface LimbSpan {
+  limb: "tithi" | "nakshatra" | "yoga" | "karana";
+  name: string;
+  startMs: number;
+  endMs: number;
 }
 
 export interface LagnaSpan {
@@ -139,11 +219,14 @@ export interface LagnaSpan {
 export interface HeatmapModel {
   day: HeatStrip | null;
   night: HeatStrip | null;
-  // Favourable spans of MIN_FAVOURABLE_MINUTES or more, in time order.
+  // Good Time spans (continuous windows of MIN_FAVOURABLE_MINUTES or more,
+  // cut where the Lagna or Nakshatra changes), best first.
   favourable: FavourableWindow[];
   // Every window that took part, for the timeline rows.
   events: HeatEvent[];
   lagnas: LagnaSpan[];
+  // Full Tithi / Nakshatra / Yoga / Karana sequences of the day.
+  limbs: LimbSpan[];
   // True when at least one slot carries an event - lets the UI hide the
   // whole card when there is nothing meaningful to show.
   hasSignal: boolean;
@@ -187,7 +270,8 @@ const INAUSPICIOUS_BELOW = -20;
 export const SLOT_MINUTES = 5;
 const SLOT_MS = SLOT_MINUTES * 60_000;
 
-// Shortest span worth listing under "Favourable timings".
+// Shortest continuous Good Time window worth listing under "Favourable
+// timings".
 export const MIN_FAVOURABLE_MINUTES = 30;
 
 // ---- Quality of the running panchang limbs (issue #48 tables) ----
@@ -330,7 +414,17 @@ function pushWindow(
   const a = ms(start);
   const b = ms(end);
   if (a === null || b === null || b <= a) return;
-  out.push({ id, labelKey, kind, weight, startMs: a, endMs: b, name, nameKind });
+  out.push({
+    id,
+    labelKey,
+    kind,
+    group: GROUP_OF.get(id) ?? "limb",
+    weight,
+    startMs: a,
+    endMs: b,
+    name,
+    nameKind,
+  });
 }
 
 // One event per limb span, graded by its class. Mixed limbs emit nothing.
@@ -571,7 +665,8 @@ function collectEvents(data: PanchangData): HeatEvent[] {
       ),
     );
     // Amritadi Yogam (weekday x nakshatra): Amrita lifts strongly, Siddha
-    // mildly, Marana weighs down and Prabalarishta caps at inauspicious.
+    // mildly, Marana weighs down and Prabalarishta caps at inauspicious. The
+    // two adverse yogams are the "Yoga Tyajyam" row of the Tyajyam group.
     (ty.amritadi_yogam ?? []).forEach((w) => {
       const y = w.yogam;
       if (y === "Amrita")
@@ -601,8 +696,8 @@ function collectEvents(data: PanchangData): HeatEvent[] {
       else if (y === "Marana")
         pushWindow(
           ev,
-          "amritadi",
-          "amritadi_title",
+          "tyajyam_yoga",
+          "heat_ev_yoga_tyajyam",
           "soft",
           W.amritadi_marana,
           w.start,
@@ -611,7 +706,17 @@ function collectEvents(data: PanchangData): HeatEvent[] {
           "yogam",
         );
       else if (y === "Prabalarishta")
-        pushWindow(ev, "amritadi", "amritadi_title", "avoid", W.avoid, w.start, w.end, y, "yogam");
+        pushWindow(
+          ev,
+          "tyajyam_yoga",
+          "heat_ev_yoga_tyajyam",
+          "avoid",
+          W.avoid,
+          w.start,
+          w.end,
+          y,
+          "yogam",
+        );
     });
   }
   (inaus.bhadra ?? []).forEach((w) =>
@@ -752,6 +857,28 @@ function collectLagnas(data: PanchangData): LagnaSpan[] {
   return out;
 }
 
+function collectLimbs(data: PanchangData): LimbSpan[] {
+  const out: LimbSpan[] = [];
+  const pan = data.panchang;
+  if (!pan) return out;
+  const add = (
+    limb: LimbSpan["limb"],
+    seq?: { name?: string; starts_at?: string; ends_at?: string }[],
+  ) => {
+    for (const x of seq ?? []) {
+      const a = ms(x.starts_at);
+      const b = ms(x.ends_at);
+      if (!x.name || a === null || b === null || b <= a) continue;
+      out.push({ limb, name: x.name, startMs: a, endMs: b });
+    }
+  };
+  add("tithi", pan.tithi_sequence);
+  add("nakshatra", pan.nakshatra_sequence);
+  add("yoga", pan.yoga_sequence);
+  add("karana", pan.karana_sequence);
+  return out;
+}
+
 export function lagnaAt(lagnas: LagnaSpan[], t: number): string | null {
   const hit = lagnas.find((l) => l.startMs <= t && t < l.endMs);
   return hit ? hit.rashi : null;
@@ -866,41 +993,106 @@ function buildStrip(
   return { period, startMs, endMs, slots, runs, totals };
 }
 
-// Every contiguous span of auspicious-or-better slots, split where the
-// rising Lagna changes, that lasts MIN_FAVOURABLE_MINUTES or more. Strips are
-// walked in order (day, then night) so a span across sunset stays whole.
-export function favourableWindows(strips: HeatStrip[]): FavourableWindow[] {
+const isIndicator = (e: { kind: HeatKind }) => e.kind === "major" || e.kind === "minor";
+
+// Good Time = All Day - Inauspicious Windows - Tyajyam Avoidables - Special
+// Avoidables (issue #92 follow-up), on the exact window timestamps:
+//
+//   1. clip the excluded windows to [startMs, endMs] and merge the overlaps;
+//   2. the gaps between them are the continuous Good Time windows - keep
+//      those of MIN_FAVOURABLE_MINUTES or more;
+//   3. cut each window where the rising Lagna or the Nakshatra changes, so
+//      every listed span names exactly one of each;
+//   4. rank the spans by their favourable indicators, sampled every
+//      SLOT_MINUTES: the time-weighted pooled score of the favourable windows
+//      and limb qualities. Eligibility never depends on this score.
+export function goodTimeWindows(
+  startMs: number,
+  endMs: number,
+  events: HeatEvent[],
+  lagnas: LagnaSpan[],
+  limbs: LimbSpan[],
+): FavourableWindow[] {
+  const excluded = events
+    .filter((e) => EXCLUDED_GROUPS.has(e.group) && e.startMs < endMs && e.endMs > startMs)
+    .map((e) => ({ a: Math.max(e.startMs, startMs), b: Math.min(e.endMs, endMs) }))
+    .sort((x, y) => x.a - y.a);
+  const merged: { a: number; b: number }[] = [];
+  for (const x of excluded) {
+    const last = merged[merged.length - 1];
+    if (last && x.a <= last.b) last.b = Math.max(last.b, x.b);
+    else merged.push({ ...x });
+  }
+
+  const free: { a: number; b: number }[] = [];
+  let cursor = startMs;
+  for (const x of merged) {
+    if (x.a > cursor) free.push({ a: cursor, b: x.a });
+    cursor = Math.max(cursor, x.b);
+  }
+  if (cursor < endMs) free.push({ a: cursor, b: endMs });
+
+  const naks = limbs.filter((l) => l.limb === "nakshatra");
+  const nakAt = (t: number) => naks.find((n) => n.startMs <= t && t < n.endMs)?.name ?? null;
+  // Cut at span starts only: consecutive Lagna spans can be a second apart,
+  // and cutting at both ends would leave one-second slivers.
+  const cuts = [...lagnas, ...naks].map((x) => x.startMs);
+  const rest = events.filter((e) => !EXCLUDED_GROUPS.has(e.group));
+
   const out: FavourableWindow[] = [];
-  let run: HeatSlot[] = [];
-  const flush = () => {
-    if (run.length) {
-      const startMs = run[0].startMs;
-      const endMs = run[run.length - 1].endMs;
-      if (endMs - startMs >= MIN_FAVOURABLE_MINUTES * 60_000)
-        out.push({
-          startMs,
-          endMs,
-          lagna: run[0].lagna,
-          category: run.every((s) => s.category === "highly-auspicious")
-            ? "highly-auspicious"
-            : "auspicious",
-        });
-    }
-    run = [];
-  };
-  for (const strip of strips) {
-    for (const slot of strip.slots) {
-      const good = slot.category === "auspicious" || slot.category === "highly-auspicious";
-      if (!good) {
-        flush();
-        continue;
+  for (const w of free) {
+    if (w.b - w.a < MIN_FAVOURABLE_MINUTES * 60_000) continue;
+    // Ignore a cut within two seconds of a window edge - the one-second gap
+    // between consecutive Lagna spans is not a change of Lagna.
+    const edges = [w.a, ...new Set(cuts.filter((c) => c - w.a > 2000 && w.b - c > 2000)), w.b].sort(
+      (x, y) => x - y,
+    );
+    for (let i = 0; i < edges.length - 1; i++) {
+      const a = edges[i];
+      const b = edges[i + 1];
+      const mid = (a + b) / 2;
+      let weighted = 0;
+      for (let t = a; t < b; t += SLOT_MS) {
+        const tEnd = Math.min(t + SLOT_MS, b);
+        const hits: HeatEvent[] = [];
+        for (const e of rest)
+          if (e.startMs < tEnd && e.endMs > t && !hits.some((h) => h.id === e.id)) hits.push(e);
+        weighted += scoreEvents(hits) * (tEnd - t);
       }
-      const last = run[run.length - 1];
-      if (last && (last.lagna !== slot.lagna || last.endMs !== slot.startMs)) flush();
-      run.push(slot);
+      const score = Math.round(weighted / (b - a));
+      const indicators: HeatHit[] = [];
+      for (const e of rest) {
+        // Limb quality counts in the score but is not listed: the row
+        // already names the Nakshatra.
+        if (e.group === "limb" || !isIndicator(e) || e.startMs >= b || e.endMs <= a) continue;
+        if (indicators.some((h) => h.id === e.id && h.name === e.name)) continue;
+        indicators.push({
+          id: e.id,
+          labelKey: e.labelKey,
+          kind: e.kind,
+          weight: e.weight,
+          name: e.name,
+          nameKind: e.nameKind,
+        });
+      }
+      indicators.sort((x, y) => y.weight - x.weight);
+      out.push({
+        startMs: a,
+        endMs: b,
+        lagna: lagnaAt(lagnas, mid),
+        nakshatra: nakAt(mid),
+        score,
+        rank: 0,
+        category:
+          score >= EXCELLENT_AT ? "highly-auspicious" : score >= GOOD_AT ? "auspicious" : "neutral",
+        indicators,
+      });
     }
   }
-  flush();
+  out.sort((x, y) => y.score - x.score || x.startMs - y.startMs);
+  out.forEach((w, i) => {
+    w.rank = i + 1;
+  });
   return out;
 }
 
@@ -909,6 +1101,7 @@ export function buildHeatmap(data: PanchangData): HeatmapModel {
   const sunset = ms(data.sun_moon?.sunset);
   const events = collectEvents(data);
   const lagnas = collectLagnas(data);
+  const limbs = collectLimbs(data);
 
   let day: HeatStrip | null = null;
   let night: HeatStrip | null = null;
@@ -930,8 +1123,10 @@ export function buildHeatmap(data: PanchangData): HeatmapModel {
   }
 
   const strips = [day, night].filter((s): s is HeatStrip => s !== null);
-  const favourable = favourableWindows(strips);
+  const favourable = strips.length
+    ? goodTimeWindows(strips[0].startMs, strips[strips.length - 1].endMs, events, lagnas, limbs)
+    : [];
   const hasSignal = strips.some((s) => s.slots.some((sl) => sl.events.length > 0));
 
-  return { day, night, favourable, events, lagnas, hasSignal };
+  return { day, night, favourable, events, lagnas, limbs, hasSignal };
 }
