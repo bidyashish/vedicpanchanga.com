@@ -345,21 +345,6 @@
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-card);
   }
-  /* Default card body padding — generous on mobile, tighter on desktop. */
-  .card-body {
-    padding: 1.25rem;
-  }
-  @media (min-width: 768px) {
-    .card-body {
-      padding: 1.5rem;
-    }
-  }
-  @media (min-width: 1024px) {
-    .card-body {
-      padding: 1.75rem;
-    }
-  }
-
   .card-lift {
     transition:
       box-shadow 180ms ease,
@@ -552,21 +537,6 @@
     color: var(--ink-soft);
   }
 
-  /* Decorative divider with optional centered eyebrow */
-  .divider-ornate {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: var(--ink-muted);
-  }
-  .divider-ornate::before,
-  .divider-ornate::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: var(--border);
-  }
-
   .ornate-frame {
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
@@ -642,13 +612,6 @@
 
   .kundali-svg text {
     user-select: none;
-  }
-
-  .scrollbar-hide::-webkit-scrollbar {
-    display: none;
-  }
-  .scrollbar-hide {
-    scrollbar-width: none;
   }
 
   /* ───────── Typography utilities — semantic, theme-aware ─────────
@@ -842,4 +805,39 @@
   .mandala-loader {
     animation: mandala-pulse 2s ease-in-out infinite;
   }
+}
+
+/* Small labels in scripts without letter case. Uppercase does nothing there,
+   and letter-spacing breaks Arabic / Persian joins and Indic conjuncts, so
+   both are switched off; the 11-12px eyebrows also go up a step because
+   those glyphs are denser. Unlayered on purpose so it wins over the
+   `uppercase` / `tracking-*` utilities. */
+html:is(
+    :lang(hi),
+    :lang(ne),
+    :lang(ta),
+    :lang(bn),
+    :lang(zh),
+    :lang(ja),
+    :lang(ar),
+    :lang(fa),
+    :lang(he)
+  )
+  :is(.eyebrow, .eyebrow-accent, .eyebrow-lg, .uppercase) {
+  letter-spacing: normal;
+  text-transform: none;
+}
+html:is(
+    :lang(hi),
+    :lang(ne),
+    :lang(ta),
+    :lang(bn),
+    :lang(zh),
+    :lang(ja),
+    :lang(ar),
+    :lang(fa),
+    :lang(he)
+  )
+  :is(.eyebrow, .eyebrow-accent, .eyebrow-lg) {
+  font-size: 13px;
 }

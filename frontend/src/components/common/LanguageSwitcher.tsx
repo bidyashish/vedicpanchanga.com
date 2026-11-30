@@ -62,7 +62,7 @@ export function LanguageSwitcher({ testId = "lang-switcher" }: { testId?: string
 
   return (
     <div
-      className={`${SHELL} ${animating ? "lang-ring-pulse" : ""} inline-flex text-sm pl-2.5 pr-7 sm:pl-3 sm:pr-8 overflow-hidden`}
+      className={`${SHELL} ${animating ? "lang-ring-pulse" : ""} inline-flex text-sm ps-2.5 pe-7 sm:ps-3 sm:pe-8 overflow-hidden`}
       dir="ltr"
       onMouseEnter={stopAnim}
       onFocus={stopAnim}
@@ -96,7 +96,7 @@ export function LanguageSwitcher({ testId = "lang-switcher" }: { testId?: string
 function Chevron() {
   return (
     <svg
-      className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-saffron"
+      className="pointer-events-none absolute end-2 top-1/2 -translate-y-1/2 text-saffron"
       width="12"
       height="12"
       viewBox="0 0 24 24"

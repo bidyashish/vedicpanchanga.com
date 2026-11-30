@@ -95,17 +95,17 @@ export function DrishtiPanel({ drishti, selectedPlanet, onSelectPlanet }: Props)
             <div className="overflow-x-auto">
               <table className="w-full text-start border-collapse">
                 <thead>
-                  <tr className="eyebrow-lg border-b border-parchment-200">
-                    <th className="py-2 pe-3 font-bold whitespace-nowrap text-start">
+                  <tr className="border-b border-parchment-200">
+                    <th scope="col" className="table-head py-2 pe-3">
                       {t("col_body")}
                     </th>
-                    <th className="py-2 pe-3 font-bold whitespace-nowrap text-start">
+                    <th scope="col" className="table-head py-2 pe-3">
                       {t("drishti_house")}
                     </th>
-                    <th className="py-2 pe-3 font-bold whitespace-nowrap text-start">
+                    <th scope="col" className="table-head py-2 pe-3">
                       {t("col_aspects")}
                     </th>
-                    <th className="py-2 font-bold whitespace-nowrap text-start">
+                    <th scope="col" className="table-head py-2">
                       {t("drishti_benefic")}/{t("drishti_malefic")}
                     </th>
                   </tr>
@@ -117,12 +117,22 @@ export function DrishtiPanel({ drishti, selectedPlanet, onSelectPlanet }: Props)
                       className="border-b border-parchment-200 last:border-0 cursor-pointer hover:bg-parchment-50 transition-colors"
                       onClick={() => onSelectPlanet(p.abbr)}
                     >
-                      <td
-                        className="py-2 pe-3 font-semibold whitespace-nowrap text-start"
+                      <th
+                        scope="row"
+                        className="py-1 pe-3 font-semibold whitespace-nowrap text-start"
                         style={{ color: planetColor(p.abbr) }}
                       >
-                        {a.planet(p.name)}
-                      </td>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onSelectPlanet(p.abbr);
+                          }}
+                          className="min-h-9 rounded-md px-1 text-start focus:outline-none focus-visible:ring-2 focus-visible:ring-saffron"
+                        >
+                          {a.planet(p.name)}
+                        </button>
+                      </th>
                       <td className="py-2 pe-3 num whitespace-nowrap tabular-nums text-start">
                         {a.num(p.house)}
                       </td>
@@ -230,15 +240,17 @@ function SelectedPlanetDetail({ planet, mutual }: DetailProps) {
       <div className="overflow-x-auto">
         <table className="w-full text-start border-collapse">
           <thead>
-            <tr className="eyebrow-lg border-b border-parchment-200">
-              <th className="py-2 pe-3 font-bold whitespace-nowrap text-start">
+            <tr className="border-b border-parchment-200">
+              <th scope="col" className="table-head py-2 pe-3">
                 {t("drishti_to")} {t("drishti_house")}
               </th>
-              <th className="py-2 pe-3 font-bold whitespace-nowrap text-start">{t("col_sign")}</th>
-              <th className="py-2 pe-3 font-bold whitespace-nowrap text-start">
+              <th scope="col" className="table-head py-2 pe-3">
+                {t("col_sign")}
+              </th>
+              <th scope="col" className="table-head py-2 pe-3">
                 {t("col_aspects")}
               </th>
-              <th className="py-2 font-bold whitespace-nowrap text-start">
+              <th scope="col" className="table-head py-2">
                 {t("drishti_strength")}
               </th>
             </tr>

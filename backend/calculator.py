@@ -440,7 +440,7 @@ def compute_chart(
     dasha = compute_vimshottari_dasha(
         planets["Moon"]["longitude"], utc_dt.replace(tzinfo=None)
     )
-    dasha_antar = compute_antardashas(dasha, utc_dt.replace(tzinfo=None))
+    dasha_antar = compute_antardashas(dasha)
     dasha_benefit_houses = compute_benefit_houses(list(planets.values()), asc_sign)
 
     # Ashtakavarga

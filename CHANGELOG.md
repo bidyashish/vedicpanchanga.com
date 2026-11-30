@@ -33,6 +33,20 @@ All notable changes to this project are documented here. The format follows
   Positions is now a real button, so the detail dialog opens from the
   keyboard.
 
+- **Site-wide readability and right-to-left pass.** Small labels no longer
+  use forced uppercase and letter spacing in Hindi, Nepali, Tamil, Bengali,
+  Chinese, Japanese, Arabic, Persian and Hebrew (it broke Arabic joins and
+  Indic conjuncts) and are a step larger there. The Hora, Gowri, Nalla Neram,
+  aspect and saved-chart tables use the plain column headers with proper
+  row / column headers. Remaining left / right-only spacing, borders and
+  alignment were switched to logical properties so they mirror in RTL. City
+  search results and the planet rows in the aspects table can be reached and
+  chosen from the keyboard, and the city field is tied to its label.
+  `PanchangPage.tsx` lost four self-contained sections to their own
+  components (Sun and Moon, the five limbs, Calendars, Tamil calendar).
+- The Chinese names for dasha levels 4 and 5 now continue the site's own
+  scheme (大运, 子运, 孙运, 曾孙运, 玄孙运).
+
 - **Auspicious Time Heatmap: 5-minute blocks, more categories, favourable
   timings per Lagna** (#92 follow-up). Slots shrank from 15 to 5 minutes so
   short favourable spans are no longer swallowed by a neighbouring block. New
@@ -126,12 +140,22 @@ All notable changes to this project are documented here. The format follows
   `api_key_present` flag. Retained 365 days via logrotate. Vhost errors move to
   `/var/log/nginx/vedicpanchanga/error.log`.
 
+### Removed
+
+- Dead code: three unused locale keys in all 15 languages (`jyotisha`,
+  `language`, `festivals_ongoing`), three unused CSS classes, five unused
+  backend definitions and the unused `birth_dt_utc` argument of
+  `compute_antardashas`.
+
 ### Fixed
 
 - **First Mahadasha sub-periods ended hours early.** Its Antardashas were
   anchored on birth plus a balance rounded to three decimals, so they (and
   every Pratyantar, Sukshma and Prana under them) ran up to about 4 hours
   ahead of the Mahadasha boundary. They are now anchored on the exact end.
+- **Clock times and time ranges read correctly in Arabic, Persian and
+  Hebrew.** A range such as 06:50 AM - 07:44 AM was reordered by the browser
+  into "AM - 07:44 AM 06:50"; each time is now kept intact.
 - **Dasha period boundaries no longer shift with the browser's timezone.**
   The backend sends dasha timestamps as UTC without an offset and the UI
   parsed them as browser-local time, moving every boundary by the viewer's

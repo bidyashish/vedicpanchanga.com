@@ -1,8 +1,6 @@
 const fa: Record<string, string> = {
   brand_name: "پنچانگه ودایی",
-  jyotisha: "॥ ज्योतिष ॥",
   computed_with: "محاسبه‌شده با Swiss Ephemeris · خانه‌های کامل برج",
-  language: "زبان",
 
   nav_kundali: "کوندالی",
   nav_panchang: "پنچانگه",
@@ -45,7 +43,6 @@ const fa: Record<string, string> = {
   festivals_today: "امروز",
   festivals_tomorrow: "فردا",
   festivals_in_days: "{0} روز دیگر",
-  festivals_ongoing: "در جریان",
   festivals_ended: "پایان‌یافته",
   festivals_day_of: "روز {0} از {1}",
   festivals_tithi_span: "تیتی",

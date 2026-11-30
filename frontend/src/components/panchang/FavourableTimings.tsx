@@ -68,7 +68,7 @@ export function FavourableTimingsList({
           </>
         );
         const cls =
-          "grid grid-cols-[1fr_auto] sm:grid-cols-[9rem_1fr_4.5rem_auto] items-center gap-x-3 gap-y-0.5 py-1.5 w-full text-left";
+          "grid grid-cols-[1fr_auto] sm:grid-cols-[9rem_1fr_4.5rem_auto] items-center gap-x-3 gap-y-0.5 py-1.5 w-full text-start";
         return (
           <li key={w.startMs} style={{ boxShadow: `inset 3px 0 0 ${color}` }} className="ps-3">
             {onSelectTime ? (

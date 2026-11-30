@@ -114,13 +114,6 @@ def list_charts(user_id: str) -> list[dict[str, Any]]:
     return [_row(r) for r in rows]
 
 
-def count_charts(user_id: str) -> int:
-    with connect() as conn:
-        return conn.execute(
-            "SELECT COUNT(*) FROM charts WHERE user_id = ?", (user_id,)
-        ).fetchone()[0]
-
-
 @router.get("")
 def charts_list(user: dict[str, Any] = Depends(require_user)) -> dict[str, Any]:
     return {"charts": list_charts(user["id"]), "limit": users.chart_limit(user)}

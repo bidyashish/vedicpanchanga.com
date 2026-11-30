@@ -48,8 +48,6 @@ from .sessions import require_user
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/billing", tags=["accounts"])
 
-WEBHOOK_PATH = "/api/billing/webhook"
-
 # Statuses that keep the user entitled until the period end.
 _ACTIVE_STATUSES = {"active", "trialing", "past_due"}
 

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { geocode } from "@/lib/api";
 import type { LocationChoice, NominatimResult } from "@/types/api";
 import { MandalaLoader } from "@/components/common/MandalaLoader";
@@ -22,6 +22,7 @@ export function CitySearch({
   const [loading, setLoading] = useState(false);
   const debounceRef = useRef<number | undefined>(undefined);
   const boxRef = useRef<HTMLDivElement | null>(null);
+  const inputId = useId();
 
   useEffect(() => setQuery(value ?? ""), [value]);
 
@@ -63,13 +64,19 @@ export function CitySearch({
 
   return (
     <div className="relative" ref={boxRef}>
-      {label && <label className="field-label">{label}</label>}
+      {label && (
+        <label className="field-label" htmlFor={inputId}>
+          {label}
+        </label>
+      )}
       <div className="relative">
         <input
           data-testid={`${testIdPrefix}-input`}
+          id={inputId}
           type="text"
           value={query}
           onChange={onChange}
+          onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
           onFocus={() => query.length >= 2 && setOpen(true)}
           placeholder={placeholder ?? "Search city…"}
           className="field"
@@ -86,13 +93,15 @@ export function CitySearch({
           className="absolute z-30 mt-1 w-full bg-parchment-50 border border-parchment-200 rounded-sm shadow-lift max-h-64 overflow-auto"
         >
           {results.map((r, i) => (
-            <li
-              key={r.place_id}
-              data-testid={`${testIdPrefix}-option-${i}`}
-              onClick={() => choose(r)}
-              className="px-3 py-2 text-sm text-ink hover:bg-parchment-100 cursor-pointer border-b border-parchment-200/50 last:border-0"
-            >
-              {r.display_name}
+            <li key={r.place_id} className="border-b border-parchment-200/50 last:border-0">
+              <button
+                type="button"
+                data-testid={`${testIdPrefix}-option-${i}`}
+                onClick={() => choose(r)}
+                className="w-full px-3 py-2 text-start text-sm text-ink hover:bg-parchment-100 focus:outline-none focus-visible:bg-parchment-100"
+              >
+                {r.display_name}
+              </button>
             </li>
           ))}
         </ul>

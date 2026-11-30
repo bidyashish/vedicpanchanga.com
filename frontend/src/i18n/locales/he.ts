@@ -1,8 +1,6 @@
 const he: Record<string, string> = {
   brand_name: "פנצ'נגה ודית",
-  jyotisha: "॥ ज्योतिष ॥",
   computed_with: "מחושב עם Swiss Ephemeris · בתים שלמים",
-  language: "שפה",
 
   nav_kundali: "קונדלי",
   nav_panchang: "פנצ'נגה",
@@ -45,7 +43,6 @@ const he: Record<string, string> = {
   festivals_today: "היום",
   festivals_tomorrow: "מחר",
   festivals_in_days: "בעוד {0} ימים",
-  festivals_ongoing: "מתקיים כעת",
   festivals_ended: "הסתיים",
   festivals_day_of: "יום {0} מתוך {1}",
   festivals_tithi_span: "טיטהי",

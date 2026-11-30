@@ -1,8 +1,6 @@
 const ru: Record<string, string> = {
   brand_name: "Ведическая Панчанга",
-  jyotisha: "॥ ज्योतिष ॥",
   computed_with: "Рассчитано с Swiss Ephemeris · Дома по знакам",
-  language: "Язык",
 
   nav_kundali: "Кундали",
   nav_panchang: "Панчанга",
@@ -45,7 +43,6 @@ const ru: Record<string, string> = {
   festivals_today: "Сегодня",
   festivals_tomorrow: "Завтра",
   festivals_in_days: "через {0} дн.",
-  festivals_ongoing: "Идёт",
   festivals_ended: "Завершён",
   festivals_day_of: "День {0} из {1}",
   festivals_tithi_span: "Титхи",

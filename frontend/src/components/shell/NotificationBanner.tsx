@@ -56,7 +56,7 @@ export function NotificationBanner() {
   const isExternal = notice.linkUrl?.startsWith("http");
 
   return (
-    <div className="bg-saffron/90 text-white text-center text-xs sm:text-sm py-1.5 pl-4 pr-9 flex items-center justify-center gap-2 relative">
+    <div className="bg-saffron/90 text-white text-center text-xs sm:text-sm py-1.5 ps-4 pe-9 flex items-center justify-center gap-2 relative">
       <span>
         {notice.message}
         {notice.linkText && notice.linkUrl && (
@@ -76,7 +76,7 @@ export function NotificationBanner() {
         type="button"
         onClick={dismiss}
         aria-label="Dismiss notification"
-        className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded hover:bg-white/20 transition-colors"
+        className="absolute end-2 top-1/2 -translate-y-1/2 p-1 rounded hover:bg-white/20 transition-colors"
       >
         <svg
           width="14"

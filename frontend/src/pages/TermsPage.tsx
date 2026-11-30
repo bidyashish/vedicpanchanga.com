@@ -72,7 +72,7 @@ export function TermsPage() {
 
       <Section title="Accounts">
         <div className="space-y-3 text-meta text-ink leading-relaxed">
-          <ul className="list-disc pl-5 space-y-1">
+          <ul className="list-disc ps-5 space-y-1">
             <li>
               You may sign up with Google or with an email address and password. You must be at
               least 13 years old (16 in the EEA / UK) to create an account.
@@ -114,7 +114,7 @@ export function TermsPage() {
 
       <Section title="Premium Subscription and Payments">
         <div className="space-y-3 text-meta text-ink leading-relaxed">
-          <ul className="list-disc pl-5 space-y-1">
+          <ul className="list-disc ps-5 space-y-1">
             <li>
               <strong>Billing.</strong> Premium is a recurring subscription billed monthly or yearly
               through Stripe. The price, currency and any applicable taxes are shown on the checkout
@@ -196,7 +196,7 @@ export function TermsPage() {
       <Section title="Acceptable Use">
         <div className="space-y-3 text-meta text-ink leading-relaxed">
           <p>You agree not to:</p>
-          <ul className="list-disc pl-5 space-y-1">
+          <ul className="list-disc ps-5 space-y-1">
             <li>
               attempt to disrupt, overload, or impair the service (including denial-of-service or
               abusive automated traffic);
@@ -256,7 +256,7 @@ export function TermsPage() {
 
       <Section title="Contact">
         <div className="space-y-3 text-meta text-ink leading-relaxed">
-          <ul className="list-disc pl-5 space-y-1">
+          <ul className="list-disc ps-5 space-y-1">
             <li>
               General:{" "}
               <a

@@ -44,7 +44,7 @@ export function UnderstandingPanchang() {
       <Section title={t("art_panchang_h3")}>
         <div className="space-y-3 text-meta text-ink leading-relaxed">
           <p>{t("art_panchang_p8")}</p>
-          <ul className="list-disc pl-5 space-y-2">
+          <ul className="list-disc ps-5 space-y-2">
             <li>{t("art_panchang_li1")}</li>
             <li>{t("art_panchang_li2")}</li>
             <li>{t("art_panchang_li3")}</li>

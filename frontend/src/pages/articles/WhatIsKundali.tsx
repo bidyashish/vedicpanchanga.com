@@ -36,7 +36,7 @@ export function WhatIsKundali() {
       <Section title={t("art_kundali_h2")}>
         <div className="space-y-3 text-meta text-ink leading-relaxed">
           <p>{t("art_kundali_p3")}</p>
-          <ul className="list-disc pl-5 space-y-2">
+          <ul className="list-disc ps-5 space-y-2">
             <li>{t("art_kundali_li1")}</li>
             <li>{t("art_kundali_li2")}</li>
             <li>{t("art_kundali_li3")}</li>
@@ -48,7 +48,7 @@ export function WhatIsKundali() {
       <Section title={t("art_kundali_h3")}>
         <div className="space-y-3 text-meta text-ink leading-relaxed">
           <p>{t("art_kundali_p4")}</p>
-          <ul className="list-disc pl-5 space-y-2">
+          <ul className="list-disc ps-5 space-y-2">
             <li>{t("art_kundali_li5")}</li>
             <li>{t("art_kundali_li6")}</li>
           </ul>
@@ -59,7 +59,7 @@ export function WhatIsKundali() {
       <Section title={t("art_kundali_h4")}>
         <div className="space-y-3 text-meta text-ink leading-relaxed">
           <p>{t("art_kundali_p6")}</p>
-          <ol className="list-decimal pl-5 space-y-2">
+          <ol className="list-decimal ps-5 space-y-2">
             <li>{t("art_kundali_ol1")}</li>
             <li>{t("art_kundali_ol2")}</li>
             <li>{t("art_kundali_ol3")}</li>

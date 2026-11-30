@@ -265,7 +265,7 @@ export function TopBar({ view, setView }: { view: View; setView: (v: View) => vo
             id="mobile-nav-drawer"
             role="navigation"
             aria-label="Primary"
-            className="md:hidden absolute left-0 right-0 top-12 sm:top-14 z-30 bg-parchment-50 border-b border-parchment-200 shadow-card"
+            className="md:hidden absolute inset-x-0 top-12 sm:top-14 z-30 bg-parchment-50 border-b border-parchment-200 shadow-card"
           >
             <ul className="px-3 py-3 space-y-1">
               {tabs.map((tb) => {

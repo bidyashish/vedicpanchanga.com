@@ -1,8 +1,6 @@
 const zh: Record<string, string> = {
   brand_name: "吠陀历法",
-  jyotisha: "॥ ज्योतिष ॥",
   computed_with: "由 Swiss Ephemeris 计算 · 整宫制",
-  language: "语言",
 
   nav_kundali: "出生星图",
   nav_panchang: "潘查昂迦",
@@ -45,7 +43,6 @@ const zh: Record<string, string> = {
   festivals_today: "今天",
   festivals_tomorrow: "明天",
   festivals_in_days: "{0} 天后",
-  festivals_ongoing: "进行中",
   festivals_ended: "已结束",
   festivals_day_of: "第 {0} 天，共 {1} 天",
   festivals_tithi_span: "阴历日（提提）",
@@ -277,8 +274,8 @@ const zh: Record<string, string> = {
   dasha_level_1: "大运",
   dasha_level_2: "子运",
   dasha_level_3: "孙运",
-  dasha_level_4: "微运",
-  dasha_level_5: "息运",
+  dasha_level_4: "曾孙运",
+  dasha_level_5: "玄孙运",
   dasha_col_level: "大运层级 / 行星",
   dasha_status: "状态",
   dasha_status_completed: "已结束",

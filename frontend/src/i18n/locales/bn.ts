@@ -1,8 +1,6 @@
 const bn: Record<string, string> = {
   brand_name: "বৈদিক পঞ্চাঙ্গ",
-  jyotisha: "॥ ज्योतिष ॥",
   computed_with: "Swiss Ephemeris দ্বারা গণনা · পূর্ণ-রাশি ভাব",
-  language: "ভাষা",
 
   nav_kundali: "কুণ্ডলী",
   nav_panchang: "পঞ্জিকা",
@@ -45,7 +43,6 @@ const bn: Record<string, string> = {
   festivals_today: "আজ",
   festivals_tomorrow: "আগামীকাল",
   festivals_in_days: "{0} দিন পরে",
-  festivals_ongoing: "চলছে",
   festivals_ended: "শেষ",
   festivals_day_of: "{1} দিনের মধ্যে {0}তম দিন",
   festivals_tithi_span: "তিথি",

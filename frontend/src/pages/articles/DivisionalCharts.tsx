@@ -34,7 +34,7 @@ export function DivisionalCharts() {
       <Section title={t("art_vargas_h2")}>
         <div className="space-y-3 text-meta text-ink leading-relaxed">
           <p>{t("art_vargas_p3")}</p>
-          <ul className="list-disc pl-5 space-y-2">
+          <ul className="list-disc ps-5 space-y-2">
             <li>{t("art_vargas_li1")}</li>
             <li>{t("art_vargas_li2")}</li>
             <li>{t("art_vargas_li3")}</li>

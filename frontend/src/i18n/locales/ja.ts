@@ -1,8 +1,6 @@
 const ja: Record<string, string> = {
   brand_name: "ヴェーダ・パンチャーンガ",
-  jyotisha: "॥ ज्योतिष ॥",
   computed_with: "Swiss Ephemeris で計算 · ホールサインハウス制",
-  language: "言語",
 
   nav_kundali: "クンダリー",
   nav_panchang: "パンチャーンガ",
@@ -45,7 +43,6 @@ const ja: Record<string, string> = {
   festivals_today: "今日",
   festivals_tomorrow: "明日",
   festivals_in_days: "{0}日後",
-  festivals_ongoing: "期間中",
   festivals_ended: "終了",
   festivals_day_of: "{1}日中{0}日目",
   festivals_tithi_span: "ティティ",

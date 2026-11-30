@@ -1,8 +1,6 @@
 const en: Record<string, string> = {
   brand_name: "VedicPanchanga",
-  jyotisha: "॥ ज्योतिष ॥",
   computed_with: "Computed with Swiss Ephemeris · Whole-Sign Houses",
-  language: "Language",
 
   nav_kundali: "Kundali",
   nav_panchang: "Panchang",
@@ -47,7 +45,6 @@ const en: Record<string, string> = {
   festivals_today: "Today",
   festivals_tomorrow: "Tomorrow",
   festivals_in_days: "in {0} days",
-  festivals_ongoing: "Ongoing",
   festivals_ended: "Ended",
   festivals_day_of: "Day {0} of {1}",
   festivals_tithi_span: "Tithi",

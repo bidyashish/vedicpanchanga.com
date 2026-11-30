@@ -20,7 +20,6 @@ from __future__ import annotations
 from typing import Any, Dict, List
 
 BENEFICS = {"Jupiter", "Venus", "Moon", "Mercury"}
-MALEFICS = {"Sun", "Mars", "Saturn", "Rahu", "Ketu"}
 
 SPECIAL_ASPECTS: Dict[str, List[int]] = {
     "Mars": [4, 8],

@@ -1,8 +1,6 @@
 const hi: Record<string, string> = {
   brand_name: "वैदिक पञ्चाङ्ग",
-  jyotisha: "॥ ज्योतिष ॥",
   computed_with: "स्विस एफ़ेमेरिस से गणना · पूर्ण राशि भाव",
-  language: "भाषा",
 
   nav_kundali: "कुण्डली",
   nav_panchang: "पञ्चाङ्ग",
@@ -45,7 +43,6 @@ const hi: Record<string, string> = {
   festivals_today: "आज",
   festivals_tomorrow: "कल",
   festivals_in_days: "{0} दिन में",
-  festivals_ongoing: "चल रहा है",
   festivals_ended: "समाप्त",
   festivals_day_of: "{1} में से {0}वाँ दिन",
   festivals_tithi_span: "तिथि",

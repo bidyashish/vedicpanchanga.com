@@ -42,7 +42,7 @@ export function Nakshatras() {
       <Section title={t("art_naks_h3")}>
         <div className="space-y-3 text-meta text-ink leading-relaxed">
           <p>{t("art_naks_p4")}</p>
-          <ul className="list-disc pl-5 space-y-2">
+          <ul className="list-disc ps-5 space-y-2">
             <li>
               {richText(t("art_naks_li1"), [
                 { label: t("link_dasha_guide"), href: "/learn/dasha" },

@@ -1,9 +1,9 @@
 """Vimshottari Antardasha and Pratyantar sub-period computations.
 
-For the first Mahadasha we reconstruct its conceptual start from the
-balance years (the lord was already running before birth) so the full
-9-antardasha table can be emitted; pre-birth sub-periods get their elapsed
-flag from the caller via end-date comparison.
+The first Mahadasha was already running before birth, so its conceptual
+start is reconstructed from its end and the lord's full span; that way the
+full 9-antardasha table can be emitted. Pre-birth sub-periods get their
+elapsed flag from the caller via end-date comparison.
 """
 
 from __future__ import annotations
@@ -38,10 +38,7 @@ def _antardashas_for(
     return out
 
 
-def compute_antardashas(
-    mahadashas: List[Dict[str, Any]],
-    birth_dt_utc: datetime,
-) -> List[Dict[str, Any]]:
+def compute_antardashas(mahadashas: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     """Return the input mahadasha list with a nested `antardashas` array per period."""
     enriched: List[Dict[str, Any]] = []
     for i, md in enumerate(mahadashas):

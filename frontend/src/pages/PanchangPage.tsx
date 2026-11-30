@@ -10,12 +10,14 @@ import { AuspiciousTimings } from "@/components/panchang/AuspiciousTimings";
 import { BalamSegments } from "@/components/panchang/BalamSegments";
 import { GowriPanchangam } from "@/components/panchang/GowriPanchangam";
 import { HoraPanchangam } from "@/components/panchang/HoraPanchangam";
+import { CalendarsSection } from "@/components/panchang/CalendarsSection";
 import { InauspiciousTimings } from "@/components/panchang/InauspiciousTimings";
 import { KeyValueGrid } from "@/components/panchang/KeyValueGrid";
-import { LimbCol } from "@/components/panchang/LimbCol";
 import { NallaNeram } from "@/components/panchang/NallaNeram";
+import { PanchangLimbsSection } from "@/components/panchang/PanchangLimbsSection";
 import { Section } from "@/components/panchang/Section";
-import { TimeCard } from "@/components/panchang/TimeCard";
+import { SunMoonSection } from "@/components/panchang/SunMoonSection";
+import { TamilCalendarSection } from "@/components/panchang/TamilCalendarSection";
 import { TransitList } from "@/components/panchang/TransitList";
 import { TyajyamSection } from "@/components/panchang/TyajyamSection";
 import { VedicChart } from "@/components/kundali/VedicChart";
@@ -52,13 +54,8 @@ import {
 import type { ChartData, LocationChoice, PanchangData } from "@/types/api";
 
 export function PanchangPage({ defaultLocation }: { defaultLocation: LocationChoice }) {
-  const { t, lang } = useI18n();
+  const { t } = useI18n();
   const a = useAstro();
-  // Tamil Calendar values in the API ship with both Tamil and English forms
-  // (e.g. weekday `{ta:"செவ்வாய்", en:"Tuesday"}`). The bilingual annotation
-  // helps non-Tamil users cross-reference; in Tamil mode itself it's noise.
-  const showEn = lang === "en";
-
   // Initial query-string snapshot. Captured once on mount so later edits to
   // window.location don't re-seed state mid-session.
   const initialParams = useMemo(() => {
@@ -451,14 +448,14 @@ export function PanchangPage({ defaultLocation }: { defaultLocation: LocationCho
                   <h2 className="heading-page mt-0.5" data-testid="panchang-title">
                     {formatLongDate(data.date)}
                     {liveMode && liveTime && (
-                      <span data-testid="panchang-live-time" className="ml-3">
+                      <span data-testid="panchang-live-time" className="ms-3">
                         · {a.num(liveTime)}
                       </span>
                     )}
                   </h2>
                 </div>
                 <div className="flex items-baseline gap-3 flex-wrap justify-end">
-                  <p className="text-mini text-ink-soft text-right">
+                  <p className="text-mini text-ink-soft text-end">
                     {loc.place_name}
                     <br className="sm:hidden" />
                     <span className="hidden sm:inline"> · </span>
@@ -610,100 +607,9 @@ export function PanchangPage({ defaultLocation }: { defaultLocation: LocationCho
               )}
             </Section>
 
-            <Section title={t("section_sun_moon")} testId="section-sun-moon">
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
-                <TimeCard
-                  label={t("sunrise")}
-                  value={formatTime(data.sun_moon.sunrise, tz)}
-                  color="var(--accent-sun)"
-                  icon="☀"
-                  testId="sunrise-block"
-                />
-                <TimeCard
-                  label={t("sunset")}
-                  value={formatTime(data.sun_moon.sunset, tz)}
-                  color="var(--accent-sun)"
-                  icon="◐"
-                  testId="sunset-block"
-                />
-                <TimeCard
-                  label={t("moonrise")}
-                  value={formatTimeWithDate(data.sun_moon.moonrise, tz, refDate)}
-                  color="var(--accent-moon)"
-                  icon="☾"
-                  testId="moonrise-block"
-                />
-                <TimeCard
-                  label={t("moonset")}
-                  value={formatTimeWithDate(data.sun_moon.moonset, tz, refDate)}
-                  color="var(--accent-moon)"
-                  icon="○"
-                  testId="moonset-block"
-                />
-              </div>
-            </Section>
+            <SunMoonSection data={data} tz={tz} refDate={refDate} />
 
-            <Section
-              title={t("section_panchang_limbs")}
-              subtitle={t("section_panchang_limbs_sub")}
-              testId="section-panchang-limbs"
-            >
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-4">
-                <LimbCol label={t("limb_tithi")} accent="var(--accent-sun)">
-                  <TransitList
-                    items={data.panchang.tithi_sequence}
-                    tz={tz}
-                    refDate={refDate}
-                    labelFn={(x) => a.tithi(x.name ?? "")}
-                    accent="var(--accent-sun)"
-                  />
-                </LimbCol>
-                <LimbCol label={t("limb_nakshatra")} accent="var(--accent-amber)">
-                  <TransitList
-                    items={data.panchang.nakshatra_sequence}
-                    tz={tz}
-                    refDate={refDate}
-                    labelFn={(x) => a.nakshatra(x.name ?? "")}
-                    accent="var(--accent-amber)"
-                  />
-                </LimbCol>
-                <LimbCol label={t("limb_yoga")} accent="var(--accent-moon)">
-                  <TransitList
-                    items={data.panchang.yoga_sequence}
-                    tz={tz}
-                    refDate={refDate}
-                    labelFn={(x) => a.yoga(x.name ?? "")}
-                    accent="var(--accent-moon)"
-                  />
-                </LimbCol>
-                <LimbCol label={t("limb_karana")} accent="var(--accent-moon)">
-                  <TransitList
-                    items={data.panchang.karana_sequence}
-                    tz={tz}
-                    refDate={refDate}
-                    labelFn={(k) => {
-                      const name = a.karana(k.name ?? "");
-                      return k.is_bhadra ? `${name} (${t("bhadra")})` : name;
-                    }}
-                    accent="var(--accent-moon)"
-                  />
-                </LimbCol>
-                <LimbCol label={t("limb_vara")} accent="var(--accent-sun)">
-                  <p className="value-strong">
-                    <span style={{ color: "var(--accent-sun)" }}>{a.vara(data.vara.sanskrit)}</span>
-                    {showEn && (
-                      <>
-                        {" "}
-                        <span className="text-ink-soft font-normal">({data.vara.english})</span>
-                      </>
-                    )}
-                  </p>
-                </LimbCol>
-                <LimbCol label={t("limb_paksha")} accent="var(--accent-moon)">
-                  <p className="value-strong">{a.paksha(data.panchang.paksha)}</p>
-                </LimbCol>
-              </div>
-            </Section>
+            <PanchangLimbsSection data={data} tz={tz} refDate={refDate} />
 
             <Section title={t("section_lunar_month")} testId="section-samvat">
               <KeyValueGrid
@@ -908,139 +814,9 @@ export function PanchangPage({ defaultLocation }: { defaultLocation: LocationCho
               />
             </Section>
 
-            <Section title={t("calendars_title")} testId="section-calendars">
-              <KeyValueGrid
-                rows={[
-                  { label: t("cal_kaliyuga"), value: a.num(data.calendars.kali_year) },
-                  {
-                    label: t("cal_kali_ahargana"),
-                    value: `${a.num(data.calendars.kali_ahargana_days.toLocaleString())} ${t("cal_days")}`,
-                  },
-                  {
-                    label: t("cal_julian_day"),
-                    value: a.num(data.calendars.julian_day.toFixed(2)),
-                  },
-                  {
-                    label: t("cal_modified_julian"),
-                    value: a.num(data.calendars.modified_julian_day.toLocaleString()),
-                  },
-                  {
-                    label: t("cal_rata_die"),
-                    value: a.num(data.calendars.rata_die.toLocaleString()),
-                  },
-                  {
-                    label: t("cal_lahiri_ayanamsa"),
-                    value: a.num(`${data.calendars.ayanamsha_lahiri.toFixed(6)}°`),
-                  },
-                  {
-                    label: t("cal_national_civil"),
-                    value: `${a.lunarMonth(data.calendars.national_civil_date.month)} ${a.num(data.calendars.national_civil_date.day)}, ${a.num(data.calendars.national_civil_date.shaka_year)} ${t("cal_saka")}`,
-                  },
-                  {
-                    label: t("cal_national_nirayana"),
-                    value: `${a.lunarMonth(data.calendars.national_nirayana_date.month)} ${a.num(data.calendars.national_nirayana_date.day)}, ${a.num(data.calendars.national_nirayana_date.shaka_year)} ${t("cal_saka")}`,
-                  },
-                ]}
-              />
-            </Section>
+            <CalendarsSection data={data} />
 
-            {data.tamil_calendar && (
-              <Section
-                title={t("tamil_calendar_title")}
-                subtitle={t("tamil_calendar_sub")}
-                testId="section-tamil-calendar"
-              >
-                <p className="text-meta mb-3" data-testid="tamil-summary">
-                  <span className="num font-medium" style={{ color: "var(--accent-sun)" }}>
-                    {data.tamil_calendar.tamil_month.ta} {a.num(data.tamil_calendar.tamil_date)}
-                  </span>
-                  <span className="text-ink-soft">, </span>
-                  <span className="font-medium">{data.tamil_calendar.tamil_year.name_ta} ஆண்டு</span>
-                </p>
-                {(data.tamil_calendar.nokku_naal ||
-                  data.tamil_calendar.kari_naal ||
-                  data.tamil_calendar.thaniya_naal) && (
-                  <div className="mb-3" data-testid="tamil-day-badges">
-                    <p className="eyebrow mb-1.5">{t("tamil_nokku_label")}</p>
-                    <div className="flex flex-wrap gap-2">
-                      {data.tamil_calendar.nokku_naal && (
-                        <span
-                          className="tag"
-                          data-testid="badge-nokku"
-                          title={t(`nokku_${data.tamil_calendar.nokku_naal.type}_desc`)}
-                        >
-                          <span aria-hidden="true" style={{ color: "var(--accent-sun)" }}>
-                            {data.tamil_calendar.nokku_naal.arrow}
-                          </span>
-                          {showEn
-                            ? `${data.tamil_calendar.nokku_naal.ta} · ${data.tamil_calendar.nokku_naal.en}`
-                            : data.tamil_calendar.nokku_naal.ta}
-                        </span>
-                      )}
-                      {data.tamil_calendar.kari_naal && (
-                        <span
-                          className="tag"
-                          data-testid="badge-kari-naal"
-                          style={{ color: "var(--danger)", borderColor: "var(--danger)" }}
-                          title={t("kari_naal_desc")}
-                        >
-                          {showEn ? `கரிநாள் · ${t("kari_naal_badge")}` : t("kari_naal_badge")}
-                        </span>
-                      )}
-                      {data.tamil_calendar.thaniya_naal && (
-                        <span
-                          className="tag"
-                          data-testid="badge-thaniya-naal"
-                          style={{ color: "var(--danger)", borderColor: "var(--danger)" }}
-                          title={t("thaniya_naal_desc")}
-                        >
-                          {showEn
-                            ? `தனிய நாள் · ${t("thaniya_naal_badge")}`
-                            : t("thaniya_naal_badge")}
-                        </span>
-                      )}
-                    </div>
-                    <p className="text-mini text-ink-soft mt-1.5">
-                      {[
-                        data.tamil_calendar.nokku_naal
-                          ? t(`nokku_${data.tamil_calendar.nokku_naal.type}_desc`)
-                          : null,
-                        data.tamil_calendar.kari_naal ? t("kari_naal_desc") : null,
-                        data.tamil_calendar.thaniya_naal ? t("thaniya_naal_desc") : null,
-                      ]
-                        .filter(Boolean)
-                        .join(" · ")}
-                    </p>
-                  </div>
-                )}
-                <KeyValueGrid
-                  rows={[
-                    {
-                      label: t("tamil_weekday"),
-                      value: showEn
-                        ? `${data.tamil_calendar.week_day.ta} (${data.tamil_calendar.week_day.en})`
-                        : data.tamil_calendar.week_day.ta,
-                    },
-                    {
-                      label: t("tamil_month_label"),
-                      value: showEn
-                        ? `${data.tamil_calendar.tamil_month.ta} · ${data.tamil_calendar.tamil_month.en}`
-                        : data.tamil_calendar.tamil_month.ta,
-                    },
-                    {
-                      label: t("tamil_date_label"),
-                      value: a.num(data.tamil_calendar.tamil_date),
-                    },
-                    {
-                      label: t("tamil_year_label"),
-                      value: showEn
-                        ? `${data.tamil_calendar.tamil_year.name_ta} · ${data.tamil_calendar.tamil_year.name_en} (${a.num(data.tamil_calendar.tamil_year.id)}/${a.num(60)})`
-                        : `${data.tamil_calendar.tamil_year.name_ta} (${a.num(data.tamil_calendar.tamil_year.id)}/${a.num(60)})`,
-                    },
-                  ]}
-                />
-              </Section>
-            )}
+            <TamilCalendarSection data={data} />
 
             {data.gowri_panchang && (
               <Section

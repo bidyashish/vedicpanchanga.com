@@ -419,7 +419,7 @@ export function FrequencyPage() {
                   }`}
                 >
                   {p.hz} {t("freq_hz")}
-                  {p.labelKey && <span className="text-ink-muted ml-1">({t(p.labelKey)})</span>}
+                  {p.labelKey && <span className="text-ink-muted ms-1">({t(p.labelKey)})</span>}
                 </button>
               ))}
             </div>
@@ -441,7 +441,7 @@ export function FrequencyPage() {
                   }`}
                 >
                   {v.hz} {t("freq_hz")}
-                  <span className="text-ink-muted ml-1">({t(v.labelKey)})</span>
+                  <span className="text-ink-muted ms-1">({t(v.labelKey)})</span>
                 </button>
               ))}
             </div>
@@ -463,7 +463,7 @@ export function FrequencyPage() {
                   }`}
                 >
                   {g.hz} {t("freq_hz")}
-                  <span className="text-ink-muted ml-1">({a.planet(g.planet)})</span>
+                  <span className="text-ink-muted ms-1">({a.planet(g.planet)})</span>
                 </button>
               ))}
             </div>
@@ -485,7 +485,7 @@ export function FrequencyPage() {
                   }`}
                 >
                   {s.hz} {t("freq_hz")}
-                  <span className="text-ink-muted ml-1">({t(s.labelKey)})</span>
+                  <span className="text-ink-muted ms-1">({t(s.labelKey)})</span>
                 </button>
               ))}
             </div>
@@ -507,7 +507,7 @@ export function FrequencyPage() {
                   }`}
                 >
                   {c.hz} {t("freq_hz")}
-                  <span className="text-ink-muted ml-1">({t(c.labelKey)})</span>
+                  <span className="text-ink-muted ms-1">({t(c.labelKey)})</span>
                 </button>
               ))}
             </div>
@@ -529,7 +529,7 @@ export function FrequencyPage() {
                   }`}
                 >
                   {s.hz} {t("freq_hz")}
-                  <span className="text-ink-muted ml-1">({t(s.labelKey)})</span>
+                  <span className="text-ink-muted ms-1">({t(s.labelKey)})</span>
                 </button>
               ))}
             </div>
@@ -551,7 +551,7 @@ export function FrequencyPage() {
                   }`}
                 >
                   {p.hz} {t("freq_hz")}
-                  <span className="text-ink-muted ml-1">({t(p.labelKey)})</span>
+                  <span className="text-ink-muted ms-1">({t(p.labelKey)})</span>
                 </button>
               ))}
             </div>
@@ -573,7 +573,7 @@ export function FrequencyPage() {
                   }`}
                 >
                   {c.hz} {t("freq_hz")}
-                  <span className="text-ink-muted ml-1">({t(c.labelKey)})</span>
+                  <span className="text-ink-muted ms-1">({t(c.labelKey)})</span>
                 </button>
               ))}
             </div>

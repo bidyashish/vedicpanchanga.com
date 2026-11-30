@@ -1,8 +1,6 @@
 const ar: Record<string, string> = {
   brand_name: "بانشانغا الفيدية",
-  jyotisha: "॥ ज्योतिष ॥",
   computed_with: "محسوبة بـ Swiss Ephemeris · بيوت الإشارة الكاملة",
-  language: "اللغة",
 
   nav_kundali: "كونداليني",
   nav_panchang: "بانشانغا",
@@ -45,7 +43,6 @@ const ar: Record<string, string> = {
   festivals_today: "اليوم",
   festivals_tomorrow: "غدًا",
   festivals_in_days: "بعد {0} يومًا",
-  festivals_ongoing: "جارٍ",
   festivals_ended: "انتهى",
   festivals_day_of: "اليوم {0} من {1}",
   festivals_tithi_span: "تيثي",

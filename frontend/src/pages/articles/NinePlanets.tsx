@@ -78,7 +78,7 @@ export function NinePlanets() {
       <Section title={t("art_planets_h3")}>
         <div className="space-y-3 text-meta text-ink leading-relaxed">
           <p>{t("art_planets_p4")}</p>
-          <ul className="list-disc pl-5 space-y-2">
+          <ul className="list-disc ps-5 space-y-2">
             <li>{t("art_planets_li1")}</li>
             <li>{t("art_planets_li2")}</li>
             <li>{t("art_planets_li3")}</li>

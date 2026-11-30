@@ -91,7 +91,7 @@ export function PrivacyPage() {
       <Section title="Account Data (Optional)">
         <div className="space-y-3 text-meta text-ink leading-relaxed">
           <p>If you create an account, we store the following on our server:</p>
-          <ul className="list-disc pl-5 space-y-1">
+          <ul className="list-disc ps-5 space-y-1">
             <li>
               <strong>Profile:</strong> your email address, the display name and profile picture
               provided by Google (if you sign in with Google), your Google account identifier, and
@@ -147,7 +147,7 @@ export function PrivacyPage() {
 
       <Section title="Third-Party Services">
         <div className="space-y-3 text-meta text-ink leading-relaxed">
-          <ul className="list-disc pl-5 space-y-1">
+          <ul className="list-disc ps-5 space-y-1">
             <li>
               <strong>OpenStreetMap Nominatim</strong> - used for city search and reverse geocoding.
               Standard request metadata is processed under their policy.
@@ -218,7 +218,7 @@ export function PrivacyPage() {
             ads to users based on their visit to our sites and/or other sites on the Internet.
           </p>
           <p>You can opt out of personalized advertising:</p>
-          <ul className="list-disc pl-5 space-y-1">
+          <ul className="list-disc ps-5 space-y-1">
             <li>
               <a
                 href="https://www.google.com/settings/ads"
@@ -294,7 +294,7 @@ export function PrivacyPage() {
 
       <Section title="Contact">
         <div className="space-y-3 text-meta text-ink leading-relaxed">
-          <ul className="list-disc pl-5 space-y-1">
+          <ul className="list-disc ps-5 space-y-1">
             <li>
               General:{" "}
               <a

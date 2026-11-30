@@ -22,10 +22,16 @@ export function SegmentTable({ segments, nameHeader, tz, testId, nameLookup }: P
   return (
     <table className="w-full text-sm" data-testid={testId}>
       <thead>
-        <tr className="text-ink-soft border-b border-parchment-200">
-          <th className="py-1.5 pe-3 font-medium eyebrow text-start">{nameHeader}</th>
-          <th className="py-1.5 pe-3 font-medium eyebrow num text-start">{t("col_time")}</th>
-          <th className="py-1.5 font-medium eyebrow text-end">{t("col_result")}</th>
+        <tr className="border-b border-parchment-200">
+          <th scope="col" className="table-head py-1.5 pe-3">
+            {nameHeader}
+          </th>
+          <th scope="col" className="table-head py-1.5 pe-3">
+            {t("col_time")}
+          </th>
+          <th scope="col" className="table-head py-1.5 text-end">
+            {t("col_result")}
+          </th>
         </tr>
       </thead>
       <tbody>
@@ -35,7 +41,9 @@ export function SegmentTable({ segments, nameHeader, tz, testId, nameLookup }: P
             className="border-b border-parchment-200/60 last:border-0"
             data-testid={testId ? `${testId}-row-${i}` : undefined}
           >
-            <td className="py-1.5 pe-3 font-serif text-ink">{renderName(s.name)}</td>
+            <th scope="row" className="py-1.5 pe-3 text-start font-serif font-normal text-ink">
+              {renderName(s.name)}
+            </th>
             <td className="py-1.5 pe-3 num text-ink">
               {formatTime(s.start, tz)} – {formatTime(s.end, tz)}
             </td>

@@ -1,8 +1,6 @@
 const ta: Record<string, string> = {
   brand_name: "வேத பஞ்சாங்கம்",
-  jyotisha: "॥ ज्योतिष ॥",
   computed_with: "Swiss Ephemeris கணக்கீடு · முழு ராசி பாவம்",
-  language: "மொழி",
 
   nav_kundali: "குண்டலி",
   nav_panchang: "பஞ்சாங்கம்",
@@ -45,7 +43,6 @@ const ta: Record<string, string> = {
   festivals_today: "இன்று",
   festivals_tomorrow: "நாளை",
   festivals_in_days: "{0} நாட்களில்",
-  festivals_ongoing: "நடைபெறுகிறது",
   festivals_ended: "முடிந்தது",
   festivals_day_of: "{1} இல் {0}ஆம் நாள்",
   festivals_tithi_span: "திதி",

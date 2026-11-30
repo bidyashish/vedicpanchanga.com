@@ -223,8 +223,8 @@ function Totals({ strip }: { strip: HeatStrip }) {
         return (
           <div
             key={c}
-            className="rounded-sm border border-parchment-200 bg-parchment-50 px-2.5 py-1.5 border-l-[3px]"
-            style={{ borderLeftColor: CAT_COLOR[c] }}
+            className="rounded-sm border border-parchment-200 bg-parchment-50 px-2.5 py-1.5 border-s-[3px]"
+            style={{ borderInlineStartColor: CAT_COLOR[c] }}
           >
             <div className="flex items-center gap-1.5 min-w-0">
               <span
@@ -514,7 +514,7 @@ function RunTable({
               onClick={() => onSelectTime(run.startMs)}
               aria-pressed={isSel}
               className={cn(
-                "w-full text-left grid grid-cols-2 gap-x-3 gap-y-1 px-3 py-2 border-t border-parchment-200 items-start transition-colors hover:bg-parchment-100/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-saffron",
+                "w-full text-start grid grid-cols-2 gap-x-3 gap-y-1 px-3 py-2 border-t border-parchment-200 items-start transition-colors hover:bg-parchment-100/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-saffron",
                 cols,
                 isSel && "bg-parchment-100",
               )}

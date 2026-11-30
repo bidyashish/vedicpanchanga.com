@@ -24,9 +24,9 @@ export function TimeBand({
   return (
     <div
       data-testid={testId}
-      className="rounded-sm px-3 py-2.5 border-l-[3px] border bg-parchment-50 transition-colors hover:bg-parchment-100"
+      className="rounded-sm px-3 py-2.5 border-s-[3px] border bg-parchment-50 transition-colors hover:bg-parchment-100"
       style={{
-        borderLeftColor: color,
+        borderInlineStartColor: color,
         borderTopColor: "var(--border-soft)",
         borderRightColor: "var(--border-soft)",
         borderBottomColor: "var(--border-soft)",

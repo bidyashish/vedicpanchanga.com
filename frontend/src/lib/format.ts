@@ -71,9 +71,17 @@ const TIME_OPTS: Intl.DateTimeFormatOptions = {
   hour12: true,
 };
 
+// A clock time ("06:50 AM") is Latin digits plus a Latin meridiem. Dropped
+// into right-to-left text the browser reorders its pieces and, in a range,
+// swaps them with the neighbouring time ("AM - 07:44 AM 06:50"). Unicode
+// isolates keep each time intact while the sentence still flows RTL.
+function isolateLtr(s: string): string {
+  return `\u2066${s}\u2069`;
+}
+
 export function formatTime(iso?: string | null, tz?: string): string {
   if (!iso) return "-";
-  return formatIntl(new Date(iso), { ...TIME_OPTS, timeZone: tz });
+  return isolateLtr(formatIntl(new Date(iso), { ...TIME_OPTS, timeZone: tz }));
 }
 
 // "HH:MM" -> "05:35 AM" for display; the underlying form value stays "05:35".
@@ -95,7 +103,7 @@ export function meridiemLabels(): { am: string; pm: string } {
 export function formatTimeWithDate(iso?: string | null, tz?: string, refDate?: string): string {
   if (!iso) return "-";
   const d = new Date(iso);
-  const timePart = formatIntl(d, { ...TIME_OPTS, timeZone: tz });
+  const timePart = isolateLtr(formatIntl(d, { ...TIME_OPTS, timeZone: tz }));
   if (!refDate) return timePart;
   const refDay = new Date(refDate + "T00:00:00").toLocaleDateString("en-CA", {
     timeZone: tz,

@@ -10,7 +10,7 @@ export function KeyValueGrid({ rows }: { rows: { label: string; value: ReactNode
           className="flex items-baseline justify-between border-b border-parchment-200 py-1.5 gap-3 last:border-0 sm:[&:nth-last-child(2)]:border-0"
         >
           <span className="text-mini text-ink-soft">{r.label}</span>
-          <span className="text-meta text-ink text-right font-medium num">{r.value}</span>
+          <span className="text-meta text-ink text-end font-medium num">{r.value}</span>
         </div>
       ))}
     </div>

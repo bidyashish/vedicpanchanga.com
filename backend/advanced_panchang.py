@@ -154,7 +154,6 @@ AMRITA_SIDDHI = {
 _TF = TimezoneFinder()
 
 NAK_SPAN = 360.0 / 27
-SIGN_SPAN = 30.0
 
 # ---- Helpers ----
 

@@ -1,8 +1,6 @@
 const ne: Record<string, string> = {
   brand_name: "वैदिक पञ्चाङ्ग",
-  jyotisha: "॥ ज्योतिष ॥",
   computed_with: "Swiss Ephemeris बाट गणना · पूर्ण-राशि भाव",
-  language: "भाषा",
 
   nav_kundali: "कुण्डली",
   nav_panchang: "पञ्चाङ्ग",
@@ -45,7 +43,6 @@ const ne: Record<string, string> = {
   festivals_today: "आज",
   festivals_tomorrow: "भोलि",
   festivals_in_days: "{0} दिनमा",
-  festivals_ongoing: "चलिरहेको",
   festivals_ended: "समाप्त",
   festivals_day_of: "{1} मध्ये {0}औँ दिन",
   festivals_tithi_span: "तिथि",

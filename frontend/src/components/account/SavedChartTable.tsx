@@ -115,7 +115,7 @@ export function SavedChartTable({ charts, limit, loading, onOpen, onEdit, onDele
         <div className="overflow-x-auto border border-parchment-200 rounded-sm">
           <table className="w-full border-collapse text-meta">
             <thead>
-              <tr className="eyebrow-lg border-b border-parchment-200">
+              <tr className="border-b border-parchment-200">
                 <th scope="col" className={`${TH} w-8`}>
                   #
                 </th>

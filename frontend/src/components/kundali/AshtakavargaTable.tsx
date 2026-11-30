@@ -23,11 +23,11 @@ export function AshtakavargaTable({ ashtakavarga }: { ashtakavarga: Ashtakavarga
                 {t("th_planet")}
               </th>
               {Array.from({ length: 12 }, (_, i) => i + 1).map((s) => (
-                <th key={s} scope="col" className="table-head py-2 px-2 !text-center">
+                <th key={s} scope="col" className="table-head py-2 px-2 text-center">
                   {a.signShort(s)}
                 </th>
               ))}
-              <th scope="col" className="table-head py-2 px-2 !text-center">
+              <th scope="col" className="table-head py-2 px-2 text-center">
                 {t("th_total")}
               </th>
             </tr>
