@@ -34,7 +34,8 @@ Per-folder docs:
 [`infra/README.md`](infra/README.md) ·
 [`backend/tests/README.md`](backend/tests/README.md) ·
 [`CONTRIBUTING.md`](CONTRIBUTING.md) ·
-[`CHANGELOG.md`](CHANGELOG.md)
+[`CHANGELOG.md`](CHANGELOG.md) ·
+[`docs/calculation-reference.md`](docs/calculation-reference.md) (how every value is calculated)
 
 ---
 
@@ -191,6 +192,8 @@ vedicpanchanga.com/
 │   ├── setup-vps.sh         # one-shot VPS provisioning (idempotent)
 │   ├── auto-update-cron.sh  # pull, rebuild, restart (cron + manual)
 │   └── grafana/             # monitoring stack (Prometheus + Grafana + Blackbox)
+├── docs/calculation-reference.md  # index of the calculation docs
+├── docs/calculations/       # formulas, conventions, lookup tables, worked examples
 ├── docs/i18n/               # translated copies of this README
 ├── Makefile                 # bundled workflow targets (make help)
 ├── CHANGELOG.md             # release history

@@ -156,6 +156,15 @@ src/
 - **Tests:** mirror the module they cover: `transits.py` ->
   `tests/test_transits.py`.
 
+### Calculation docs
+
+[`docs/calculation-reference.md`](docs/calculation-reference.md) indexes the
+formula documentation in `docs/calculations/`. When you change a formula, a
+constant, a lookup table or a convention, update the matching page in the same
+commit. The worked examples there are pinned by
+`backend/tests/test_docs_examples.py`, so a failing test means either the
+change was unintended or the page needs the new numbers.
+
 ### Imports
 
 - Backend: prefer absolute imports (`from calculator import compute_chart`).

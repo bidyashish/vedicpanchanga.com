@@ -1,0 +1,220 @@
+# Auspicious and inauspicious periods
+
+All windows on this page are part of the `GET /api/get-panchang` response and
+are computed for the panchang day of the requested date and place. Inputs are
+the sunrise, sunset and next-sunrise instants
+([sunrise-and-sunset.md](sunrise-and-sunset.md)), the ISO weekday of the
+sunrise date (1 = Monday ... 7 = Sunday) and the day's tithi / nakshatra /
+karana spans ([panchanga.md](panchanga.md)).
+
+Common rules:
+
+- "Day" = sunrise to sunset; "night" = sunset to next sunrise. Lengths vary
+  with season and latitude; nothing here uses fixed clock hours unless stated.
+- Start / end are ISO local times. Values that come through `_iso` are rounded
+  to the second; Hora and Gowri segments are cut with `datetime` arithmetic and
+  can carry fractional seconds.
+- A segment's end equals the next segment's start (half-open intervals).
+- If the Sun does not rise or set that day, the day-division windows are
+  omitted.
+
+## Rahu Kalam, Yamaganda, Gulika Kalam
+
+**Kind:** convention (division of the day) + lookup (which eighth).
+Source: `advanced_panchang._eight_segments`, tables in `constants.py`.
+
+Formula: `segment = (sunset - sunrise) / 8`; window number `n` (1-8) runs from
+`sunrise + (n - 1) * segment` to `sunrise + n * segment`.
+
+| ISO weekday | Rahu Kalam (`RAHU_KAAL_SEGMENT`) | Yamaganda (`YAMAGANDA_SEGMENT`) | Gulika (`GULIKA_SEGMENT`) |
+| --- | --- | --- | --- |
+| 1 Mon | 2 | 4 | 6 |
+| 2 Tue | 7 | 3 | 5 |
+| 3 Wed | 5 | 2 | 4 |
+| 4 Thu | 6 | 1 | 3 |
+| 5 Fri | 4 | 7 | 2 |
+| 6 Sat | 3 | 6 | 1 |
+| 7 Sun | 8 | 5 | 7 |
+
+Only the daytime windows are computed (no night Rahu Kalam / Gulika).
+
+These three tables are traditional lookups. They are exercised by the API
+shape tests but are not pinned value-by-value against an external almanac.
+
+## Muhurta-based windows
+
+**Kind:** convention. Source: `advanced_panchang._muhurta_timings`.
+
+`day_muhurta = (sunset - sunrise) / 15`, `night_muhurta = (next_sunrise - sunset) / 15`.
+
+| Window | Rule |
+| --- | --- |
+| Brahma Muhurta | `sunrise - 2 * night_muhurta` to `sunrise - 1 * night_muhurta` (14th night muhurta; uses the coming night's length) |
+| Pratah Sandhya | fixed 60 minutes ending at sunrise |
+| Abhijit | one day muhurta centred on madhyahna (the 8th of 15). **Returned as `null` on Wednesday**, where the 8th muhurta is Dur Muhurtam |
+| Vijay Muhurta | 11th day muhurta: `sunrise + 10 * day_muhurta` to `+ 11 *` |
+| Godhuli Muhurta | fixed 24 minutes: sunset - 12 min to sunset + 12 min |
+| Sayahna Sandhya | fixed 60 minutes starting at sunset |
+| Nishita Muhurta | 8th night muhurta: `sunset + 7 * night_muhurta` to `+ 8 *` |
+
+The fixed-length windows (Pratah / Sayahna Sandhya, Godhuli) are
+approximations of rules that almanacs usually state in ghatikas or muhurtas.
+
+### Dur Muhurtam
+
+**Kind:** lookup. Source: `_dur_muhurtam`, `panchang_constants.DUR_MUHURTA`.
+
+Muhurta number `n` of the day runs from `sunrise + (n - 1) * day_muhurta`.
+
+| ISO weekday | Day muhurtas | Night muhurtas (`DUR_MUHURTA_NIGHT`) |
+| --- | --- | --- |
+| 1 Mon | 9, 12 | |
+| 2 Tue | 4 | 7 |
+| 3 Wed | 8 | |
+| 4 Thu | 6, 12 | |
+| 5 Fri | 4, 9 | |
+| 6 Sat | 1, 2 | |
+| 7 Sun | 14 | |
+
+Reference: DrikPanchang New Delhi, Feb / Jun / Oct 2026
+(`tests/test_dur_muhurtam.py`).
+
+## Varjyam and Amrit Kalam
+
+**Kind:** lookup scaled by an astronomical span.
+Source: `advanced_panchang._compute_varjyam_amrit`, `VARJYAM_GHATIKAS`.
+
+For every nakshatra that touches the day, with true span `T = end - start`:
+
+- `ghatika = T / 60`
+- Varjyam starts at `start + VARJYAM_GHATIKAS[nakshatra] * ghatika`
+- Varjyam lasts `1.6 * ghatika`
+- Amrit Kalam starts at `start + ((VARJYAM_GHATIKAS[nakshatra] + 26.67) mod 60) * ghatika`
+  and lasts `1.6 * ghatika`
+
+`VARJYAM_GHATIKAS` (Ashwini..Revati): 50, 24, 30, 40, 14, 21, 30, 20, 32, 30,
+20, 18, 21, 20, 14, 14, 10, 14, 56, 24, 20, 10, 10, 18, 16, 24, 30.
+
+Unverified points (do not rely on these two windows without checking):
+
+- **Duration.** The classical Varjyam is 4 ghatikas of the nakshatra (96
+  minutes for a 24-hour nakshatra, which is 1.6 **hours**). The code uses 1.6
+  **ghatikas**, about 42 minutes. `tyajyam.compute_nakshatra_tyajyam` computes
+  the same concept with a fixed 96-minute duration, so the response carries two
+  different lengths for one window. This looks like a unit mix-up.
+- **Amrit Kalam** is an approximation ("Varjyam + 26.67 ghatikas, wrapped");
+  the classical rule has its own per-nakshatra start table.
+
+## Sarvartha Siddhi and Amrita Siddhi Yoga
+
+**Kind:** lookup. Source: `_compute_siddhi_yogas`, tables `SARVARTHA_SIDDHI`
+and `AMRITA_SIDDHI` in `advanced_panchang.py`.
+
+A window is reported for each nakshatra span of the day whose nakshatra is in
+the weekday's set; the window is the whole nakshatra span (true start to true
+end, not clipped to the day).
+
+Unverified point: the Monday set in `SARVARTHA_SIDDHI` is `{3, 4, 7, 17}` =
+Rohini, Mrigashira, Pushya, **Jyeshtha**, while its own comment names
+Anuradha (16) and ends with "adjusting". The commonly published Monday list is
+Rohini, Mrigashira, Pushya, Anuradha, Shravana.
+
+## Bhadra (Vishti)
+
+**Kind:** astronomical span of a lookup-named karana. Every Vishti karana in
+`karana_sequence` is listed under `inauspicious_timings.bhadra` with its true
+start and end. Bhadra's mukha / puccha subdivision and its loka (heaven / earth
+/ underworld by Moon sign) are not computed in the daily panchang
+(`festivals.py` uses a proportional puccha split for Holika Dahan only).
+
+## Ganda Mula and Ravi Yoga
+
+**Kind:** lookup. Source: `panchang_extras.py`.
+
+- Ganda Mula: reported when the nakshatra at sunrise is one of Ashwini,
+  Ashlesha, Magha, Jyeshtha, Mula, Revati; ends when that nakshatra ends.
+- Ravi Yoga: `offset = ((moon_nakshatra - sun_nakshatra) mod 27) + 1`; present
+  when `offset` is in `{4, 6, 9, 10, 13, 20}`; window = sunrise to the end of
+  the Moon's nakshatra.
+
+Only the nakshatra running at sunrise is tested; a qualifying nakshatra that
+begins later in the day is not reported until the next day.
+
+## Hora
+
+**Kind:** convention + lookup. Source: `hora.py` (`compute_hora`).
+
+- 12 equal day horas (sunrise to sunset) and 12 equal night horas (sunset to
+  next sunrise).
+- Lords follow `HORA_CYCLE` = Sun, Venus, Mercury, Moon, Saturn, Jupiter, Mars.
+- The first day hora belongs to the weekday lord (`HORA_DAY_START`); the night
+  continues the same cycle (the first night hora is 12 mod 7 = 5 places on).
+- `auspicious` is true for Jupiter, Venus, Mercury, Moon.
+
+## Gowri Panchangam
+
+**Kind:** convention + lookup. Source: `gowri_panchang.py`.
+
+- 8 equal day segments and 8 equal night segments.
+- Names cycle through Soram, Uthi, Visham, Amridha, Rogam, Labam, Dhanam,
+  Sugam. First day segment by weekday (`GOWRI_DAY_START`): Mon Amridha,
+  Tue Rogam, Wed Labam, Thu Sugam, Fri Visham, Sat Soram, Sun Uthi.
+- The night starts 5 names after the day's first (`GOWRI_NIGHT_START`).
+- Auspicious: Amridha, Sugam, Labam, Dhanam, Uthi.
+
+Regional almanacs disagree on the night rotation; change the two tables if
+your source differs.
+
+## Nalla Neram
+
+**Kind:** derived. Source: `nalla_neram.compute_nalla_neram`.
+
+Take the auspicious day horas (Jupiter, Venus, Mercury, Moon), subtract Rahu
+Kalam, Yamaganda and Gulika Kalam, and drop any remainder shorter than 5
+minutes. This is this project's definition; printed Tamil almanacs publish
+fixed Nalla Neram tables per weekday that will not match minute for minute.
+
+## Tyajyam
+
+Source: `tyajyam.py` (`compute_tyajyam` assembles all ten into
+`panchang["tyajyam"]`).
+
+| Type | Rule | Kind |
+| --- | --- | --- |
+| Nakshatra Tyajyam | start = nakshatra start + span * num / den from `NAKSHATRA_TYAJYAM_RATIO` (27 rows); fixed 96 minutes | lookup scaled by span |
+| Tithi Tyajyam | start = tithi start + span * num / den from `_TITHI_TYAJYAM_BASE` (same table for both pakshas; Purnima 29/60, Amavasya 1/10); fixed 96 minutes. The span is the **true** tithi span, not clipped to the next sunrise | lookup scaled by span |
+| Vara Tyajyam | start = sunrise + N nazhigai (1 nazhigai = 24 minutes), N = Mon 42, Tue 31, Wed 42, Thu 31, Fri 21, Sat 14, Sun 32; fixed 90 minutes | lookup |
+| Amritadi Yogam | weekday x nakshatra table `_AMRITADI_TABLE` (27 x 7) -> Amrita / Siddha / Marana / Prabalarishta | lookup |
+| Lagna Tyajyam | the defective tenth of each rising sign: at the beginning for Aries, Taurus, Virgo, Sagittarius; middle for Gemini, Leo, Libra, Aquarius; end for Cancer, Scorpio, Capricorn, Pisces | convention on Udaya Lagna spans |
+| Karana Tyajyam | the spans of Vishti, Chatushpada and Naga karanas | lookup |
+| Gowri Tyajyam | the inauspicious Gowri segments (Soram, Visham, Rogam) | lookup |
+| Dosha Tyajyam | solar / lunar eclipses intersecting the local day (`swe.sol_eclipse_when_glob`, `swe.lun_eclipse_when`, global circumstances, not filtered for local visibility) and Guru / Sukra Asthamanam: tropical elongation from the Sun at mid-day within 11 degrees (Jupiter), 10 degrees (Venus direct) or 8 degrees (Venus retrograde) | astronomical + convention |
+| Tamil Month Avoidables | per Tamil solar month lists of tithis, nakshatras and lagnas to avoid (`TAMIL_MONTH_AVOIDABLES`), intersected with the day's spans | lookup |
+| Tithi-Lagna Tyajyam | for each tithi of the day, the spans where a lagna from `TITHI_AVOIDABLE_LAGNAS` is rising | lookup |
+
+The Amritadi table is pinned cell by cell in
+`tests/test_tyajyam.py::test_amritadi_table_matches_source`. Sources for the
+ratio tables are Tamil panchangam conventions transcribed into the module;
+they are not cross-checked against a second almanac.
+
+## Worked example
+
+New Delhi, Thursday 2026-09-17: sunrise 06:06:47, sunset 18:24:17, next sunrise
+06:07:16. Day length 12 h 17 m 30 s = 737.5 minutes.
+
+| Window | Working | Result |
+| --- | --- | --- |
+| Rahu Kalam | 737.5 / 8 = 92.1875 min; Thursday = 6th eighth; 06:06:47 + 5 x 92.1875 min | 13:47:43 - 15:19:54 |
+| Yamaganda | Thursday = 1st eighth | 06:06:47 - 07:38:58 |
+| Gulika Kalam | Thursday = 3rd eighth | 09:11:09 - 10:43:21 |
+| Abhijit | day muhurta 737.5 / 15 = 49.1667 min; madhyahna 12:15:32 +/- 24 m 35 s | 11:50:57 - 12:40:07 |
+| Vijay Muhurta | 06:06:47 + 10 x 49.1667 min | 14:18:27 - 15:07:37 |
+| Dur Muhurtam | Thursday = day muhurtas 6 and 12 | 10:12:37 - 11:01:47, 15:07:37 - 15:56:47 |
+| Brahma Muhurta | night muhurta 702.98 / 15 = 46.87 min; sunrise - 2 x to - 1 x | 04:33:03 - 05:19:55 |
+| Nishita Muhurta | sunset + 7 x 46.87 min | 23:52:21 - 00:39:12 |
+| First day hora | Thursday -> Jupiter; 737.5 / 12 = 61.458 min | 06:06:47 - 07:08:14.5 |
+| First Gowri | Thursday -> Sugam | 06:06:47 - 07:38:58.25 |
+| Varjyam (Anuradha) | span 16 Sep 17:22:46 to 17 Sep 19:53:54 = 1591.13 min; ghatika 26.52 min; start + 10 ghatika; length 1.6 ghatika | 16 Sep 21:47:57 - 22:30:23 |
+| Nakshatra Tyajyam (Anuradha) | same start, fixed 96 min | 16 Sep 21:47:57 - 23:23:57 |
+
+Pinned in `backend/tests/test_docs_examples.py` (1 second tolerance).

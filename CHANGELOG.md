@@ -7,6 +7,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **Calculation reference** (#106). `docs/calculation-reference.md` and eight pages under `docs/calculations/` document every Panchanga and chart calculation: source function, inputs and units, formula, algorithm, constants and lookup tables, output, edge cases, and whether each rule is astronomical, a convention or a lookup. Includes worked examples (New Delhi 2026-09-17 panchang, 1990-01-01 birth chart), a map of which tests are pinned to DrikPanchang versus self-consistency, and a list of 20 unverified or ambiguous rules. No calculation was changed.
+- `backend/tests/test_docs_examples.py` pins the documented worked examples (15 tests) so the docs cannot drift from the code.
+
 ### Changed
 
 - **Home page shows today first.** Sun & Moon, the five limbs, auspicious and inauspicious timings and Rashi & Nakshatra now come before the Lagna Kundali chart and its planet table, so a first-time visitor sees today's panchang without scrolling past a birth chart.
