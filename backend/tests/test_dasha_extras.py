@@ -83,3 +83,38 @@ def test_pratyantar_count_and_sequence_starts_with_ad_lord(knk_chart):
     assert pds[0]["lord"] == ad["lord"]
     pd_total = sum(p["years"] for p in pds)
     assert abs(pd_total - ad["years"]) < 1e-3
+
+
+def test_benefit_houses_cover_all_nine_lords(delhi_chart, chart_module):
+    """Every Vimshottari lord gets a non-empty, duplicate-free house list."""
+    houses = delhi_chart["dasha_benefit_houses"]
+    assert set(houses) == set(chart_module.DASHA_SEQUENCE)
+    for lord, lst in houses.items():
+        assert lst, f"{lord} has no benefit houses"
+        assert len(lst) == len(set(lst))
+        assert all(1 <= h <= 12 for h in lst)
+
+
+def test_benefit_houses_star_lord_first():
+    """Star lord's houses (occupied, then owned) precede the lord's own."""
+    from dasha_extras import compute_benefit_houses
+
+    # Aries lagna. Rahu sits in house 5 in Mars's star; Mars sits in house 3
+    # and owns Aries (1) and Scorpio (8).
+    planets = [
+        {"name": "Rahu", "house": 5, "nakshatra_lord": "Mars"},
+        {"name": "Mars", "house": 3, "nakshatra_lord": "Mars"},
+    ]
+    houses = compute_benefit_houses(planets, asc_sign=1)
+    assert houses["Rahu"] == [3, 1, 8, 5]
+    assert houses["Mars"] == [3, 1, 8]
+
+
+def test_antardashas_end_with_their_mahadasha(delhi_chart, knk_chart):
+    """The last Antardasha ends exactly when its Mahadasha does - including
+    the first, partial Mahadasha (it used to drift by hours)."""
+    for chart in (delhi_chart, knk_chart):
+        for md in chart["dasha_antar"]:
+            last_end = datetime.fromisoformat(md["antardashas"][-1]["end"])
+            gap = abs((last_end - datetime.fromisoformat(md["end"])).total_seconds())
+            assert gap < 1, f"{md['lord']} sub-periods end {gap:.0f}s off"

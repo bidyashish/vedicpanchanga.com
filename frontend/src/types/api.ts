@@ -260,6 +260,8 @@ export interface ChartData {
   varga_order: number[];
   dasha: DashaPeriod[];
   dasha_antar?: Mahadasha[];
+  /** Houses each Vimshottari lord delivers in its period, keyed by lord. */
+  dasha_benefit_houses?: Record<string, number[]>;
   ashtakavarga: Ashtakavarga;
   karakas?: Karaka[];
   karakamsa?: JaiminiChart;

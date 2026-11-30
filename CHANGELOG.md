@@ -9,6 +9,30 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
+- **Vimshottari Dasha rebuilt as a five-level viewer** (#107). The single
+  drill-down table became three linked parts: a Mahadasha list (sidebar when
+  there is room, horizontal selector on narrow screens), a "Current Dasha
+  Position" strip of five cards (Mahadasha to Prana) for an "As on" reference
+  date, and an expandable hierarchy with From / To / Duration / Benefit
+  Bhavas / Status (Completed, Running, Current, Next, Upcoming). The running
+  branch opens automatically and rows you open stay open while you switch
+  Mahadashas. Benefit Bhavas now come from the chart engine
+  (`dasha_benefit_houses` in the `/api/calculate` response) instead of being
+  derived in the UI. Dates are shown as DD/MM/YYYY in the chart's timezone;
+  Sukshma and Prana rows add the clock time. All labels, statuses and
+  duration units are translated in the 15 locales, and status is conveyed by
+  text and icon as well as colour. The "Age at Start" column and the
+  nakshatra lord shown beside each Mahadasha lord were dropped.
+
+- **Kundali tables made easier to read and to use without a mouse** (#107
+  follow-up). Graha Positions, Jaimini Karakas and Ashtakavarga share the
+  Dasha viewer's plain column headers (no forced uppercase or letter
+  spacing, which hurt Indic, CJK and RTL scripts), carry captions and
+  row / column headers for screen readers, and keep their first column
+  pinned while the rest scrolls sideways. Each planet name in Graha
+  Positions is now a real button, so the detail dialog opens from the
+  keyboard.
+
 - **Auspicious Time Heatmap: 5-minute blocks, more categories, favourable
   timings per Lagna** (#92 follow-up). Slots shrank from 15 to 5 minutes so
   short favourable spans are no longer swallowed by a neighbouring block. New
@@ -104,6 +128,14 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- **First Mahadasha sub-periods ended hours early.** Its Antardashas were
+  anchored on birth plus a balance rounded to three decimals, so they (and
+  every Pratyantar, Sukshma and Prana under them) ran up to about 4 hours
+  ahead of the Mahadasha boundary. They are now anchored on the exact end.
+- **Dasha period boundaries no longer shift with the browser's timezone.**
+  The backend sends dasha timestamps as UTC without an offset and the UI
+  parsed them as browser-local time, moving every boundary by the viewer's
+  UTC offset (#107).
 - **Tarabalam** no longer lists the native's own (Janma) nakshatra as good.
   Only Sampat, Kshema, Sadhaka, Mitra and Ati Mitra count, which yields the
   same 15 nakshatras DrikPanchang shows (users had reported the Chandrabalam /

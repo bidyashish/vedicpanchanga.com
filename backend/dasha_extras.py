@@ -11,7 +11,7 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Any, Dict, List
 
-from calculator import DASHA_SEQUENCE, DASHA_YEARS, _add_years
+from calculator import DASHA_SEQUENCE, DASHA_YEARS, SIGN_LORDS, _add_years
 
 
 def _antardashas_for(
@@ -48,8 +48,10 @@ def compute_antardashas(
         lord = md["lord"]
         total_yrs = float(DASHA_YEARS[lord])
         if i == 0:
-            elapsed = total_yrs - float(md["years"])
-            concept_start = _add_years(birth_dt_utc, -elapsed)
+            # Anchor on the exact end, not on birth + the rounded balance in
+            # `years`: that rounding (3 decimals) shifted every sub-period of
+            # the first Mahadasha by up to ~4 hours.
+            concept_start = _add_years(datetime.fromisoformat(md["end"]), -total_yrs)
         else:
             concept_start = datetime.fromisoformat(md["start"])
         ad_list = _antardashas_for(lord, total_yrs, concept_start)
@@ -79,3 +81,40 @@ def compute_pratyantars(antardasha: Dict[str, Any]) -> List[Dict[str, Any]]:
         )
         cur = pd_end
     return out
+
+
+def compute_benefit_houses(
+    planets: List[Dict[str, Any]],
+    asc_sign: int,
+) -> Dict[str, List[int]]:
+    """Houses a dasha lord delivers during its period, per Vimshottari lord.
+
+    Star-lord-first reading: the houses signified by the lord's nakshatra
+    lord (house occupied, then houses owned) come first, followed by the
+    lord's own (occupied, then owned). Whole-sign houses from the D1
+    ascendant; duplicates are dropped, order is significant. Rahu and Ketu
+    own no sign, so they contribute only the house they occupy.
+    """
+    by_name = {p["name"]: p for p in planets}
+
+    def houses_of(name: str) -> List[int]:
+        planet = by_name.get(name)
+        if planet is None:
+            return []
+        out = [planet["house"]]
+        for sign_idx, owner in enumerate(SIGN_LORDS):
+            if owner == name:
+                out.append(((sign_idx + 1 - asc_sign) % 12) + 1)
+        return out
+
+    result: Dict[str, List[int]] = {}
+    for lord in DASHA_SEQUENCE:
+        planet = by_name.get(lord)
+        if planet is None:
+            continue
+        ordered: List[int] = []
+        for house in houses_of(planet["nakshatra_lord"]) + houses_of(lord):
+            if house not in ordered:
+                ordered.append(house)
+        result[lord] = ordered
+    return result

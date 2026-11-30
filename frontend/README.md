@@ -95,7 +95,7 @@ src/
 │   │                       MandalaMark, ShareLinkButton, ThemeToggle
 │   ├── kundali/            BirthForm, BirthHeader, ChartTabs, VedicChart (North Indian),
 │   │                       SouthIndianChart, WesternChart, PlanetsTable, PlanetDetailModal,
-│   │                       PlanetGuide, DashaTable, AshtakavargaTable, DrishtiPanel,
+│   │                       PlanetGuide, DashaViewer, AshtakavargaTable, DrishtiPanel,
 │   │                       JaiminiSection, OmGlyph
 │   ├── panchang/           Section, TimeBand, TimeCard, LimbCol, KeyValueGrid, TransitList,
 │   │                       AuspiciousTimings, InauspiciousTimings, AuspiciousHeatmap,

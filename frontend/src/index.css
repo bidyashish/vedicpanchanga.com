@@ -678,6 +678,16 @@
     text-transform: uppercase;
     color: var(--ink-muted);
   }
+  /* Data-table column header: sentence case and no tracking, so it stays
+     readable in Indic, CJK and RTL scripts (uppercase is a no-op there). */
+  .table-head {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--ink-soft);
+    white-space: nowrap;
+    text-align: start;
+  }
   .label {
     font-size: 14px;
     line-height: 1.55;

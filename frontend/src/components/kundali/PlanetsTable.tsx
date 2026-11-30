@@ -1,5 +1,6 @@
 import { useI18n } from "@/i18n";
 import { useAstro } from "@/i18n/astro";
+import { FOCUS_RING } from "@/components/kundali/DashaParts";
 import { planetColor } from "@/lib/planets";
 import type { DrishtiData, FriendshipCode, Friendships, Planet } from "@/types/api";
 
@@ -61,6 +62,9 @@ function deriveDignity(p: Planet, friendships: Friendships | undefined): Dignity
   return FRIENDSHIP_TO_DIGNITY[code] ?? null;
 }
 
+// The body column stays put while the other ten scroll sideways.
+const STICKY = "sticky start-0 z-10 bg-parchment-50";
+
 interface Badge {
   label: string;
   fg: string;
@@ -106,105 +110,122 @@ export function PlanetsTable({ planets, ascendant, drishti, friendships, onSelec
   const { t } = useI18n();
   const a = useAstro();
   const rows = [ascendant, ...planets];
+  const cols = [
+    "col_sign",
+    "col_degree",
+    "col_sign_lord",
+    "col_nakshatra",
+    "col_nak_lord",
+    "col_pada",
+    "col_house",
+    "col_dignity",
+    "col_aspects",
+    "col_status",
+  ];
   return (
-    <div data-testid="planets-table" className="card p-2 sm:p-3 lg:p-4 overflow-x-auto">
+    <div data-testid="planets-table" className="card p-2 sm:p-3 lg:p-4">
       <h3 className="heading-section mb-3">{t("graha_positions")}</h3>
-      <table className="w-full text-start border-collapse">
-        <thead>
-          <tr className="eyebrow-lg border-b border-parchment-200">
-            <th className="py-2 pe-2 font-bold whitespace-nowrap text-start">{t("col_body")}</th>
-            <th className="py-2 pe-2 font-bold whitespace-nowrap text-start">{t("col_sign")}</th>
-            <th className="py-2 pe-2 font-bold num whitespace-nowrap text-start">
-              {t("col_degree")}
-            </th>
-            <th className="py-2 pe-2 font-bold whitespace-nowrap text-start">
-              {t("col_sign_lord")}
-            </th>
-            <th className="py-2 pe-2 font-bold whitespace-nowrap text-start">
-              {t("col_nakshatra")}
-            </th>
-            <th className="py-2 pe-2 font-bold whitespace-nowrap text-start">
-              {t("col_nak_lord")}
-            </th>
-            <th className="py-2 pe-2 font-bold whitespace-nowrap text-start w-16">
-              {t("col_pada")}
-            </th>
-            <th className="py-2 pe-2 font-bold whitespace-nowrap text-start w-16">
-              {t("col_house")}
-            </th>
-            <th className="py-2 pe-2 font-bold whitespace-nowrap text-start">{t("col_dignity")}</th>
-            <th className="py-2 pe-2 font-bold whitespace-nowrap text-start">{t("col_aspects")}</th>
-            <th className="py-2 font-bold whitespace-nowrap text-start">{t("col_status")}</th>
-          </tr>
-        </thead>
-        <tbody className="text-meta">
-          {rows.map((p) => {
-            const dignity = deriveDignity(p, friendships);
-            const badges = statusBadges(p, t, a);
-            return (
-              <tr
-                key={p.name}
-                className={`border-b border-parchment-200 last:border-0${onSelectPlanet ? " cursor-pointer hover:bg-parchment-50 transition-colors" : ""}`}
-                onClick={onSelectPlanet ? () => onSelectPlanet(p.abbr) : undefined}
-              >
-                <td
-                  className="py-2 pe-2 font-semibold whitespace-nowrap text-start"
-                  style={{ color: planetColor(p.abbr) }}
+      <div className="overflow-x-auto">
+        <table className="w-full text-start border-collapse">
+          <caption className="sr-only">{t("graha_positions")}</caption>
+          <thead>
+            <tr className="border-b border-parchment-200">
+              <th scope="col" className={`table-head py-2 pe-3 ${STICKY}`}>
+                {t("col_body")}
+              </th>
+              {cols.map((key) => (
+                <th key={key} scope="col" className="table-head py-2 pe-3 last:pe-0">
+                  {t(key)}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody className="text-meta">
+            {rows.map((p) => {
+              const dignity = deriveDignity(p, friendships);
+              const badges = statusBadges(p, t, a);
+              return (
+                <tr
+                  key={p.name}
+                  className={`border-b border-parchment-200 last:border-0${onSelectPlanet ? " cursor-pointer hover:bg-parchment-50 transition-colors" : ""}`}
+                  onClick={onSelectPlanet ? () => onSelectPlanet(p.abbr) : undefined}
                 >
-                  {a.planet(p.name)}
-                </td>
-                <td className="py-2 pe-2 whitespace-nowrap text-start">{a.sign(p.sign)}</td>
-                <td className="py-2 pe-2 num whitespace-nowrap tabular-nums text-start">
-                  {a.num(p.dms)}
-                </td>
-                <td className="py-2 pe-2 whitespace-nowrap text-start">{a.planet(p.sign_lord)}</td>
-                <td className="py-2 pe-2 whitespace-nowrap text-start">
-                  {a.nakshatra(p.nakshatra)}
-                </td>
-                <td className="py-2 pe-2 whitespace-nowrap text-start">
-                  {a.planet(p.nakshatra_lord)}
-                </td>
-                <td className="py-2 pe-2 num whitespace-nowrap tabular-nums text-start">
-                  {a.num(p.nakshatra_pada)}
-                </td>
-                <td className="py-2 pe-2 num whitespace-nowrap tabular-nums text-start">
-                  {a.num(p.house ?? "-")}
-                </td>
-                <td className="py-2 pe-2 whitespace-nowrap text-start">
-                  {dignity && (
-                    <span
-                      className="inline-block rounded-2xs px-2 py-0.5 text-mini font-bold"
-                      style={{
-                        color: DIGNITY_STYLE[dignity].fg,
-                        backgroundColor: DIGNITY_STYLE[dignity].bg,
-                      }}
-                    >
-                      {t(`dignity_${dignity}`)}
-                    </span>
-                  )}
-                </td>
-                <td className="py-2 pe-2 num whitespace-nowrap tabular-nums text-start">
-                  {drishti?.by_planet[p.abbr]?.aspected_houses.map((h) => a.num(h)).join(", ") ??
-                    "-"}
-                </td>
-                <td className="py-2 text-start">
-                  <div className="flex flex-wrap gap-1">
-                    {badges.map((b) => (
-                      <span
-                        key={b.label}
-                        className="inline-block rounded-2xs px-2 py-0.5 text-mini font-bold whitespace-nowrap"
-                        style={{ color: b.fg, backgroundColor: b.bg }}
+                  <th
+                    scope="row"
+                    className={`py-1 pe-3 font-semibold whitespace-nowrap text-start ${STICKY}`}
+                    style={{ color: planetColor(p.abbr) }}
+                  >
+                    {onSelectPlanet ? (
+                      <button
+                        type="button"
+                        aria-haspopup="dialog"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onSelectPlanet(p.abbr);
+                        }}
+                        className={`min-h-9 rounded-md px-1 text-start underline decoration-dotted underline-offset-4 ${FOCUS_RING}`}
                       >
-                        {b.label}
+                        {a.planet(p.name)}
+                      </button>
+                    ) : (
+                      a.planet(p.name)
+                    )}
+                  </th>
+                  <td className="py-2 pe-3 whitespace-nowrap text-start">{a.sign(p.sign)}</td>
+                  <td className="py-2 pe-3 num whitespace-nowrap tabular-nums text-start">
+                    {a.num(p.dms)}
+                  </td>
+                  <td className="py-2 pe-3 whitespace-nowrap text-start">
+                    {a.planet(p.sign_lord)}
+                  </td>
+                  <td className="py-2 pe-3 whitespace-nowrap text-start">
+                    {a.nakshatra(p.nakshatra)}
+                  </td>
+                  <td className="py-2 pe-3 whitespace-nowrap text-start">
+                    {a.planet(p.nakshatra_lord)}
+                  </td>
+                  <td className="py-2 pe-3 num whitespace-nowrap tabular-nums text-start">
+                    {a.num(p.nakshatra_pada)}
+                  </td>
+                  <td className="py-2 pe-3 num whitespace-nowrap tabular-nums text-start">
+                    {a.num(p.house ?? "-")}
+                  </td>
+                  <td className="py-2 pe-3 whitespace-nowrap text-start">
+                    {dignity && (
+                      <span
+                        className="inline-block rounded-2xs px-2 py-0.5 text-mini font-bold"
+                        style={{
+                          color: DIGNITY_STYLE[dignity].fg,
+                          backgroundColor: DIGNITY_STYLE[dignity].bg,
+                        }}
+                      >
+                        {t(`dignity_${dignity}`)}
                       </span>
-                    ))}
-                  </div>
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
+                    )}
+                  </td>
+                  <td className="py-2 pe-3 num whitespace-nowrap tabular-nums text-start">
+                    {drishti?.by_planet[p.abbr]?.aspected_houses.map((h) => a.num(h)).join(", ") ??
+                      "-"}
+                  </td>
+                  <td className="py-2 text-start">
+                    <div className="flex flex-wrap gap-1">
+                      {badges.map((b) => (
+                        <span
+                          key={b.label}
+                          className="inline-block rounded-2xs px-2 py-0.5 text-mini font-bold whitespace-nowrap"
+                          style={{ color: b.fg, backgroundColor: b.bg }}
+                        >
+                          {b.label}
+                        </span>
+                      ))}
+                    </div>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }

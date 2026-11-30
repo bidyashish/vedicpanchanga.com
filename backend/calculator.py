@@ -435,12 +435,13 @@ def compute_chart(
     d9_chart = varga_charts["d9"]["chart"]
 
     # Vimshottari Dasha (Mahadasha + Antardasha sub-periods)
-    from dasha_extras import compute_antardashas
+    from dasha_extras import compute_antardashas, compute_benefit_houses
 
     dasha = compute_vimshottari_dasha(
         planets["Moon"]["longitude"], utc_dt.replace(tzinfo=None)
     )
     dasha_antar = compute_antardashas(dasha, utc_dt.replace(tzinfo=None))
+    dasha_benefit_houses = compute_benefit_houses(list(planets.values()), asc_sign)
 
     # Ashtakavarga
     ashtakavarga = compute_ashtakavarga(planets, asc_sign)
@@ -504,6 +505,7 @@ def compute_chart(
         "varga_order": VARGA_ORDER,
         "dasha": dasha,
         "dasha_antar": dasha_antar,
+        "dasha_benefit_houses": dasha_benefit_houses,
         "karakas": karakas,
         "karakamsa": karakamsa_swamsa["karakamsa"],
         "swamsa": karakamsa_swamsa["swamsa"],

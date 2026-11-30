@@ -256,37 +256,6 @@ export function formatAge(birthIso: string, tz: string): string {
   return `${age.years}Y ${age.months}M ${age.days}D`;
 }
 
-export function ageBetween(birthIso: string, targetIso: string): string {
-  try {
-    const b = new Date(birthIso);
-    const t = new Date(targetIso);
-    const by = b.getUTCFullYear(),
-      bm = b.getUTCMonth() + 1,
-      bd = b.getUTCDate();
-    const ty = t.getUTCFullYear(),
-      tm = t.getUTCMonth() + 1,
-      td = t.getUTCDate();
-
-    let days = td - bd;
-    let months = tm - bm;
-    let years = ty - by;
-
-    if (days < 0) {
-      months--;
-      const prevMonth = new Date(ty, tm - 1, 0).getDate();
-      days += prevMonth;
-    }
-    if (months < 0) {
-      years--;
-      months += 12;
-    }
-    if (years < 0) return "-";
-    return `${years}Y ${months}M ${days}D`;
-  } catch {
-    return "-";
-  }
-}
-
 export function formatBirthDate(iso: string, tz: string): string {
   return formatIntl(new Date(iso), {
     dateStyle: "full",

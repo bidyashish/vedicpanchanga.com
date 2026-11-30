@@ -25,21 +25,22 @@ export function JaiminiSection({ karakas, karakamsa, swamsa }: Props) {
       {karakas && karakas.length > 0 && (
         <div className="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
           <table className="w-full text-start border-collapse">
+            <caption className="sr-only">{t("jaimini_title")}</caption>
             <thead>
-              <tr className="eyebrow-lg border-b border-parchment-200">
-                <th className="py-2 pe-3 font-bold whitespace-nowrap text-start w-16">
+              <tr className="border-b border-parchment-200">
+                <th scope="col" className="table-head py-2 pe-3 w-16">
                   {t("karaka_rank")}
                 </th>
-                <th className="py-2 pe-3 font-bold whitespace-nowrap text-start">
+                <th scope="col" className="table-head py-2 pe-3">
                   {t("karaka_role")}
                 </th>
-                <th className="py-2 pe-3 font-bold whitespace-nowrap text-start">
+                <th scope="col" className="table-head py-2 pe-3">
                   {t("karaka_planet")}
                 </th>
-                <th className="py-2 pe-3 font-bold whitespace-nowrap text-start">
+                <th scope="col" className="table-head py-2 pe-3">
                   {t("karaka_sign")}
                 </th>
-                <th className="py-2 font-bold whitespace-nowrap text-start">
+                <th scope="col" className="table-head py-2">
                   {t("karaka_degree")}
                 </th>
               </tr>
@@ -47,9 +48,12 @@ export function JaiminiSection({ karakas, karakamsa, swamsa }: Props) {
             <tbody className="text-meta">
               {karakas.map((k) => (
                 <tr key={k.abbr} className="border-b border-parchment-200 last:border-0">
-                  <td className="py-2 pe-3 num font-semibold text-saffron whitespace-nowrap text-start">
+                  <th
+                    scope="row"
+                    className="py-2 pe-3 num font-semibold text-saffron whitespace-nowrap text-start"
+                  >
                     {k.abbr}
-                  </td>
+                  </th>
                   <td className="py-2 pe-3 whitespace-nowrap text-start">{a.karaka(k.title)}</td>
                   <td
                     className="py-2 pe-3 font-semibold whitespace-nowrap text-start"

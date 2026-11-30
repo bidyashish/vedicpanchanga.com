@@ -116,7 +116,7 @@ backend/
 ├── server.py                  FastAPI app, request/response models, CORS, routes
 ├── auth.py                    optional API-key dependency (API_KEYS / AUTH_EXEMPT_ORIGINS)
 ├── calculator.py              compute_chart: planets, houses, dasha, ashtakavarga,
-│                              dasha_antar, karakas, karakamsa, friendships, kalsarpa,
+│                              dasha_antar, dasha_benefit_houses, karakas, karakamsa, friendships, kalsarpa,
 │                              placements, drishti
 ├── advanced_panchang.py       compute_detailed_panchang: full Drik panchang
 ├── panchang_extras.py         Ganda Mula + Ravi Yoga detectors

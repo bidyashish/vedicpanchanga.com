@@ -11,7 +11,7 @@ import {
 } from "@/components/kundali/ChartTabs";
 import { PlanetsTable } from "@/components/kundali/PlanetsTable";
 import { PlanetDetailModal } from "@/components/kundali/PlanetDetailModal";
-import { DashaTable } from "@/components/kundali/DashaTable";
+import { DashaViewer } from "@/components/kundali/DashaViewer";
 import { AshtakavargaTable } from "@/components/kundali/AshtakavargaTable";
 import { PlanetGuide } from "@/components/kundali/PlanetGuide";
 import { DrishtiPanel } from "@/components/kundali/DrishtiPanel";
@@ -601,12 +601,11 @@ export function KundaliPage({ sharedLocation, onLocationChange }: Props) {
                   onSelectPlanet={setSelectedPlanet}
                 />
               )}
-              <DashaTable
+              <DashaViewer
                 dasha={data.dasha}
                 dashaAntar={data.dasha_antar}
-                planets={filteredPlanets}
-                ascendant={data.ascendant}
-                birthIso={data.birth.local_time}
+                benefitHouses={data.dasha_benefit_houses}
+                timezone={data.birth.timezone}
               />
               <JaiminiSection
                 karakas={data.karakas}
