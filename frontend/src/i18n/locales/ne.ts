@@ -308,6 +308,7 @@ const ne: Record<string, string> = {
   sav: "सर्वाष्टक",
 
   panchang_title: "दैनिक दृक् पञ्चाङ्ग",
+  panchang_jump_nav: "यस पृष्ठमा",
   gowri_panchang_title: "गौरी पञ्चाङ्गम्",
   gowri_panchang_sub: "नल्ल नेरम - दिन र रातको १/८ भागमा शुभ-अशुभ समय",
   hora_title: "होरा",

@@ -298,6 +298,7 @@ const ta: Record<string, string> = {
   sav: "சர்வாஷ்டகம்",
 
   panchang_title: "தினசரி திருக் பஞ்சாங்கம்",
+  panchang_jump_nav: "இந்தப் பக்கத்தில்",
   gowri_panchang_title: "கௌரி பஞ்சாங்கம்",
   gowri_panchang_sub: "நல்ல நேரம் - பகல் & இரவின் 1/8 பகுதியாக சுபம் & அசுபம் நேரங்கள்",
   hora_title: "ஹோரை",

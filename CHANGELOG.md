@@ -9,6 +9,8 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
+- **Home page shows today first.** Sun & Moon, the five limbs, auspicious and inauspicious timings and Rashi & Nakshatra now come before the Lagna Kundali chart and its planet table, so a first-time visitor sees today's panchang without scrolling past a birth chart.
+- **"On this page" jump strip on the Panchang page.** A sticky row of chips under the top bar scrolls to any section; it lists only the sections the day and location actually have. Translated in all 15 languages.
 - **Vimshottari Dasha rebuilt as a five-level viewer** (#107). The single
   drill-down table became three linked parts: a Mahadasha list (sidebar when
   there is room, horizontal selector on narrow screens), a "Current Dasha
@@ -149,6 +151,7 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- Phone layout: the home page no longer scrolls sideways (the heatmap Day / Night toggle now wraps), and the Kundali page no longer scrolls sideways by a full screen (a screen-reader-only label in the Mahadasha strip escaped its scroll box).
 - **First Mahadasha sub-periods ended hours early.** Its Antardashas were
   anchored on birth plus a balance rounded to three decimals, so they (and
   every Pratyantar, Sukshma and Prana under them) ran up to about 4 hours

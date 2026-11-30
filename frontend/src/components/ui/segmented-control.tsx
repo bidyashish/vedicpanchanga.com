@@ -50,7 +50,7 @@ export function SegmentedControl<T extends string>({
       data-testid={testId}
       onKeyDown={onKeyDown}
       className={cn(
-        "inline-flex rounded-sm border border-parchment-200 overflow-hidden p-0.5 gap-0.5 bg-parchment-100 shrink-0",
+        "inline-flex max-w-full flex-wrap rounded-sm border border-parchment-200 overflow-hidden p-0.5 gap-0.5 bg-parchment-100 shrink-0",
         className,
       )}
     >

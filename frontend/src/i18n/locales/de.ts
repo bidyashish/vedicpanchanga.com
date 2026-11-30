@@ -301,6 +301,7 @@ const de: Record<string, string> = {
   sav: "SAV",
 
   panchang_title: "Tägliches Drik Panchang",
+  panchang_jump_nav: "Auf dieser Seite",
   place: "Ort",
   date: "Datum",
   show_panchang: "Panchang anzeigen",

@@ -16,6 +16,7 @@ import { KeyValueGrid } from "@/components/panchang/KeyValueGrid";
 import { NallaNeram } from "@/components/panchang/NallaNeram";
 import { PanchangLimbsSection } from "@/components/panchang/PanchangLimbsSection";
 import { Section } from "@/components/panchang/Section";
+import { SectionNav } from "@/components/panchang/SectionNav";
 import { SunMoonSection } from "@/components/panchang/SunMoonSection";
 import { TamilCalendarSection } from "@/components/panchang/TamilCalendarSection";
 import { TransitList } from "@/components/panchang/TransitList";
@@ -476,6 +477,62 @@ export function PanchangPage({ defaultLocation }: { defaultLocation: LocationCho
               </div>
             </div>
 
+            <SectionNav watch={data} />
+
+            <SunMoonSection data={data} tz={tz} refDate={refDate} />
+
+            <PanchangLimbsSection data={data} tz={tz} refDate={refDate} />
+
+            <AuspiciousTimings data={data} tz={tz} refDate={refDate} />
+
+            <InauspiciousTimings data={data} tz={tz} refDate={refDate} />
+
+            <Section title={t("section_rashi_nakshatra")} testId="section-rashi-nak">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                  <p className="eyebrow text-saffron mb-3">{t("rashi_moonsign")}</p>
+                  <TransitList
+                    items={data.rashi_nakshatra.moonsign_sequence}
+                    tz={tz}
+                    refDate={refDate}
+                    labelFn={(s) => a.sign(s.rashi ?? s.name ?? "")}
+                    accent="var(--accent-sun)"
+                  />
+                  <p className="eyebrow text-indigo mt-6 mb-3">{t("rashi_nak_pada")}</p>
+                  <TransitList
+                    items={data.rashi_nakshatra.moon_nakshatra_padas}
+                    tz={tz}
+                    refDate={refDate}
+                    labelFn={(p) =>
+                      `${a.nakshatra(p.nakshatra ?? "")} ${t("col_pada")} ${a.num(p.pada ?? "")}`
+                    }
+                    accent="var(--accent-moon)"
+                  />
+                </div>
+                <div>
+                  <p className="eyebrow text-saffron mb-3">{t("rashi_sunsign")}</p>
+                  <p
+                    className="font-serif text-2xl font-medium"
+                    style={{ color: "var(--accent-sun)" }}
+                  >
+                    {a.sign(data.rashi_nakshatra.sunsign.rashi)}
+                  </p>
+                  <p className="eyebrow text-gold mt-6 mb-3">{t("rashi_surya_nak")}</p>
+                  <p className="font-serif text-xl text-ink font-medium leading-snug">
+                    {a.nakshatra(data.rashi_nakshatra.surya_nakshatra.name)}
+                    <span className="text-ink-soft">
+                      {" "}
+                      · {t("col_pada")} {a.num(data.rashi_nakshatra.surya_nakshatra.pada)}
+                    </span>
+                  </p>
+                  <p className="text-sm text-ink-soft num mt-1">
+                    {t("upto")}{" "}
+                    {formatTimeWithDate(data.rashi_nakshatra.surya_nakshatra.ends_at, tz, refDate)}
+                  </p>
+                </div>
+              </div>
+            </Section>
+
             <Section
               title={t("section_lagna_kundali")}
               subtitle={
@@ -607,10 +664,6 @@ export function PanchangPage({ defaultLocation }: { defaultLocation: LocationCho
               )}
             </Section>
 
-            <SunMoonSection data={data} tz={tz} refDate={refDate} />
-
-            <PanchangLimbsSection data={data} tz={tz} refDate={refDate} />
-
             <Section title={t("section_lunar_month")} testId="section-samvat">
               <KeyValueGrid
                 rows={[
@@ -639,52 +692,6 @@ export function PanchangPage({ defaultLocation }: { defaultLocation: LocationCho
                   { label: t("limb_paksha"), value: a.paksha(data.lunar_month.paksha) },
                 ]}
               />
-            </Section>
-
-            <Section title={t("section_rashi_nakshatra")} testId="section-rashi-nak">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div>
-                  <p className="eyebrow text-saffron mb-3">{t("rashi_moonsign")}</p>
-                  <TransitList
-                    items={data.rashi_nakshatra.moonsign_sequence}
-                    tz={tz}
-                    refDate={refDate}
-                    labelFn={(s) => a.sign(s.rashi ?? s.name ?? "")}
-                    accent="var(--accent-sun)"
-                  />
-                  <p className="eyebrow text-indigo mt-6 mb-3">{t("rashi_nak_pada")}</p>
-                  <TransitList
-                    items={data.rashi_nakshatra.moon_nakshatra_padas}
-                    tz={tz}
-                    refDate={refDate}
-                    labelFn={(p) =>
-                      `${a.nakshatra(p.nakshatra ?? "")} ${t("col_pada")} ${a.num(p.pada ?? "")}`
-                    }
-                    accent="var(--accent-moon)"
-                  />
-                </div>
-                <div>
-                  <p className="eyebrow text-saffron mb-3">{t("rashi_sunsign")}</p>
-                  <p
-                    className="font-serif text-2xl font-medium"
-                    style={{ color: "var(--accent-sun)" }}
-                  >
-                    {a.sign(data.rashi_nakshatra.sunsign.rashi)}
-                  </p>
-                  <p className="eyebrow text-gold mt-6 mb-3">{t("rashi_surya_nak")}</p>
-                  <p className="font-serif text-xl text-ink font-medium leading-snug">
-                    {a.nakshatra(data.rashi_nakshatra.surya_nakshatra.name)}
-                    <span className="text-ink-soft">
-                      {" "}
-                      · {t("col_pada")} {a.num(data.rashi_nakshatra.surya_nakshatra.pada)}
-                    </span>
-                  </p>
-                  <p className="text-sm text-ink-soft num mt-1">
-                    {t("upto")}{" "}
-                    {formatTimeWithDate(data.rashi_nakshatra.surya_nakshatra.ends_at, tz, refDate)}
-                  </p>
-                </div>
-              </div>
             </Section>
 
             {data.hora && (
@@ -731,10 +738,6 @@ export function PanchangPage({ defaultLocation }: { defaultLocation: LocationCho
             >
               <AuspiciousHeatmap data={data} tz={tz} />
             </Section>
-
-            <AuspiciousTimings data={data} tz={tz} refDate={refDate} />
-
-            <InauspiciousTimings data={data} tz={tz} refDate={refDate} />
 
             {data.tyajyam && (
               <TyajyamSection

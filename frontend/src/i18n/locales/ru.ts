@@ -309,6 +309,7 @@ const ru: Record<string, string> = {
   sav: "САВ",
 
   panchang_title: "Ежедневная Дрик Панчанга",
+  panchang_jump_nav: "На этой странице",
   gowri_panchang_title: "Гоури Панчангам",
   gowri_panchang_sub: "Налла Нерам - благоприятные и неблагоприятные окна по 1/8 дня и ночи",
   hora_title: "Хора",

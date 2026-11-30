@@ -308,6 +308,7 @@ const bn: Record<string, string> = {
   sav: "সর্বাষ্টক",
 
   panchang_title: "দৈনিক দৃক্‌সিদ্ধ পঞ্জিকা",
+  panchang_jump_nav: "এই পাতায়",
   gowri_panchang_title: "গৌরী পঞ্চাঙ্গম্",
   gowri_panchang_sub: "নাল্লা নেরম - দিন ও রাতের ১/৮ ভাগে শুভ-অশুভ সময়",
   hora_title: "হোরা",

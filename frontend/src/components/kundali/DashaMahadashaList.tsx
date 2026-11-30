@@ -30,7 +30,7 @@ export function DashaMahadashaList({
       <h4 id={headingId} className="label-strong mb-2 px-1">
         {t("dasha_periods_title")} <span className="num">({mahadashas.length})</span>
       </h4>
-      <ul className="flex gap-2 overflow-x-auto p-1 @4xl:flex-col @4xl:overflow-visible">
+      <ul className="relative flex gap-2 overflow-x-auto p-1 @4xl:flex-col @4xl:overflow-visible">
         {mahadashas.map((md, i) => {
           const isSelected = i === selected;
           const isActive = i === activeIndex;

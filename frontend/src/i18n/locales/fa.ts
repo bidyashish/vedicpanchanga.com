@@ -308,6 +308,7 @@ const fa: Record<string, string> = {
   sav: "سرواشتاکا",
 
   panchang_title: "پنچانگه دریک روزانه",
+  panchang_jump_nav: "در این صفحه",
   gowri_panchang_title: "گوری پنچانگم",
   gowri_panchang_sub: "نلا نرم - زمان‌های سعد و نحس بر اساس ۱/۸ روز و شب",
   hora_title: "هوره",

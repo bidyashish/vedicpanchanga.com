@@ -298,6 +298,7 @@ const zh: Record<string, string> = {
   sav: "SAV",
 
   panchang_title: "每日潘查格历",
+  panchang_jump_nav: "本页内容",
   place: "地点",
   date: "日期",
   show_panchang: "显示历法",

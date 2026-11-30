@@ -298,6 +298,7 @@ const hi: Record<string, string> = {
   sav: "सर्वाष्टक",
 
   panchang_title: "दैनिक दृक् पञ्चाङ्ग",
+  panchang_jump_nav: "इस पृष्ठ पर",
   gowri_panchang_title: "गौरी पञ्चाङ्गम्",
   gowri_panchang_sub: "नल्ल नेरम - दिन व रात के 1/8 भाग पर शुभ-अशुभ काल",
   hora_title: "होरा",

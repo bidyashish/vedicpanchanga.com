@@ -308,6 +308,7 @@ const ar: Record<string, string> = {
   sav: "سارفاشتاكا",
 
   panchang_title: "بانشانغا دريك اليومي",
+  panchang_jump_nav: "في هذه الصفحة",
   gowri_panchang_title: "غوري بانشانغام",
   gowri_panchang_sub: "نالا نيرام - نوافذ ميمونة وغير ميمونة بحسب 1/8 من اليوم والليلة",
   hora_title: "هورا",

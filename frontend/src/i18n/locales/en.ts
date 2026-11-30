@@ -311,6 +311,7 @@ const en: Record<string, string> = {
   sav: "SAV",
 
   panchang_title: "Daily Drik Panchang",
+  panchang_jump_nav: "On this page",
   gowri_panchang_title: "Gowri Panchangam",
   gowri_panchang_sub: "Nalla Neram - auspicious & inauspicious windows by 1/8th of day & night",
   hora_title: "Hora",

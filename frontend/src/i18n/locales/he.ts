@@ -308,6 +308,7 @@ const he: Record<string, string> = {
   sav: "סרבשטקה",
 
   panchang_title: "פנצ'נגה דריק יומי",
+  panchang_jump_nav: "בעמוד זה",
   gowri_panchang_title: "גוורי פנצ'נגם",
   gowri_panchang_sub: "נלא נרם - חלונות מבורכים ובלתי מבורכים לפי 1/8 מהיום והלילה",
   hora_title: "הורה",

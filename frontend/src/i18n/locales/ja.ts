@@ -299,6 +299,7 @@ const ja: Record<string, string> = {
   sav: "SAV",
 
   panchang_title: "毎日のパンチャーンガ",
+  panchang_jump_nav: "このページの内容",
   place: "場所",
   date: "日付",
   show_panchang: "パンチャーンガを表示",
