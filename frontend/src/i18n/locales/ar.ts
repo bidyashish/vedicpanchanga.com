@@ -501,7 +501,7 @@ const ar: Record<string, string> = {
   tyajyam_title: "تياجيام (فترات التجنب)",
   tyajyam_sub: "فترات غير ميمونة ضمن الناكشاترا والتيثي واليوم الحاليين",
   tyajyam_nakshatra: "ناكشاترا تياجيام",
-  tyajyam_nakshatra_desc: "فترة غير ميمونة 96 دقيقة ضمن الناكشاترا",
+  tyajyam_nakshatra_desc: "فترة غير ميمونة ضمن الناكشاترا",
   tyajyam_tithi: "تيثي تياجيام",
   tyajyam_tithi_desc: "فترة غير ميمونة 96 دقيقة ضمن التيثي",
   tyajyam_vara: "فارا تياجيام",

@@ -156,13 +156,20 @@ def test_muhurta_windows_example(day):
 
 
 def test_nakshatra_windows_example(day):
-    # Varjyam (4 ghatikas of the actual span) and Nakshatra Tyajyam (fixed
-    # 96 min) share a start but not a duration - documented, pinned as is.
-    varjyam = day["inauspicious_timings"]["varjyam"][0]
-    _assert_span(varjyam, "2026-09-16T21:47:57", "2026-09-16T23:34:02")
-    tyajyam = day["tyajyam"]["nakshatra_tyajyam"][0]
-    _assert_span(tyajyam, "2026-09-16T21:47:57", "2026-09-16T23:23:57")
+    # Varjyam lists only windows starting inside the day (sunrise to next
+    # sunrise): Anuradha's fell on the evening of the 16th, so the day's one
+    # Varjyam is Jyeshtha's. Nakshatra Tyajyam is the same window but lists
+    # every nakshatra touching the day.
+    (varjyam,) = day["inauspicious_timings"]["varjyam"]
+    assert varjyam["nakshatra"] == "Jyeshtha"
+    _assert_span(varjyam, "2026-09-18T02:09:49", "2026-09-18T03:57:13")
+    anuradha, jyeshtha = day["tyajyam"]["nakshatra_tyajyam"]
+    _assert_span(anuradha, "2026-09-16T21:47:57", "2026-09-16T23:34:02")
+    _assert_span(jyeshtha, varjyam["start"], varjyam["end"])
+    (sarvartha,) = day["auspicious_timings"]["sarvartha_siddhi_yoga"]
+    _assert_span(sarvartha, "2026-09-17T06:06:47", "2026-09-17T19:53:54")
     amrit = day["auspicious_timings"]["amrit_kalam"][0]
+    assert amrit["nakshatra"] == "Anuradha"
     _assert_span(amrit, "2026-09-17T08:24:25", "2026-09-17T10:10:29")
     _assert_span(
         day["yogas_extra"]["ravi_yoga"], "2026-09-17T06:06:47", "2026-09-17T19:53:54"

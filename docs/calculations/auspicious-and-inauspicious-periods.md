@@ -113,14 +113,16 @@ the displayed minute (`tests/test_varjyam.py`). Until November 2026 the code
 used 1.6 ghatikas (about 42 minutes, a unit mix-up with 1.6 hours), had only
 the second Mula entry, and derived Amrit Kalam as "Varjyam + 26.67 ghatikas".
 
-Known differences that remain:
+Only windows that start inside the panchang day (sunrise to next sunrise) are
+listed, as on DrikPanchang. A nakshatra that touches the day can therefore
+contribute no window (its Varjyam fell before sunrise), and some days have no
+Varjyam at all (New Delhi, 18 Sep 2026).
 
-- The lists hold the window of every nakshatra that touches the day, including
-  one that fell before sunrise or falls after the next sunrise. DrikPanchang
-  lists only windows that start between sunrise and the next sunrise.
-- `tyajyam.compute_nakshatra_tyajyam` (the Tamil-style Tyajyam section) starts
-  at the same instant as Varjyam but keeps a fixed 96 minutes instead of
-  4 ghatikas of the actual span, so its end differs by up to about 12 minutes.
+`tyajyam.compute_nakshatra_tyajyam` (the Nakshatra Tyajyam row of the Tyajyam
+section) is the same window: same start ghatikas, written as ratios of the
+span, and the same 4-ghatika length. It lists the window of every nakshatra
+touching the day, without the sunrise filter.
+`test_nakshatra_tyajyam_equals_varjyam` keeps the two tables in step.
 
 ## Sarvartha Siddhi and Amrita Siddhi Yoga
 
@@ -128,8 +130,9 @@ Known differences that remain:
 and `AMRITA_SIDDHI` in `advanced_panchang.py`.
 
 A window is reported for each nakshatra span of the day whose nakshatra is in
-the weekday's set; the window is the whole nakshatra span (true start to true
-end, not clipped to the day).
+the weekday's set, clipped to the weekday (sunrise to next sunrise), because
+the yoga needs both the weekday and the nakshatra. Two qualifying nakshatras
+in a row give two adjacent windows (DrikPanchang prints them merged).
 
 Sarvartha Siddhi sets:
 
@@ -144,17 +147,14 @@ Sarvartha Siddhi sets:
 | Sunday | Ashwini, Pushya, Purva Phalguni, Uttara Phalguni, Hasta, Mula, Uttara Ashadha, Uttara Bhadrapada |
 
 Verified against DrikPanchang (New Delhi) in `tests/test_varjyam.py`: on 35
-days the yoga is present on exactly the days DrikPanchang shows it. The Monday
+days the yoga is present on exactly the days DrikPanchang shows it, with the
+same start and end. The Monday
 set was confirmed on seven Mondays of 2026 (19 Jan Shravana, 23 Mar Rohini,
 6 Apr and 4 May Anuradha ending when Jyeshtha begins, 20 Apr and 18 May Rohini
 / Mrigashira, 5 Oct Pushya); until November 2026 it wrongly held Jyeshtha
 instead of Anuradha and lacked Shravana. Not every weekday / nakshatra cell has
 been observed; cells outside the sampled days still rest on the classical
 list.
-
-Known difference that remains: DrikPanchang clips the window to the weekday
-(sunrise to next sunrise); this code reports the whole nakshatra span, so a
-window can start before the day's sunrise or run past the next one.
 
 ## Bhadra (Vishti)
 
@@ -218,7 +218,7 @@ Source: `tyajyam.py` (`compute_tyajyam` assembles all ten into
 
 | Type | Rule | Kind |
 | --- | --- | --- |
-| Nakshatra Tyajyam | start = nakshatra start + span * num / den from `NAKSHATRA_TYAJYAM_RATIO` (27 rows); fixed 96 minutes | lookup scaled by span |
+| Nakshatra Tyajyam | start = nakshatra start + span * num / den from `NAKSHATRA_TYAJYAM_RATIO` (27 rows, plus a second window for Mula); lasts span / 15 (4 ghatikas). Same window as Varjyam | lookup scaled by span |
 | Tithi Tyajyam | start = tithi start + span * num / den from `_TITHI_TYAJYAM_BASE` (same table for both pakshas; Purnima 29/60, Amavasya 1/10); fixed 96 minutes. The span is the **true** tithi span, not clipped to the next sunrise | lookup scaled by span |
 | Vara Tyajyam | start = sunrise + N nazhigai (1 nazhigai = 24 minutes), N = Mon 42, Tue 31, Wed 42, Thu 31, Fri 21, Sat 14, Sun 32; fixed 90 minutes | lookup |
 | Amritadi Yogam | weekday x nakshatra table `_AMRITADI_TABLE` (27 x 7) -> Amrita / Siddha / Marana / Prabalarishta | lookup |
@@ -251,8 +251,9 @@ New Delhi, Thursday 2026-09-17: sunrise 06:06:47, sunset 18:24:17, next sunrise
 | Nishita Muhurta | sunset + 7 x 46.87 min | 23:52:21 - 00:39:12 |
 | First day hora | Thursday -> Jupiter; 737.5 / 12 = 61.458 min | 06:06:47 - 07:08:14.5 |
 | First Gowri | Thursday -> Sugam | 06:06:47 - 07:38:58.25 |
-| Varjyam (Anuradha) | span 16 Sep 17:22:46 to 17 Sep 19:53:54 = 1591.13 min; ghatika 26.52 min; start + 10 ghatika; length 4 ghatika = 106.08 min | 16 Sep 21:47:57 - 23:34:02 |
+| Varjyam (Jyeshtha) | span 17 Sep 19:53:54 to 18 Sep 22:44:56 = 1611.03 min; ghatika 26.85 min; start + 14 ghatika; length 4 ghatika = 107.40 min (DrikPanchang: 02:09 - 03:57). Anuradha's Varjyam fell on 16 Sep, before sunrise, so it is not listed | 18 Sep 02:09:49 - 03:57:13 |
 | Amrit Kalam (Anuradha) | same span; start + 34 ghatika; length 4 ghatika (DrikPanchang: 08:24 - 10:10) | 17 Sep 08:24:25 - 10:10:29 |
-| Nakshatra Tyajyam (Anuradha) | same start, fixed 96 min | 16 Sep 21:47:57 - 23:23:57 |
+| Nakshatra Tyajyam (Anuradha) | span 16 Sep 17:22:46 to 17 Sep 19:53:54 = 1591.13 min; start + 1/6 of the span; length span / 15 = 106.08 min | 16 Sep 21:47:57 - 23:34:02 |
+| Sarvartha Siddhi (Thursday + Anuradha) | nakshatra span clipped to sunrise (DrikPanchang: 06:07 - 19:53) | 17 Sep 06:06:47 - 19:53:54 |
 
 Pinned in `backend/tests/test_docs_examples.py` (1 second tolerance).

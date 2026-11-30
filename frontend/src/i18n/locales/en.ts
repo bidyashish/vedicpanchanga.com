@@ -504,7 +504,7 @@ const en: Record<string, string> = {
   tyajyam_title: "Tyajyam (Avoidance Periods)",
   tyajyam_sub: "Inauspicious windows within the current nakshatra, tithi, and weekday",
   tyajyam_nakshatra: "Nakshatra Tyajyam",
-  tyajyam_nakshatra_desc: "96-min inauspicious window within nakshatra",
+  tyajyam_nakshatra_desc: "Inauspicious window within nakshatra",
   tyajyam_tithi: "Tithi Tyajyam",
   tyajyam_tithi_desc: "96-min inauspicious window within tithi",
   tyajyam_vara: "Vara Tyajyam",

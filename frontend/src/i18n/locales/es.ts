@@ -503,7 +503,7 @@ const es: Record<string, string> = {
   tyajyam_title: "Tyajyam (Periodos a evitar)",
   tyajyam_sub: "Periodos desfavorables dentro del nakshatra, tithi y dia de la semana actuales",
   tyajyam_nakshatra: "Nakshatra Tyajyam",
-  tyajyam_nakshatra_desc: "Periodo desfavorable de 96 min dentro del nakshatra",
+  tyajyam_nakshatra_desc: "Periodo desfavorable dentro del nakshatra",
   tyajyam_tithi: "Tithi Tyajyam",
   tyajyam_tithi_desc: "Periodo desfavorable de 96 min dentro del tithi",
   tyajyam_vara: "Vara Tyajyam",

@@ -501,7 +501,7 @@ const ta: Record<string, string> = {
   tyajyam_title: "தியாஜ்யம் (தவிர்க்க வேண்டிய நேரம்)",
   tyajyam_sub: "தற்போதைய நட்சத்திரம், திதி மற்றும் வாரத்தில் அசுப நேரங்கள்",
   tyajyam_nakshatra: "நட்சத்திர தியாஜ்யம்",
-  tyajyam_nakshatra_desc: "நட்சத்திரத்தில் 96 நிமிட அசுப காலம்",
+  tyajyam_nakshatra_desc: "நட்சத்திரத்தில் அசுப காலம்",
   tyajyam_tithi: "திதி தியாஜ்யம்",
   tyajyam_tithi_desc: "திதியில் 96 நிமிட அசுப காலம்",
   tyajyam_vara: "வார தியாஜ்யம்",

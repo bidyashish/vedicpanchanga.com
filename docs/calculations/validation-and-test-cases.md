@@ -41,7 +41,7 @@ and on self-consistency tests for the rules.
 | Ganda Mula, Ravi Yoga | `test_panchang_extras.py` (7) | external spot check + self-consistency |
 | Hora | `test_hora.py` (9) | self-consistency |
 | Gowri Panchangam | `test_gowri_panchang.py` (9) | self-consistency |
-| Tyajyam (ten types) | `test_tyajyam.py` (31) | source table + self-consistency |
+| Tyajyam (ten types) | `test_tyajyam.py` (32) | source table + self-consistency |
 | Tamil calendar | `test_tamil_calendar.py` (15) | spec example + self-consistency |
 | Festivals | `test_festivals.py` (20) | external |
 | Muhurta scoring and vetoes | `test_muhurta.py` (12), `test_muhurta_vetoes.py` (8), `test_muhurta_api.py` (6) | self-consistency; vetoes external |

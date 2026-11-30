@@ -112,68 +112,61 @@ Resolved (November 2026, #106):
 - **Nakshatra start bound.** The start of a nakshatra running at sunrise was
   wrong across 360 -> 0 (Ashwini, sometimes Bharani), which moved that day's
   Varjyam, Amrit Kalam, Nakshatra Tyajyam and Siddhi-yoga start by hours.
+- **Day limits.** Varjyam and Amrit Kalam list only windows starting between
+  sunrise and the next sunrise; Sarvartha / Amrita Siddhi windows are clipped
+  to the weekday. Both as on DrikPanchang.
+- **Nakshatra Tyajyam** is the same window as Varjyam: 4 ghatikas of the span
+  (was a fixed 96 minutes), Chitra starts at ghatika 20 (was 56), Hasta at 21
+  (was 22), and Mula has its second window.
 - **Temporal friendship, same sign** is now temporary enemy.
 - **Ephemeris path** is pinned in `ayanamsa.py`, so no import order falls back
   to Moshier.
 
-Differences from DrikPanchang found while fixing the above (not changed):
-
-1. **Varjyam / Amrit Kalam lists are not limited to the panchang day.** A
-   window of a nakshatra that touches the day is listed even when it falls
-   before sunrise or after the next sunrise; DrikPanchang lists only windows
-   starting inside the day.
-   [periods](calculations/auspicious-and-inauspicious-periods.md#varjyam-and-amrit-kalam)
-2. **Sarvartha / Amrita Siddhi windows are whole nakshatra spans**, not
-   clipped to the weekday (sunrise to next sunrise) as on DrikPanchang.
-   [periods](calculations/auspicious-and-inauspicious-periods.md#sarvartha-siddhi-and-amrita-siddhi-yoga)
-3. **Nakshatra Tyajyam** keeps a fixed 96 minutes where Varjyam (the same
-   window) is 4 ghatikas of the actual span.
-
 Approximations:
 
-4. **Exaltation / debilitation** are by sign only; **drishti strength** is a
+1. **Exaltation / debilitation** are by sign only; **drishti strength** is a
    display heuristic; **Neecha Bhanga** checks two of the classical conditions.
-5. **Lunar month in the daily panchang** is inferred from the Sun's sign, with
+2. **Lunar month in the daily panchang** is inferred from the Sun's sign, with
    no Adhika detection; `festivals.py` has an exact scan that the daily
    panchang does not use. Vikram, Gujarati and Kali years switch on civil
    dates rather than on the traditional new year.
    [panchanga](calculations/panchanga.md#lunar-month-samvat-and-other-calendar-fields)
-6. **Ganda Mula and Ravi Yoga** are evaluated for the sunrise nakshatra only.
-7. **Eclipses** in the festival list and Dosha Tyajyam are global, not
+3. **Ganda Mula and Ravi Yoga** are evaluated for the sunrise nakshatra only.
+4. **Eclipses** in the festival list and Dosha Tyajyam are global, not
    filtered for local visibility.
-8. **Tamil month start** uses "ingress before local midnight"; the Tamil Nadu
+5. **Tamil month start** uses "ingress before local midnight"; the Tamil Nadu
    rule is "before sunset".
    [muhurta-and-festivals](calculations/muhurta-and-festivals.md#tamil-calendar)
 
 Inconsistent conventions inside the code base:
 
-9. **Combustion** has three definitions: flat 5 degrees in the birth chart
+6. **Combustion** has three definitions: flat 5 degrees in the birth chart
     (#80), 11 / 10 / 8 degrees in Dosha Tyajyam, 11 / 6 / 8 degrees in the
     Muhurta veto.
-10. **Ayanamsa selector** applies to the birth chart and PDF only; panchang,
+7. **Ayanamsa selector** applies to the birth chart and PDF only; panchang,
     muhurta, transits and festivals are always Lahiri.
 
 Optional traditions where the code picks one:
 
-11. Rahu / Ketu aspects (5th and 9th) and dignities (Taurus / Scorpio); the
+8. Rahu / Ketu aspects (5th and 9th) and dignities (Taurus / Scorpio); the
     Rahu / Ketu rows of the natural friendship table.
-12. Seven Chara Karakas (no eight-karaka option); the Karakamsa / Swamsa
+9. Seven Chara Karakas (no eight-karaka option); the Karakamsa / Swamsa
     construction.
-13. D2, D3, D11, D24 and D60 variants (Parashari forms only).
-14. Mangal Dosha counts houses 1, 2, 4, 7, 8, 12 from Lagna and Moon, not
+10. D2, D3, D11, D24 and D60 variants (Parashari forms only).
+11. Mangal Dosha counts houses 1, 2, 4, 7, 8, 12 from Lagna and Moon, not
     Venus.
 
 No external reference:
 
-15. Rahu Kalam / Yamaganda / Gulika weekday tables, Hora and Gowri tables,
+12. Rahu Kalam / Yamaganda / Gulika weekday tables, Hora and Gowri tables,
     Nalla Neram, nine of the ten Tyajyam types (Amritadi is pinned to its
     source table).
-16. Birth-chart output (positions, vargas, dashas, ashtakavarga) has not been
+13. Birth-chart output (positions, vargas, dashas, ashtakavarga) has not been
     compared with another program.
-17. Latitudes above about 60 degrees (no polar fallback; Udaya Lagna bracket
+14. Latitudes above about 60 degrees (no polar fallback; Udaya Lagna bracket
     assumes mid-latitudes) and ambiguous or non-existent local times at DST
     transitions (resolved silently to standard time).
-18. Kshaya (lost) lunar months in the festival engine.
+15. Kshaya (lost) lunar months in the festival engine.
 
 ## Keeping this in sync
 

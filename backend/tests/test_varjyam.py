@@ -70,12 +70,18 @@ def _match(day: str, key: str, start: str, end: str):
 
 @pytest.mark.parametrize("key", ["varjyam", "amrit_kalam"])
 def test_windows_match_drikpanchang(key):
-    """Every window DrikPanchang lists is produced with the same start and end."""
+    """The day's list is exactly DrikPanchang's: same windows, same start and
+    end, and nothing extra (only windows starting between sunrise and the next
+    sunrise are listed)."""
     seen = set()
     for day, ref in DRIK.items():
+        ours = _ours(day, key)
+        assert len(ours) == len(ref[key]), (
+            f"{key} on {day}: ours {ours}, Drik {ref[key]}"
+        )
         for start, end in ref[key]:
             nak = _match(day, key, start, end)
-            assert nak, f"{key} {start} - {end} on {day} not in {_ours(day, key)}"
+            assert nak, f"{key} {start} - {end} on {day} not in {ours}"
             seen.add(nak)
     assert seen == set(NAKSHATRAS), f"fixture does not cover {set(NAKSHATRAS) - seen}"
 
@@ -100,11 +106,10 @@ def _day_bounds(day: str):
 
 @pytest.mark.parametrize("key", ["sarvartha_siddhi_yoga", "amrita_siddhi_yoga"])
 def test_siddhi_yogas_match_drikpanchang(key):
-    """A yoga is present on exactly the days DrikPanchang shows it, and covers
-    the published window. Ours spans the whole nakshatra; DrikPanchang clips
-    the same span to the weekday (sunrise to next sunrise), so the published
-    window must lie inside ours and share whichever nakshatra boundary falls
-    inside the day."""
+    """A yoga is present on exactly the days DrikPanchang shows it, clipped to
+    the weekday (sunrise to next sunrise). DrikPanchang prints one merged
+    window when two qualifying nakshatras follow each other; ours keeps one
+    window per nakshatra, so the merged extent is compared."""
     for day, ref in DRIK.items():
         ours = _ours(day, key)
         assert bool(ours) == bool(ref[key]), (
@@ -113,14 +118,14 @@ def test_siddhi_yogas_match_drikpanchang(key):
         if not ref[key]:
             continue
         sunrise, next_sunrise = _day_bounds(day)
-        clipped_start = max(min(w[0] for w in ours), sunrise)
-        clipped_end = min(max(w[1] for w in ours), next_sunrise)
+        start, end = min(w[0] for w in ours), max(w[1] for w in ours)
+        assert sunrise <= start and end <= next_sunrise, (day, ours)
         if ref[key] == ["Whole Day"]:
-            assert (clipped_start, clipped_end) == (sunrise, next_sunrise), day
+            assert (start, end) == (sunrise, next_sunrise), day
             continue
         d_start, d_end = _naive(ref[key][0][0]), _naive(ref[key][-1][1])
-        assert abs(clipped_start - d_start) <= TOLERANCE, (day, clipped_start, d_start)
-        assert abs(clipped_end - d_end) <= TOLERANCE, (day, clipped_end, d_end)
+        assert abs(start - d_start) <= TOLERANCE, (day, start, d_start)
+        assert abs(end - d_end) <= TOLERANCE, (day, end, d_end)
 
 
 def test_monday_sarvartha_siddhi_set():
@@ -146,9 +151,9 @@ def test_nakshatra_start_bound_across_aries_zero():
     ashwini = next(
         n for n in p["panchang"]["nakshatra_sequence"] if n["name"] == "Ashwini"
     )
-    p = _panchang("2026-09-29")
-    window = p["auspicious_timings"]["sarvartha_siddhi_yoga"][0]
-    assert window["nakshatra"] == "Ashwini"
-    assert abs(_naive(window["start"]) - _naive(ashwini["starts_at"])) <= timedelta(
-        seconds=2
-    )
+    tyajyam = _panchang("2026-09-29")["tyajyam"]["nakshatra_tyajyam"][0]
+    assert tyajyam["nakshatra"] == "Ashwini"
+    # Ashwini Tyajyam starts 50 ghatikas (5/6 of the span) after the true start.
+    span = _naive(ashwini["ends_at"]) - _naive(ashwini["starts_at"])
+    expected = _naive(ashwini["starts_at"]) + span * 5 / 6
+    assert abs(_naive(tyajyam["start"]) - expected) <= timedelta(seconds=2)

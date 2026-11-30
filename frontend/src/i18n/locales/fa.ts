@@ -501,7 +501,7 @@ const fa: Record<string, string> = {
   tyajyam_title: "تیاجیام (دوره‌های پرهیز)",
   tyajyam_sub: "دوره‌های نامبارک در نکشتره، تیتهی و روز هفته فعلی",
   tyajyam_nakshatra: "نکشتره تیاجیام",
-  tyajyam_nakshatra_desc: "دوره نامبارک 96 دقیقه در نکشتره",
+  tyajyam_nakshatra_desc: "دوره نامبارک در نکشتره",
   tyajyam_tithi: "تیتهی تیاجیام",
   tyajyam_tithi_desc: "دوره نامبارک 96 دقیقه در تیتهی",
   tyajyam_vara: "واره تیاجیام",

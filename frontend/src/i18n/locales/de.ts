@@ -504,7 +504,7 @@ const de: Record<string, string> = {
   tyajyam_title: "Tyajyam (Meidungszeiten)",
   tyajyam_sub: "Unguenstige Zeitfenster im aktuellen Nakshatra, Tithi und Wochentag",
   tyajyam_nakshatra: "Nakshatra Tyajyam",
-  tyajyam_nakshatra_desc: "96-min unguenstiges Zeitfenster im Nakshatra",
+  tyajyam_nakshatra_desc: "Unguenstiges Zeitfenster im Nakshatra",
   tyajyam_tithi: "Tithi Tyajyam",
   tyajyam_tithi_desc: "96-min unguenstiges Zeitfenster im Tithi",
   tyajyam_vara: "Vara Tyajyam",

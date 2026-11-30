@@ -373,13 +373,23 @@ def _nakshatra_padas_in_window(start_jd: float, end_jd: float) -> List[Dict]:
     return out
 
 
-def _compute_varjyam_amrit(nakshatras_with_starts: List[Dict], tz) -> Dict:
+def _compute_varjyam_amrit(
+    nakshatras_with_starts: List[Dict], tz, day_start_jd: float, day_end_jd: float
+) -> Dict:
     """For each nakshatra in window, compute Varjyam + Amrit Kalam windows.
 
     `nakshatras_with_starts` is a list of dicts with keys:
       - nak_idx (0-26)
       - start_jd, end_jd (JD span during which this nakshatra is active)
+
+    Only windows that start inside the panchang day (sunrise to next sunrise)
+    are returned, as on DrikPanchang; a window of a nakshatra that touches the
+    day but falls before sunrise belongs to the previous day's list.
     """
+
+    def in_day(jd: float) -> bool:
+        return day_start_jd <= jd < day_end_jd
+
     varjyam = []
     amrit = []
     for n in nakshatras_with_starts:
@@ -391,6 +401,8 @@ def _compute_varjyam_amrit(nakshatras_with_starts: List[Dict], tz) -> Dict:
         for offset in VARJYAM_GHATIKAS[n["nak_idx"]]:
             v_start = n["start_jd"] + offset * ghatika_jd
             v_end = v_start + VARJYAM_DURATION_GHATIKAS * ghatika_jd
+            if not in_day(v_start):
+                continue
             varjyam.append(
                 {
                     "start": _iso(v_start, tz),
@@ -401,6 +413,8 @@ def _compute_varjyam_amrit(nakshatras_with_starts: List[Dict], tz) -> Dict:
         # Amrit Kalam
         a_start = n["start_jd"] + AMRIT_KALAM_GHATIKAS[n["nak_idx"]] * ghatika_jd
         a_end = a_start + AMRIT_KALAM_DURATION_GHATIKAS * ghatika_jd
+        if not in_day(a_start):
+            continue
         amrit.append(
             {
                 "start": _iso(a_start, tz),
@@ -411,30 +425,37 @@ def _compute_varjyam_amrit(nakshatras_with_starts: List[Dict], tz) -> Dict:
     return {"varjyam": varjyam, "amrit_kalam": amrit}
 
 
-def _compute_siddhi_yogas(nakshatras_in_window: List[Dict], vara_iso: int, tz) -> Dict:
-    """Sarvartha Siddhi Yoga + Amrita Siddhi Yoga active during today (via nakshatra match)."""
+def _compute_siddhi_yogas(
+    nakshatras_in_window: List[Dict],
+    vara_iso: int,
+    tz,
+    day_start_jd: float,
+    day_end_jd: float,
+) -> Dict:
+    """Sarvartha Siddhi Yoga + Amrita Siddhi Yoga active during today.
+
+    The yoga is a weekday + nakshatra combination, so each window is the
+    nakshatra span clipped to the weekday (sunrise to next sunrise).
+    """
     sarvartha = []
     amrita = []
     sarv_set = SARVARTHA_SIDDHI.get(vara_iso, set())
     amr_set = AMRITA_SIDDHI.get(vara_iso, set())
     for n in nakshatras_in_window:
         n_idx0 = n["nak_idx"]
+        start_jd = max(n["start_jd"], day_start_jd)
+        end_jd = min(n["end_jd"], day_end_jd)
+        if end_jd <= start_jd:
+            continue
+        window = {
+            "start": _iso(start_jd, tz),
+            "end": _iso(end_jd, tz),
+            "nakshatra": NAKSHATRAS[n_idx0],
+        }
         if n_idx0 in sarv_set:
-            sarvartha.append(
-                {
-                    "start": _iso(n["start_jd"], tz),
-                    "end": _iso(n["end_jd"], tz),
-                    "nakshatra": NAKSHATRAS[n_idx0],
-                }
-            )
+            sarvartha.append(dict(window))
         if n_idx0 in amr_set:
-            amrita.append(
-                {
-                    "start": _iso(n["start_jd"], tz),
-                    "end": _iso(n["end_jd"], tz),
-                    "nakshatra": NAKSHATRAS[n_idx0],
-                }
-            )
+            amrita.append(dict(window))
     return {"sarvartha_siddhi": sarvartha, "amrita_siddhi": amrita}
 
 
@@ -1044,8 +1065,10 @@ def _compute_detailed_panchang_locked(
     aus = _muhurta_timings(sunrise_jd, sunset_jd, next_sunrise_jd, tz, vara_iso)
 
     # Varjyam + Amrit Kalam + Sarvartha/Amrita Siddhi Yoga
-    va = _compute_varjyam_amrit(naks_with_bounds, tz)
-    siddhi = _compute_siddhi_yogas(naks_with_bounds, vara_iso, tz)
+    va = _compute_varjyam_amrit(naks_with_bounds, tz, ref_jd, end_of_day_jd)
+    siddhi = _compute_siddhi_yogas(
+        naks_with_bounds, vara_iso, tz, ref_jd, end_of_day_jd
+    )
 
     # Tyajyam (nakshatra, tithi, vara, lagna, amritadi yogam)
     tyajyam = compute_tyajyam(

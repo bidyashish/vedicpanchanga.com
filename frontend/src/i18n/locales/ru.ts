@@ -502,7 +502,7 @@ const ru: Record<string, string> = {
   tyajyam_title: "Тьяджьям (периоды избегания)",
   tyajyam_sub: "Неблагоприятные периоды в текущей накшатре, титхи и дне недели",
   tyajyam_nakshatra: "Накшатра Тьяджьям",
-  tyajyam_nakshatra_desc: "96-мин неблагоприятный период в накшатре",
+  tyajyam_nakshatra_desc: "Неблагоприятный период в накшатре",
   tyajyam_tithi: "Титхи Тьяджьям",
   tyajyam_tithi_desc: "96-мин неблагоприятный период в титхи",
   tyajyam_vara: "Вара Тьяджьям",

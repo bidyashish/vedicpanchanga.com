@@ -502,7 +502,7 @@ const ja: Record<string, string> = {
   tyajyam_title: "回避時間帯",
   tyajyam_sub: "現在のナクシャトラ、ティティ、曜日における不吉な時間帯",
   tyajyam_nakshatra: "ナクシャトラ回避",
-  tyajyam_nakshatra_desc: "ナクシャトラ内の96分不吉時間帯",
+  tyajyam_nakshatra_desc: "ナクシャトラ内の不吉時間帯",
   tyajyam_tithi: "ティティ回避",
   tyajyam_tithi_desc: "ティティ内の96分不吉時間帯",
   tyajyam_vara: "曜日回避",

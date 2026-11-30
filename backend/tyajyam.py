@@ -1,7 +1,8 @@
 """Tyajyam (inauspicious time periods) calculations.
 
 Computes multiple types of Tyajyam from panchang timing data:
-- Nakshatra Tyajyam: ratio-based offset within nakshatra span, 96 min fixed
+- Nakshatra Tyajyam: ratio-based offset within nakshatra span, lasting 4
+  ghatikas of that span (the same window as the panchang's Varjyam)
 - Tithi Tyajyam: ratio-based offset within tithi span, 96 min fixed
 - Vara Tyajyam: nazhigai offset from sunrise, 90 min fixed
 - Amritadi Yogam: weekday + nakshatra lookup (Siddha/Amrita/Marana/Prabalarishta)
@@ -23,8 +24,12 @@ from constants import NAKSHATRAS, TITHI_BASE
 
 # ---- Nakshatra Tyajyam ----
 # Each entry is (numerator, denominator) defining the start offset ratio.
-# Tyajyam starts at (duration / denominator) * numerator from nakshatra start,
-# then lasts exactly 96 minutes regardless of nakshatra span.
+# Tyajyam starts at (duration / denominator) * numerator from nakshatra start
+# and lasts 4 ghatikas of that nakshatra's actual span (span / 15: 96 minutes
+# for a 24 h nakshatra, about 90 to 108 in practice). This is the same window
+# as the panchang's Varjyam (advanced_panchang.VARJYAM_GHATIKAS / 60), which is
+# pinned to DrikPanchang for all 27 nakshatras in tests/test_varjyam.py;
+# test_nakshatra_tyajyam_equals_varjyam keeps the two tables in step.
 NAKSHATRA_TYAJYAM_RATIO: List[Tuple[int, int]] = [
     (5, 6),  # Ashwini
     (2, 5),  # Bharani
@@ -38,8 +43,8 @@ NAKSHATRA_TYAJYAM_RATIO: List[Tuple[int, int]] = [
     (1, 2),  # Magha
     (1, 3),  # Purva Phalguni
     (3, 10),  # Uttara Phalguni
-    (11, 30),  # Hasta
-    (14, 15),  # Chitra
+    (7, 20),  # Hasta
+    (1, 3),  # Chitra
     (7, 30),  # Swati
     (7, 30),  # Vishakha
     (1, 6),  # Anuradha
@@ -55,8 +60,10 @@ NAKSHATRA_TYAJYAM_RATIO: List[Tuple[int, int]] = [
     (1, 2),  # Revati
 ]
 
-NAKSHATRA_TYAJYAM_DURATION_MIN = 96.0
-_TYAJYAM_DUR_JD = NAKSHATRA_TYAJYAM_DURATION_MIN / 1440.0  # in Julian days
+# Mula is the only nakshatra with a second Tyajyam (ghatika 56 of 60).
+NAKSHATRA_TYAJYAM_EXTRA_RATIO: Dict[int, Tuple[int, int]] = {18: (14, 15)}
+# Duration as a fraction of the nakshatra span: 4 ghatikas out of 60.
+NAKSHATRA_TYAJYAM_SPAN_FRACTION = 4.0 / 60.0
 
 
 def compute_nakshatra_tyajyam(
@@ -78,22 +85,19 @@ def compute_nakshatra_tyajyam(
         if nak_span_jd <= 0:
             continue
 
-        num, den = NAKSHATRA_TYAJYAM_RATIO[nak_idx]
-        offset_jd = (nak_span_jd / den) * num
-        t_start = start_jd + offset_jd
-        t_end = t_start + _TYAJYAM_DUR_JD
-
-        # Only include if tyajyam start falls within this nakshatra's window
-        if t_start >= end_jd:
-            continue
-
-        results.append(
-            {
-                "start": iso_fn(max(t_start, start_jd), tz),
-                "end": iso_fn(min(t_end, end_jd), tz),
-                "nakshatra": NAKSHATRAS[nak_idx],
-            }
-        )
+        ratios = [NAKSHATRA_TYAJYAM_RATIO[nak_idx]]
+        if nak_idx in NAKSHATRA_TYAJYAM_EXTRA_RATIO:
+            ratios.append(NAKSHATRA_TYAJYAM_EXTRA_RATIO[nak_idx])
+        for num, den in ratios:
+            t_start = start_jd + (nak_span_jd / den) * num
+            t_end = t_start + nak_span_jd * NAKSHATRA_TYAJYAM_SPAN_FRACTION
+            results.append(
+                {
+                    "start": iso_fn(t_start, tz),
+                    "end": iso_fn(min(t_end, end_jd), tz),
+                    "nakshatra": NAKSHATRAS[nak_idx],
+                }
+            )
     return results
 
 

@@ -1,5 +1,7 @@
 """Tests for Tyajyam calculations."""
 
+from datetime import datetime
+
 import pytz
 
 from tyajyam import (
@@ -82,24 +84,41 @@ def test_tithi_ratio_amavasya():
 
 
 def test_ashwini_tyajyam_matches_spec():
-    """Ashwini ratio 5/6, 12h span -> start at 10h, duration 96 min."""
+    """Ashwini ratio 5/6, 12h span -> start at 10h, lasting 4 ghatikas of the
+    span (12 h / 15 = 48 min)."""
     base_jd = 2460000.0
     span_jd = 12.0 / 24.0  # 12 hours
     naks = [{"nak_idx": 0, "start_jd": base_jd, "end_jd": base_jd + span_jd}]
     results = compute_nakshatra_tyajyam(naks, _iso, TZ)
     assert len(results) == 1
     assert results[0]["nakshatra"] == "Ashwini"
+    start = datetime.fromisoformat(results[0]["start"])
+    end = datetime.fromisoformat(results[0]["end"])
+    assert abs((end - start).total_seconds() - 48 * 60) <= 1
 
 
-def test_nakshatra_tyajyam_skips_if_offset_past_end():
-    """If the ratio puts the start beyond the nakshatra end, skip it."""
+def test_nakshatra_tyajyam_equals_varjyam():
+    """Nakshatra Tyajyam and the panchang's Varjyam are one window. Varjyam is
+    pinned to DrikPanchang for all 27 nakshatras (tests/test_varjyam.py), so
+    the ratio table here must give the same start ghatikas, including Mula's
+    second window."""
+    from advanced_panchang import VARJYAM_GHATIKAS
+    from tyajyam import NAKSHATRA_TYAJYAM_EXTRA_RATIO
+
+    for idx, ghatikas in enumerate(VARJYAM_GHATIKAS):
+        ratios = [NAKSHATRA_TYAJYAM_RATIO[idx]]
+        if idx in NAKSHATRA_TYAJYAM_EXTRA_RATIO:
+            ratios.append(NAKSHATRA_TYAJYAM_EXTRA_RATIO[idx])
+        assert tuple(60 * num / den for num, den in ratios) == ghatikas, idx
+
+
+def test_mula_has_two_nakshatra_tyajyams():
+    """Mula: ghatika 20 and 56; the second ends with the nakshatra."""
     base_jd = 2460000.0
-    # Give Chitra (ratio 14/15) only a 1-hour window - tyajyam starts at 56 min
-    span_jd = 1.0 / 24.0
-    naks = [{"nak_idx": 13, "start_jd": base_jd, "end_jd": base_jd + span_jd}]
+    naks = [{"nak_idx": 18, "start_jd": base_jd, "end_jd": base_jd + 1.0}]
     results = compute_nakshatra_tyajyam(naks, _iso, TZ)
-    # Chitra 14/15 of 60 min = 56 min offset, so start is at 56 min - within window
-    assert len(results) == 1
+    assert len(results) == 2
+    assert results[1]["end"] == _iso(base_jd + 1.0, TZ)
 
 
 # ---- Vara Tyajyam ----
