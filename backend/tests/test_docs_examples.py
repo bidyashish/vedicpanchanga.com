@@ -37,11 +37,9 @@ def _assert_span(span: dict, start: str, end: str) -> None:
 def _swiss_ephemeris(chart_module, panchang_module):
     """Pin the ephemeris the way production does.
 
-    Only calculator.py / transits.py call swe.set_ephe_path(). Without it
-    swisseph silently falls back to the Moshier ephemeris and Moon-based end
-    times move by 1-3 seconds, so the result would depend on which test module
-    was imported first. `chart_module` imports calculator; the cache is cleared
-    in case an earlier test cached Moshier positions.
+    ayanamsa.py sets swe.set_ephe_path() at import, so every module uses the
+    .se1 files. The cache is still cleared so these 1-second pins cannot be
+    affected by positions another test cached under a patched ephemeris.
     """
     panchang_module._sun_moon_sid.cache_clear()
 
@@ -158,14 +156,14 @@ def test_muhurta_windows_example(day):
 
 
 def test_nakshatra_windows_example(day):
-    # Varjyam (panchang, 1.6 ghatika) and Nakshatra Tyajyam (96 min) share a
-    # start but not a duration - documented as an open question, pinned as is.
+    # Varjyam (4 ghatikas of the actual span) and Nakshatra Tyajyam (fixed
+    # 96 min) share a start but not a duration - documented, pinned as is.
     varjyam = day["inauspicious_timings"]["varjyam"][0]
-    _assert_span(varjyam, "2026-09-16T21:47:57", "2026-09-16T22:30:23")
+    _assert_span(varjyam, "2026-09-16T21:47:57", "2026-09-16T23:34:02")
     tyajyam = day["tyajyam"]["nakshatra_tyajyam"][0]
     _assert_span(tyajyam, "2026-09-16T21:47:57", "2026-09-16T23:23:57")
     amrit = day["auspicious_timings"]["amrit_kalam"][0]
-    _assert_span(amrit, "2026-09-17T09:35:13", "2026-09-17T10:17:39")
+    _assert_span(amrit, "2026-09-17T08:24:25", "2026-09-17T10:10:29")
     _assert_span(
         day["yogas_extra"]["ravi_yoga"], "2026-09-17T06:06:47", "2026-09-17T19:53:54"
     )

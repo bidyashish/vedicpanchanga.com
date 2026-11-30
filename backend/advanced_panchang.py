@@ -57,53 +57,32 @@ from panchang_constants import (
 )
 
 # Varjyam starting ghatika (out of 60) for each of 27 nakshatras (Ashwini=idx 0)
-# Source: classical muhurta tables (Drik reference).
+# Source: classical muhurta table. Every entry was checked against DrikPanchang
+# (New Delhi, 17 Sep - 15 Oct 2026, one full lunar month) in tests/test_varjyam.py.
+# Mula is the only nakshatra with two Varjyams (20 and 56).
+# fmt: off
 VARJYAM_GHATIKAS = [
-    50,
-    24,
-    30,
-    40,
-    14,
-    21,
-    30,
-    20,
-    32,
-    30,
-    20,
-    18,
-    21,
-    20,
-    14,
-    14,
-    10,
-    14,
-    56,
-    24,
-    20,
-    10,
-    10,
-    18,
-    16,
-    24,
-    30,
+    (50,), (24,), (30,), (40,), (14,), (21,), (30,), (20,), (32,),
+    (30,), (20,), (18,), (21,), (20,), (14,), (14,), (10,), (14,),
+    (20, 56), (24,), (20,), (10,), (10,), (18,), (16,), (24,), (30,),
 ]
-VARJYAM_DURATION_GHATIKAS = 1.6  # 1 ghatika 36 vighati (fixed across all nakshatras)
-
-# Amrit Kalam starting ghatika per nakshatra - Varjyam of the 12th subsequent nakshatra's point
-# Classical correspondence: Amrit Kalam of nakshatra N = Varjyam of nakshatra (N + ?) adjusted.
-# Simpler accepted rule: Amrit Kalam is 60 * (12/27) = ~26.67 ghatikas after Varjyam within Moon motion.
-# We compute Amrit Kalam as: offset = (VARJYAM + 26.67) mod 60 (approx).
-AMRIT_KALAM_GHATIKAS = [(g + 26.67) % 60 for g in VARJYAM_GHATIKAS]
-AMRIT_KALAM_DURATION_GHATIKAS = 1.6
+# Amrit Kalam starting ghatika per nakshatra (classical Amrita ghati table,
+# checked against DrikPanchang for all 27 nakshatras, same test file).
+AMRIT_KALAM_GHATIKAS = [
+    42, 48, 54, 52, 38, 35, 54, 44, 56,
+    54, 44, 42, 45, 44, 38, 38, 34, 38,
+    44, 48, 44, 34, 34, 42, 40, 48, 54,
+]
+# fmt: on
+# Both windows last 4 ghatikas, a ghatika being 1/60 of that nakshatra's actual
+# span (about 96 minutes for an average 24 h nakshatra, 90 to 108 in practice).
+VARJYAM_DURATION_GHATIKAS = 4.0
+AMRIT_KALAM_DURATION_GHATIKAS = 4.0
 
 # Sarvartha Siddhi Yoga: nakshatras (0-indexed) allowed per isoweekday (1=Mon..7=Sun)
 SARVARTHA_SIDDHI = {
-    1: {
-        3,
-        4,
-        7,
-        17,
-    },  # Mon: Rohini(3), Mrigashira(4), Pushya(7), Anuradha(16)... adjusting
+    # Mon: Rohini(3), Mrigashira(4), Pushya(7), Anuradha(16), Shravana(21)
+    1: {3, 4, 7, 16, 21},
     2: {
         0,
         2,
@@ -409,12 +388,12 @@ def _compute_varjyam_amrit(nakshatras_with_starts: List[Dict], tz) -> Dict:
             continue
         ghatika_jd = nak_span_jd / 60.0
         # Varjyam
-        v_start = n["start_jd"] + VARJYAM_GHATIKAS[n["nak_idx"]] * ghatika_jd
-        v_end = v_start + VARJYAM_DURATION_GHATIKAS * ghatika_jd
-        if v_start < n["end_jd"]:  # only include if it falls within this nakshatra span
+        for offset in VARJYAM_GHATIKAS[n["nak_idx"]]:
+            v_start = n["start_jd"] + offset * ghatika_jd
+            v_end = v_start + VARJYAM_DURATION_GHATIKAS * ghatika_jd
             varjyam.append(
                 {
-                    "start": _iso(max(v_start, n["start_jd"]), tz),
+                    "start": _iso(v_start, tz),
                     "end": _iso(min(v_end, n["end_jd"]), tz),
                     "nakshatra": NAKSHATRAS[n["nak_idx"]],
                 }
@@ -422,15 +401,13 @@ def _compute_varjyam_amrit(nakshatras_with_starts: List[Dict], tz) -> Dict:
         # Amrit Kalam
         a_start = n["start_jd"] + AMRIT_KALAM_GHATIKAS[n["nak_idx"]] * ghatika_jd
         a_end = a_start + AMRIT_KALAM_DURATION_GHATIKAS * ghatika_jd
-        # Amrit may wrap past end, in which case skip or clip
-        if a_start < n["end_jd"]:
-            amrit.append(
-                {
-                    "start": _iso(max(a_start, n["start_jd"]), tz),
-                    "end": _iso(min(a_end, n["end_jd"]), tz),
-                    "nakshatra": NAKSHATRAS[n["nak_idx"]],
-                }
-            )
+        amrit.append(
+            {
+                "start": _iso(a_start, tz),
+                "end": _iso(min(a_end, n["end_jd"]), tz),
+                "nakshatra": NAKSHATRAS[n["nak_idx"]],
+            }
+        )
     return {"varjyam": varjyam, "amrit_kalam": amrit}
 
 
@@ -474,7 +451,9 @@ def _nakshatras_with_bounds(start_jd: float, end_jd: float) -> List[Dict]:
     for _ in range(35):
         mid = (lo_b + hi_b) / 2
         _, mm = _sun_moon_sid(mid)
-        if mm >= nak_start_deg:
+        # Signed distance past the boundary, so the 360 -> 0 wrap (Ashwini, and
+        # Bharani when the Moon is fast) does not read as "already inside".
+        if (mm - nak_start_deg + 180.0) % 360.0 - 180.0 >= 0:
             hi_b = mid
         else:
             lo_b = mid

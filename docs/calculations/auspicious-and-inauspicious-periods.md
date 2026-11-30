@@ -82,28 +82,45 @@ Reference: DrikPanchang New Delhi, Feb / Jun / Oct 2026
 ## Varjyam and Amrit Kalam
 
 **Kind:** lookup scaled by an astronomical span.
-Source: `advanced_panchang._compute_varjyam_amrit`, `VARJYAM_GHATIKAS`.
+Source: `advanced_panchang._compute_varjyam_amrit`, tables `VARJYAM_GHATIKAS`
+and `AMRIT_KALAM_GHATIKAS`.
 
 For every nakshatra that touches the day, with true span `T = end - start`:
 
 - `ghatika = T / 60`
 - Varjyam starts at `start + VARJYAM_GHATIKAS[nakshatra] * ghatika`
-- Varjyam lasts `1.6 * ghatika`
-- Amrit Kalam starts at `start + ((VARJYAM_GHATIKAS[nakshatra] + 26.67) mod 60) * ghatika`
-  and lasts `1.6 * ghatika`
+- Amrit Kalam starts at `start + AMRIT_KALAM_GHATIKAS[nakshatra] * ghatika`
+- both last `4 * ghatika` (96 minutes for a 24-hour nakshatra; 90 to 108
+  minutes in practice because the span varies from about 22.4 to 27 hours)
 
-`VARJYAM_GHATIKAS` (Ashwini..Revati): 50, 24, 30, 40, 14, 21, 30, 20, 32, 30,
-20, 18, 21, 20, 14, 14, 10, 14, 56, 24, 20, 10, 10, 18, 16, 24, 30.
+Start ghatikas, Ashwini..Revati:
 
-Unverified points (do not rely on these two windows without checking):
+| | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Varjyam, Ashwini..Ashlesha | 50 | 24 | 30 | 40 | 14 | 21 | 30 | 20 | 32 |
+| Varjyam, Magha..Jyeshtha | 30 | 20 | 18 | 21 | 20 | 14 | 14 | 10 | 14 |
+| Varjyam, Mula..Revati | 20 and 56 | 24 | 20 | 10 | 10 | 18 | 16 | 24 | 30 |
+| Amrit Kalam, Ashwini..Ashlesha | 42 | 48 | 54 | 52 | 38 | 35 | 54 | 44 | 56 |
+| Amrit Kalam, Magha..Jyeshtha | 54 | 44 | 42 | 45 | 44 | 38 | 38 | 34 | 38 |
+| Amrit Kalam, Mula..Revati | 44 | 48 | 44 | 34 | 34 | 42 | 40 | 48 | 54 |
 
-- **Duration.** The classical Varjyam is 4 ghatikas of the nakshatra (96
-  minutes for a 24-hour nakshatra, which is 1.6 **hours**). The code uses 1.6
-  **ghatikas**, about 42 minutes. `tyajyam.compute_nakshatra_tyajyam` computes
-  the same concept with a fixed 96-minute duration, so the response carries two
-  different lengths for one window. This looks like a unit mix-up.
-- **Amrit Kalam** is an approximation ("Varjyam + 26.67 ghatikas, wrapped");
-  the classical rule has its own per-nakshatra start table.
+Mula is the only nakshatra with two Varjyams; the second one ends exactly at
+the end of the nakshatra.
+
+Verified: every row of both tables, and the 4-ghatika length, against
+DrikPanchang for New Delhi, 17 Sep to 15 Oct 2026 (one full lunar month), to
+the displayed minute (`tests/test_varjyam.py`). Until November 2026 the code
+used 1.6 ghatikas (about 42 minutes, a unit mix-up with 1.6 hours), had only
+the second Mula entry, and derived Amrit Kalam as "Varjyam + 26.67 ghatikas".
+
+Known differences that remain:
+
+- The lists hold the window of every nakshatra that touches the day, including
+  one that fell before sunrise or falls after the next sunrise. DrikPanchang
+  lists only windows that start between sunrise and the next sunrise.
+- `tyajyam.compute_nakshatra_tyajyam` (the Tamil-style Tyajyam section) starts
+  at the same instant as Varjyam but keeps a fixed 96 minutes instead of
+  4 ghatikas of the actual span, so its end differs by up to about 12 minutes.
 
 ## Sarvartha Siddhi and Amrita Siddhi Yoga
 
@@ -114,10 +131,30 @@ A window is reported for each nakshatra span of the day whose nakshatra is in
 the weekday's set; the window is the whole nakshatra span (true start to true
 end, not clipped to the day).
 
-Unverified point: the Monday set in `SARVARTHA_SIDDHI` is `{3, 4, 7, 17}` =
-Rohini, Mrigashira, Pushya, **Jyeshtha**, while its own comment names
-Anuradha (16) and ends with "adjusting". The commonly published Monday list is
-Rohini, Mrigashira, Pushya, Anuradha, Shravana.
+Sarvartha Siddhi sets:
+
+| Weekday | Nakshatras |
+| --- | --- |
+| Monday | Rohini, Mrigashira, Pushya, Anuradha, Shravana |
+| Tuesday | Ashwini, Krittika, Ashlesha, Uttara Bhadrapada |
+| Wednesday | Ashwini, Krittika, Rohini, Mrigashira, Hasta, Anuradha |
+| Thursday | Ashwini, Punarvasu, Pushya, Anuradha, Revati |
+| Friday | Ashwini, Punarvasu, Anuradha, Shravana, Revati |
+| Saturday | Rohini, Swati, Shravana |
+| Sunday | Ashwini, Pushya, Purva Phalguni, Uttara Phalguni, Hasta, Mula, Uttara Ashadha, Uttara Bhadrapada |
+
+Verified against DrikPanchang (New Delhi) in `tests/test_varjyam.py`: on 35
+days the yoga is present on exactly the days DrikPanchang shows it. The Monday
+set was confirmed on seven Mondays of 2026 (19 Jan Shravana, 23 Mar Rohini,
+6 Apr and 4 May Anuradha ending when Jyeshtha begins, 20 Apr and 18 May Rohini
+/ Mrigashira, 5 Oct Pushya); until November 2026 it wrongly held Jyeshtha
+instead of Anuradha and lacked Shravana. Not every weekday / nakshatra cell has
+been observed; cells outside the sampled days still rest on the classical
+list.
+
+Known difference that remains: DrikPanchang clips the window to the weekday
+(sunrise to next sunrise); this code reports the whole nakshatra span, so a
+window can start before the day's sunrise or run past the next one.
 
 ## Bhadra (Vishti)
 
@@ -214,7 +251,8 @@ New Delhi, Thursday 2026-09-17: sunrise 06:06:47, sunset 18:24:17, next sunrise
 | Nishita Muhurta | sunset + 7 x 46.87 min | 23:52:21 - 00:39:12 |
 | First day hora | Thursday -> Jupiter; 737.5 / 12 = 61.458 min | 06:06:47 - 07:08:14.5 |
 | First Gowri | Thursday -> Sugam | 06:06:47 - 07:38:58.25 |
-| Varjyam (Anuradha) | span 16 Sep 17:22:46 to 17 Sep 19:53:54 = 1591.13 min; ghatika 26.52 min; start + 10 ghatika; length 1.6 ghatika | 16 Sep 21:47:57 - 22:30:23 |
+| Varjyam (Anuradha) | span 16 Sep 17:22:46 to 17 Sep 19:53:54 = 1591.13 min; ghatika 26.52 min; start + 10 ghatika; length 4 ghatika = 106.08 min | 16 Sep 21:47:57 - 23:34:02 |
+| Amrit Kalam (Anuradha) | same span; start + 34 ghatika; length 4 ghatika (DrikPanchang: 08:24 - 10:10) | 17 Sep 08:24:25 - 10:10:29 |
 | Nakshatra Tyajyam (Anuradha) | same start, fixed 96 min | 16 Sep 21:47:57 - 23:23:57 |
 
 Pinned in `backend/tests/test_docs_examples.py` (1 second tolerance).

@@ -86,10 +86,9 @@ Source: `relationships.compute_friendship_tables`.
   Neutral, neutral + friend = Friend, neutral + enemy = Enemy,
   enemy + friend = Neutral, enemy + enemy = Great Enemy.
 
-Unverified point: `_temporal` returns **Friend** when two planets share a sign.
-The classical rule lists houses 2, 3, 4, 10, 11, 12 as temporary friends and
-the rest - including the 1st (same sign) - as temporary enemies. No test pins
-the same-sign case.
+Two planets in the same sign (house 1 from each other) are temporary
+**enemies**, as are houses 5 to 9. Until November 2026 `_temporal` returned
+Friend for the same sign; `tests/test_relationships.py` now pins the case.
 
 ## Kalsarpa Yoga
 

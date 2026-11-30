@@ -80,3 +80,27 @@ def test_natural_enemy_plus_temporal_enemy_yields_great_enemy():
     assert out["natural"]["Sun"]["Saturn"] == "E"
     assert out["temporal"]["Sun"]["Saturn"] == "E"
     assert out["composite"]["Sun"]["Saturn"] == "GE"
+
+
+def test_same_sign_is_temporal_enemy():
+    """Temporary friends sit in houses 2, 3, 4, 10, 11, 12 from each other;
+    house 1 (the same sign) is a temporary enemy like houses 5 to 9."""
+    planets = [
+        {"name": "Sun", "sign_id": 1},
+        {"name": "Moon", "sign_id": 1},
+        {"name": "Mars", "sign_id": 5},
+        {"name": "Mercury", "sign_id": 1},
+        {"name": "Jupiter", "sign_id": 9},
+        {"name": "Venus", "sign_id": 11},
+        {"name": "Saturn", "sign_id": 7},
+        {"name": "Rahu", "sign_id": 10},
+        {"name": "Ketu", "sign_id": 4},
+    ]
+    out = compute_friendship_tables(planets)
+    assert out["temporal"]["Sun"]["Moon"] == "E"
+    assert out["temporal"]["Moon"]["Sun"] == "E"
+    # natural friend + temporary enemy = neutral
+    assert out["composite"]["Sun"]["Moon"] == "N"
+    # natural neutral (Sun -> Mercury) + temporary enemy = enemy
+    assert out["natural"]["Sun"]["Mercury"] == "N"
+    assert out["composite"]["Sun"]["Mercury"] == "E"

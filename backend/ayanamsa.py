@@ -15,8 +15,15 @@ same thread (RLock): e.g. compute_detailed_panchang -> compute_tamil_calendar.
 
 import threading
 from contextlib import contextmanager
+from pathlib import Path
 
 import swisseph as swe
+
+# The ephemeris path is process-global too. Every module that does swisseph
+# math imports this one, so pinning the path here means no import order can
+# leave the library on its built-in Moshier fallback (which shifts Moon-based
+# end times by 1-3 seconds and outer planets by arc-minutes).
+swe.set_ephe_path(str(Path(__file__).parent / "ephe"))
 
 # Keyed by a user-friendly ID. Each entry: (swe constant, display label).
 # Use None for 'sayan' (tropical - no sidereal shift applied).

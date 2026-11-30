@@ -7,7 +7,7 @@ unverified. Run everything with `make test` (or `cd backend && pytest tests/`).
 
 | Level | Meaning | Where |
 | --- | --- | --- |
-| **External reference** | expected values were taken from DrikPanchang (drikpanchang.com) for a named place and date | `test_panchang_detailed.py` (Kelowna, BC, 2026-04-20), `test_balam.py` (New Delhi, 17-19 Sep 2026), `test_festivals.py` (New Delhi 2026 and 2027, fixture `fixtures/drikpanchang_festivals_delhi.json`), `test_dur_muhurtam.py` (Dur Muhurtam and Abhijit, New Delhi, Feb / Jun / Oct 2026, 2 minute tolerance), `test_muhurta_vetoes.py` (2026 blackout dates), `test_panchang_extras.py` (spot check, 26 Apr 2026) |
+| **External reference** | expected values were taken from DrikPanchang (drikpanchang.com) for a named place and date | `test_panchang_detailed.py` (Kelowna, BC, 2026-04-20), `test_balam.py` (New Delhi, 17-19 Sep 2026), `test_festivals.py` (New Delhi 2026 and 2027, fixture `fixtures/drikpanchang_festivals_delhi.json`), `test_dur_muhurtam.py` (Dur Muhurtam and Abhijit, New Delhi, Feb / Jun / Oct 2026, 2 minute tolerance), `test_muhurta_vetoes.py` (2026 blackout dates), `test_panchang_extras.py` (spot check, 26 Apr 2026), `test_varjyam.py` (Varjyam, Amrit Kalam, Sarvartha / Amrita Siddhi, New Delhi, 35 days of 2026, fixture `fixtures/drikpanchang_varjyam_delhi.json`, 2 minute tolerance) |
 | **Source table** | a lookup table is compared cell by cell with its published source | `test_tyajyam.py::test_amritadi_table_matches_source` (table from issue #48), `test_tamil_calendar.py` (feature-spec example date) |
 | **Self-consistency / regression** | the rule is applied to hand-picked inputs, or output of the current code is pinned so it cannot change unnoticed | `test_vargas.py`, `test_hora.py`, `test_gowri_panchang.py`, `test_dasha_extras.py`, `test_jaimini.py`, `test_relationships.py`, `test_kalsarpa.py`, `test_transits.py`, `test_docs_examples.py` |
 
@@ -37,6 +37,7 @@ and on self-consistency tests for the rules.
 | Sunrise, five limbs, sequences, calendar fields | `test_panchang_detailed.py` (24) | external (Kelowna) + shape |
 | Chandrabalam / Tarabalam | `test_balam.py` (17) | external |
 | Dur Muhurtam, Abhijit, Vijaya | `test_dur_muhurtam.py` (6) | external |
+| Varjyam, Amrit Kalam, Siddhi yogas | `test_varjyam.py` (8) | external |
 | Ganda Mula, Ravi Yoga | `test_panchang_extras.py` (7) | external spot check + self-consistency |
 | Hora | `test_hora.py` (9) | self-consistency |
 | Gowri Panchangam | `test_gowri_panchang.py` (9) | self-consistency |
@@ -48,7 +49,7 @@ and on self-consistency tests for the rules.
 | Vargas | `test_vargas.py` (27) | self-consistency (rule by rule) |
 | Dasha sub-periods | `test_dasha_extras.py` (8) | self-consistency |
 | Jaimini | `test_jaimini.py` (6) | self-consistency |
-| Friendship tables | `test_relationships.py` (6) | self-consistency |
+| Friendship tables | `test_relationships.py` (7) | self-consistency |
 | Kalsarpa | `test_kalsarpa.py` (6) | self-consistency |
 | Transits | `test_transits.py` (15) | self-consistency (ingress dates as day ranges) |
 | Worked examples in these docs | `test_docs_examples.py` (15) | regression |
@@ -80,8 +81,9 @@ Input: `compute_detailed_panchang("2026-09-17", 28.6139, 77.2090,
 External cross-check: the Chandrabalam / Tarabalam lists for this day (and the
 two following days) match DrikPanchang (`test_balam.py`), and the Abhijit /
 Dur Muhurtam rules match DrikPanchang on other 2026 dates
-(`test_dur_muhurtam.py`). The Rahu Kalam, Yamaganda, Gulika, Varjyam and Amrit
-Kalam times above have not been compared with an external source.
+(`test_dur_muhurtam.py`). Varjyam and Amrit Kalam for this day match
+DrikPanchang (`test_varjyam.py`). The Rahu Kalam, Yamaganda and Gulika times
+above have not been compared with an external source by a test.
 
 ### Case B: birth chart, New Delhi, 1990-01-01 12:00 IST
 
@@ -123,10 +125,9 @@ The full planet table is in [planetary-calculations.md](planetary-calculations.m
 
 See the open questions in
 [`../calculation-reference.md`](../calculation-reference.md#unverified-or-ambiguous-rules).
-In short: Varjyam / Amrit Kalam durations, the Rahu Kalam / Yamaganda / Gulika
-weekday tables, Sarvartha / Amrita Siddhi sets, the Hora / Gowri tables,
-combustion orbs, the same-sign
-temporal friendship case, the approximate lunar-month and samvat fields of the
+In short: the Rahu Kalam / Yamaganda / Gulika weekday tables, the Sarvartha /
+Amrita Siddhi cells that did not occur on the sampled days, the Hora / Gowri
+tables, combustion orbs, the approximate lunar-month and samvat fields of the
 daily panchang, high-latitude behaviour and ambiguous DST birth times have no
 external reference test.
 

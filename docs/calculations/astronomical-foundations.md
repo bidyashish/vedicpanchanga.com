@@ -18,7 +18,7 @@ Legend used across these pages for the **kind** of a rule:
 | Item | Value | Where |
 | --- | --- | --- |
 | Library | PySwissEph (`swisseph`) | every calculation module |
-| Data files | `backend/ephe/*.se1` (Swiss Ephemeris, JPL DE431 based) | `calculator.py`, `swe.set_ephe_path(EPHE_PATH)` at import |
+| Data files | `backend/ephe/*.se1` (Swiss Ephemeris, JPL DE431 based) | `ayanamsa.py`, `swe.set_ephe_path(...)` at import (also `calculator.py`, `transits.py`) |
 | Position flag | `swe.FLG_SWIEPH` (+ `FLG_SIDEREAL`, + `FLG_SPEED` where speed is needed) | `calculator.compute_chart`, `advanced_panchang._sun_moon_sid`, `transits._state` |
 | Reference frame | Geocentric, apparent (light-time, aberration, nutation applied - the Swiss Ephemeris default) | no `FLG_TOPOCTR`, `FLG_TRUEPOS` or `FLG_HELCTR` is passed anywhere |
 | Time scale | Universal Time: `swe.julday(...)` + `swe.calc_ut(...)`; Delta T is applied inside Swiss Ephemeris | all modules |
@@ -31,15 +31,12 @@ Notes and edge cases:
 - If the `.se1` files are missing, Swiss Ephemeris silently falls back to the
   lower-precision Moshier model. Results stay plausible but drift by arc-seconds;
   never delete or move `backend/ephe/`.
-- **The ephemeris path is process-global and set only by `calculator.py` and
-  `transits.py`.** `advanced_panchang.py`, `festivals.py` and `muhurta.py` do
-  not call `swe.set_ephe_path` themselves. The API server imports `calculator`
-  first, so production always uses the `.se1` files. A script or test that
-  imports only the panchang module gets Moshier positions instead: for
-  2026-09-17 the Moon differs by 0.00008 degree and Moon-based end times by
-  1 to 3 seconds. All numbers in these pages are the Swiss Ephemeris
-  (production) values. To reproduce them from a Python shell,
-  `import calculator` before calling the panchang functions.
+- **The ephemeris path is process-global.** `ayanamsa.py` calls
+  `swe.set_ephe_path` at import, and every module that does Swiss Ephemeris
+  math imports it, so the `.se1` files are used whatever the import order.
+  (Until November 2026 only `calculator.py` and `transits.py` set the path; a
+  script that imported the panchang module alone got Moshier positions, with
+  Moon-based end times 1 to 3 seconds off.)
 - The observer's position is used only for rise / set, the ascendant, and the
   time zone lookup. Elevation is always 0 m.
 

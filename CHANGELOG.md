@@ -12,6 +12,14 @@ All notable changes to this project are documented here. The format follows
 - **Calculation reference** (#106). `docs/calculation-reference.md` and eight pages under `docs/calculations/` document every Panchanga and chart calculation: source function, inputs and units, formula, algorithm, constants and lookup tables, output, edge cases, and whether each rule is astronomical, a convention or a lookup. Includes worked examples (New Delhi 2026-09-17 panchang, 1990-01-01 birth chart), a map of which tests are pinned to DrikPanchang versus self-consistency, and a list of 20 unverified or ambiguous rules. No calculation was changed.
 - `backend/tests/test_docs_examples.py` pins the documented worked examples (15 tests) so the docs cannot drift from the code.
 
+### Fixed
+
+- **Varjyam and Amrit Kalam now match DrikPanchang** (#106). Both windows last 4 ghatikas of the nakshatra's actual span (about 90 to 108 minutes) instead of 1.6 ghatikas (about 42 minutes). Amrit Kalam uses the classical start table instead of a "Varjyam + 26.67 ghatikas" approximation, so its start moves by up to several hours. Mula gets its second Varjyam. All 27 nakshatras are pinned to DrikPanchang New Delhi (17 Sep - 15 Oct 2026) in `backend/tests/test_varjyam.py`.
+- **Sarvartha Siddhi Yoga on Mondays** (#106): the set is Rohini, Mrigashira, Pushya, Anuradha, Shravana. It held Jyeshtha instead of Anuradha and lacked Shravana. Confirmed on seven Mondays of 2026 on DrikPanchang.
+- **Nakshatra start time across 0 degrees Aries** (#106): on a day whose sunrise fell in Ashwini (sometimes Bharani) the nakshatra was taken to start 1.5 days before sunrise, which moved that day's Varjyam, Amrit Kalam, Nakshatra Tyajyam and Siddhi-yoga start by hours.
+- **Temporal friendship for planets in the same sign** (#106) is now temporary enemy (classical rule: only houses 2, 3, 4, 10, 11, 12 are temporary friends). The composite friendship of conjunct planets drops one step accordingly in the Kundali tables and the PDF.
+- **Ephemeris path** (#106) is pinned in `ayanamsa.py`, so the panchang, festival and muhurta modules use the Swiss Ephemeris files whatever the import order (previously scripts and some tests fell back to Moshier, 1 to 3 seconds off). Production output is unchanged.
+
 ### Changed
 
 - **Home page shows today first.** Sun & Moon, the five limbs, auspicious and inauspicious timings and Rashi & Nakshatra now come before the Lagna Kundali chart and its planet table, so a first-time visitor sees today's panchang without scrolling past a birth chart.

@@ -137,8 +137,6 @@ TEMPORAL_FRIEND_HOUSES = {2, 3, 4, 10, 11, 12}
 
 def _temporal(a_sign: int, b_sign: int) -> str:
     """Relationship of A relative to B from sign positions."""
-    if a_sign == b_sign:
-        return "F"
     house_of_a_from_b = ((a_sign - b_sign) % 12) + 1
     return "F" if house_of_a_from_b in TEMPORAL_FRIEND_HOUSES else "E"
 

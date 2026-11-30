@@ -53,8 +53,8 @@ All paths are under `backend/`. "Tests" are files in `backend/tests/`.
 | Rahu Kalam, Yamaganda, Gulika | `_eight_segments`, `constants.RAHU_KAAL_SEGMENT` etc. | convention + lookup | `inauspicious_timings` | `test_docs_examples` | periods |
 | Abhijit, Vijaya, Brahma, Nishita, Godhuli, Sandhya | `_muhurta_timings` | convention | `auspicious_timings` | `test_dur_muhurtam`, `test_docs_examples` | periods |
 | Dur Muhurtam | `_dur_muhurtam` | lookup | `inauspicious_timings.dur_muhurtam` | `test_dur_muhurtam` | periods |
-| Varjyam, Amrit Kalam | `_compute_varjyam_amrit` | lookup, **unverified** | `varjyam`, `amrit_kalam` | shape only, `test_docs_examples` | periods |
-| Sarvartha / Amrita Siddhi Yoga | `_compute_siddhi_yogas` | lookup, **unverified** | `auspicious_timings` | shape only | periods |
+| Varjyam, Amrit Kalam | `_compute_varjyam_amrit` | lookup scaled by span | `varjyam`, `amrit_kalam` | `test_varjyam` (DrikPanchang), `test_docs_examples` | periods |
+| Sarvartha / Amrita Siddhi Yoga | `_compute_siddhi_yogas` | lookup | `auspicious_timings` | `test_varjyam` (DrikPanchang, sampled days) | periods |
 | Ganda Mula, Ravi Yoga | `panchang_extras.detect_ganda_mula`, `detect_ravi_yoga` | lookup | `yogas_extra` | `test_panchang_extras` | periods |
 | Hora | `hora.compute_hora` | convention + lookup | `hora` | `test_hora` | periods |
 | Gowri Panchangam | `gowri_panchang.compute_gowri_panchang` | convention + lookup | `gowri_panchang` | `test_gowri_panchang` | periods |
@@ -98,76 +98,82 @@ and at the top of the module that uses them (`tyajyam.py`, `muhurta.py`,
 
 These are the places where the implementation is an approximation, differs
 from a commonly cited rule, or has no external reference test. Each is
-described in the linked page. None has been changed as part of writing this
-documentation; they are listed so they can be confirmed or corrected one by
-one.
+described in the linked page; they are listed so they can be confirmed or
+corrected one by one.
 
-Likely defects (worth checking first):
+Resolved (November 2026, #106):
 
-1. **Varjyam duration.** The panchang uses 1.6 ghatikas (about 42 minutes);
-   the Tyajyam module uses 96 minutes for the same window. Probably a unit
-   mix-up (1.6 hours = 4 ghatikas).
+- **Varjyam and Amrit Kalam.** Both now last 4 ghatikas of the nakshatra span
+  (was 1.6), Mula has its second Varjyam, and Amrit Kalam uses its own start
+  table (was "Varjyam + 26.67"). All 27 nakshatras match DrikPanchang to the
+  minute.
+- **Sarvartha Siddhi, Monday set** is Rohini, Mrigashira, Pushya, Anuradha,
+  Shravana (held Jyeshtha, lacked Shravana); confirmed on DrikPanchang.
+- **Nakshatra start bound.** The start of a nakshatra running at sunrise was
+  wrong across 360 -> 0 (Ashwini, sometimes Bharani), which moved that day's
+  Varjyam, Amrit Kalam, Nakshatra Tyajyam and Siddhi-yoga start by hours.
+- **Temporal friendship, same sign** is now temporary enemy.
+- **Ephemeris path** is pinned in `ayanamsa.py`, so no import order falls back
+  to Moshier.
+
+Differences from DrikPanchang found while fixing the above (not changed):
+
+1. **Varjyam / Amrit Kalam lists are not limited to the panchang day.** A
+   window of a nakshatra that touches the day is listed even when it falls
+   before sunrise or after the next sunrise; DrikPanchang lists only windows
+   starting inside the day.
    [periods](calculations/auspicious-and-inauspicious-periods.md#varjyam-and-amrit-kalam)
-2. **Sarvartha Siddhi, Monday set** contains Jyeshtha where the code comment
-   and the usual list say Anuradha (and Shravana is missing).
+2. **Sarvartha / Amrita Siddhi windows are whole nakshatra spans**, not
+   clipped to the weekday (sunrise to next sunrise) as on DrikPanchang.
    [periods](calculations/auspicious-and-inauspicious-periods.md#sarvartha-siddhi-and-amrita-siddhi-yoga)
-3. **Temporal friendship, same sign.** Two planets in one sign are returned as
-   temporary friends; the classical rule makes them temporary enemies.
-   [planetary](calculations/planetary-calculations.md#friendship-tables)
+3. **Nakshatra Tyajyam** keeps a fixed 96 minutes where Varjyam (the same
+   window) is 4 ghatikas of the actual span.
 
 Approximations:
 
-4. **Amrit Kalam** is derived as Varjyam + 26.67 ghatikas rather than from its
-   own table.
+4. **Exaltation / debilitation** are by sign only; **drishti strength** is a
+   display heuristic; **Neecha Bhanga** checks two of the classical conditions.
 5. **Lunar month in the daily panchang** is inferred from the Sun's sign, with
    no Adhika detection; `festivals.py` has an exact scan that the daily
    panchang does not use. Vikram, Gujarati and Kali years switch on civil
    dates rather than on the traditional new year.
    [panchanga](calculations/panchanga.md#lunar-month-samvat-and-other-calendar-fields)
-6. **Exaltation / debilitation** are by sign only; **drishti strength** is a
-   display heuristic; **Neecha Bhanga** checks two of the classical conditions.
-7. **Ganda Mula and Ravi Yoga** are evaluated for the sunrise nakshatra only.
-8. **Eclipses** in the festival list and Dosha Tyajyam are global, not
+6. **Ganda Mula and Ravi Yoga** are evaluated for the sunrise nakshatra only.
+7. **Eclipses** in the festival list and Dosha Tyajyam are global, not
    filtered for local visibility.
-9. **Tamil month start** uses "ingress before local midnight"; the Tamil Nadu
+8. **Tamil month start** uses "ingress before local midnight"; the Tamil Nadu
    rule is "before sunset".
    [muhurta-and-festivals](calculations/muhurta-and-festivals.md#tamil-calendar)
 
 Inconsistent conventions inside the code base:
 
-10. **Combustion** has three definitions: flat 5 degrees in the birth chart
+9. **Combustion** has three definitions: flat 5 degrees in the birth chart
     (#80), 11 / 10 / 8 degrees in Dosha Tyajyam, 11 / 6 / 8 degrees in the
     Muhurta veto.
-11. **Ayanamsa selector** applies to the birth chart and PDF only; panchang,
+10. **Ayanamsa selector** applies to the birth chart and PDF only; panchang,
     muhurta, transits and festivals are always Lahiri.
-
-12. **Ephemeris path is set by import side effect.** Only `calculator.py` and
-    `transits.py` call `swe.set_ephe_path`; the panchang, festival and muhurta
-    modules silently use the Moshier fallback when imported on their own
-    (1 to 3 seconds on Moon-based end times). Production is not affected.
-    [foundations](calculations/astronomical-foundations.md#ephemeris-engine)
 
 Optional traditions where the code picks one:
 
-13. Rahu / Ketu aspects (5th and 9th) and dignities (Taurus / Scorpio); the
+11. Rahu / Ketu aspects (5th and 9th) and dignities (Taurus / Scorpio); the
     Rahu / Ketu rows of the natural friendship table.
-14. Seven Chara Karakas (no eight-karaka option); the Karakamsa / Swamsa
+12. Seven Chara Karakas (no eight-karaka option); the Karakamsa / Swamsa
     construction.
-15. D2, D3, D11, D24 and D60 variants (Parashari forms only).
-16. Mangal Dosha counts houses 1, 2, 4, 7, 8, 12 from Lagna and Moon, not
+13. D2, D3, D11, D24 and D60 variants (Parashari forms only).
+14. Mangal Dosha counts houses 1, 2, 4, 7, 8, 12 from Lagna and Moon, not
     Venus.
 
 No external reference:
 
-17. Rahu Kalam / Yamaganda / Gulika weekday tables, Hora and Gowri tables,
+15. Rahu Kalam / Yamaganda / Gulika weekday tables, Hora and Gowri tables,
     Nalla Neram, nine of the ten Tyajyam types (Amritadi is pinned to its
     source table).
-18. Birth-chart output (positions, vargas, dashas, ashtakavarga) has not been
+16. Birth-chart output (positions, vargas, dashas, ashtakavarga) has not been
     compared with another program.
-19. Latitudes above about 60 degrees (no polar fallback; Udaya Lagna bracket
+17. Latitudes above about 60 degrees (no polar fallback; Udaya Lagna bracket
     assumes mid-latitudes) and ambiguous or non-existent local times at DST
     transitions (resolved silently to standard time).
-20. Kshaya (lost) lunar months in the festival engine.
+18. Kshaya (lost) lunar months in the festival engine.
 
 ## Keeping this in sync
 
