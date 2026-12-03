@@ -265,6 +265,9 @@ const ru: Record<string, string> = {
 
   dasha_title: "Вимшоттари Махадаша",
   dasha_duration: "Срок",
+  dasha_age: "Возраст на начало",
+  dasha_nak_lord_note:
+    "В скобках: управитель накшатры, в которой эта планета находится в данной карте.",
   dasha_from: "С",
   dasha_to: "По",
   dasha_benefit_bhavas: "Благоприятные бхавы",

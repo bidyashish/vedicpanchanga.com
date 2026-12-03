@@ -264,6 +264,8 @@ const ne: Record<string, string> = {
 
   dasha_title: "विंशोत्तरी महादशा",
   dasha_duration: "अवधि",
+  dasha_age: "प्रारम्भ उमेर",
+  dasha_nak_lord_note: "कोष्ठकमा: यस कुण्डलीमा त्यो ग्रह बसेको नक्षत्रको स्वामी।",
   dasha_from: "देखि",
   dasha_to: "सम्म",
   dasha_benefit_bhavas: "लाभ भाव",

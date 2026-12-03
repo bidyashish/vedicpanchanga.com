@@ -35,7 +35,7 @@ const DASHA_YEARS: Record<string, number> = {
 };
 
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
-const MS_PER_YEAR = 365.25 * MS_PER_DAY;
+export const MS_PER_YEAR = 365.25 * MS_PER_DAY;
 
 export const MAX_LEVEL = 5;
 

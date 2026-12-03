@@ -264,6 +264,8 @@ const fa: Record<string, string> = {
 
   dasha_title: "ویمشوتری مهاداشا",
   dasha_duration: "مدت",
+  dasha_age: "سن در شروع",
+  dasha_nak_lord_note: "داخل پرانتز: ارباب نکشتره‌ای که این سیاره در این زایچه در آن قرار دارد.",
   dasha_from: "از",
   dasha_to: "تا",
   dasha_benefit_bhavas: "خانه‌های سودمند",

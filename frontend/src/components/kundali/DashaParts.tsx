@@ -2,31 +2,23 @@
 
 import { CalendarDays, Check, ChevronsRight, CircleCheck, Play } from "lucide-react";
 
-import { PLANET_GUIDE } from "@/content/planetGuide";
 import { useI18n } from "@/i18n";
 import { useAstro } from "@/i18n/astro";
-import { durationParts, formatDashaDate, type DashaStatus } from "@/lib/dasha";
+import { MS_PER_YEAR, durationParts, formatDashaDate, type DashaStatus } from "@/lib/dasha";
 import { formatTime } from "@/lib/format";
-import { planetColor } from "@/lib/planets";
 
-const GUIDE_BY_NAME = new Map(PLANET_GUIDE.map((p) => [p.name, p]));
+/** Dasha lord -> lord of the nakshatra that planet occupies in the chart. */
+export type NakLords = Record<string, string>;
 
-// U+FE0E keeps the Mars / Venus glyphs as text instead of colour emoji.
-const TEXT_PRESENTATION = "\uFE0E";
-
-export function PlanetIcon({ lord, large = false }: { lord: string; large?: boolean }) {
-  const entry = GUIDE_BY_NAME.get(lord);
+/** A dasha lord with its nakshatra lord in brackets: "Rahu (Moon)". */
+export function LordName({ lord, nakLords }: { lord: string; nakLords?: NakLords }) {
+  const a = useAstro();
+  const nakLord = nakLords?.[lord];
   return (
-    <span
-      aria-hidden="true"
-      className={[
-        "inline-flex shrink-0 items-center justify-center rounded-full border border-current/30 bg-parchment-50 font-semibold leading-none",
-        large ? "h-9 w-9 text-xl" : "h-7 w-7 text-base",
-      ].join(" ")}
-      style={{ color: planetColor(entry?.abbr ?? "") }}
-    >
-      {(entry?.glyph ?? lord.slice(0, 1)) + TEXT_PRESENTATION}
-    </span>
+    <>
+      {a.planet(lord)}
+      {nakLord && <span className="font-normal text-ink-soft"> ({a.planet(nakLord)})</span>}
+    </>
   );
 }
 
@@ -54,17 +46,22 @@ const UNIT_KEYS = [
 /** Formatters bound to the active language and the chart's timezone. */
 export function useDashaFormat(tz?: string) {
   const { t } = useI18n();
-  const a = useAstro();
+  const duration = (years: number, empty = "-") => {
+    const parts = durationParts(years);
+    const out = UNIT_KEYS.filter(([unit]) => parts[unit] > 0).map(([unit, key]) =>
+      t(key).replace("{0}", String(parts[unit])),
+    );
+    return out.length ? out.join(" ") : empty;
+  };
   return {
     levelName: (level: number) => t(`dasha_level_${level}`),
-    planet: (lord: string) => a.planet(lord),
-    duration: (years: number) => {
-      const parts = durationParts(years);
-      const out = UNIT_KEYS.filter(([unit]) => parts[unit] > 0).map(([unit, key]) =>
-        t(key).replace("{0}", String(parts[unit])),
-      );
-      return out.length ? out.join(" ") : "-";
-    },
+    duration,
+    /** Age of the native at `ms`; "-" for a period that began before birth
+     * (the first Mahadasha's earlier sub-periods). */
+    age: (birth: number | undefined, ms: number) =>
+      birth === undefined || ms < birth
+        ? "-"
+        : duration((ms - birth) / MS_PER_YEAR, t("dasha_dur_y").replace("{0}", "0")),
     date: (ms: number) => formatDashaDate(ms, tz),
     // Isolated as left-to-right so "07:36 PM" is not reordered in RTL text.
     time: (ms: number) => (

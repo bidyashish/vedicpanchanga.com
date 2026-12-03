@@ -6,10 +6,11 @@ import {
   activePath,
   buildMahadashas,
   isoDateInTz,
+  parseUtc,
   periodsAlong,
   zonedNoon,
 } from "@/lib/dasha";
-import type { DashaPeriod, Mahadasha } from "@/types/api";
+import type { DashaPeriod, Mahadasha, Planet } from "@/types/api";
 import { DashaCurrentCards } from "./DashaCurrentCards";
 import { DashaMahadashaList } from "./DashaMahadashaList";
 import { DashaTree, pathKey } from "./DashaTree";
@@ -19,6 +20,10 @@ interface Props {
   dashaAntar?: Mahadasha[];
   /** Houses per dasha lord (`chart.dasha_benefit_houses`). */
   benefitHouses?: Record<string, number[]>;
+  /** Chart planets: each dasha lord is shown with its nakshatra lord. */
+  planets?: Planet[];
+  /** Birth instant (`chart.birth.utc_time`) for the "Age at Start" column. */
+  birthUtc?: string;
   /** Chart timezone: every date shown, and the "As on" date, is read in it. */
   timezone?: string;
 }
@@ -30,10 +35,22 @@ function ancestorKeys(path: number[]): string[] {
 
 /** Five-level Vimshottari Dasha viewer (#107): Mahadasha selector, the
  * periods running on a reference date, and an expandable hierarchy. */
-export function DashaViewer({ dasha, dashaAntar, benefitHouses, timezone }: Props) {
+export function DashaViewer({
+  dasha,
+  dashaAntar,
+  benefitHouses,
+  planets,
+  birthUtc,
+  timezone,
+}: Props) {
   const { t } = useI18n();
   const headingId = useId();
   const mahadashas = useMemo(() => buildMahadashas(dasha, dashaAntar), [dasha, dashaAntar]);
+  const nakLords = useMemo(
+    () => planets && Object.fromEntries(planets.map((p) => [p.name, p.nakshatra_lord])),
+    [planets],
+  );
+  const birth = birthUtc ? parseUtc(birthUtc) : undefined;
 
   // "Now" is fixed for the life of the component so statuses do not shift
   // under the reader; any other reference date is taken at local noon.
@@ -83,6 +100,7 @@ export function DashaViewer({ dasha, dashaAntar, benefitHouses, timezone }: Prop
           selected={selected}
           activeIndex={active[0]}
           onSelect={select}
+          nakLords={nakLords}
           timezone={timezone}
         />
         <div className="min-w-0 space-y-4">
@@ -92,6 +110,7 @@ export function DashaViewer({ dasha, dashaAntar, benefitHouses, timezone }: Prop
             onRefDateChange={setRefDate}
             minYear={yearOf(mahadashas[0].start)}
             maxYear={yearOf(mahadashas[mahadashas.length - 1].end)}
+            nakLords={nakLords}
             timezone={timezone}
           />
           <DashaTree
@@ -101,6 +120,8 @@ export function DashaViewer({ dasha, dashaAntar, benefitHouses, timezone }: Prop
             onToggle={toggle}
             at={at}
             benefitHouses={benefitHouses}
+            nakLords={nakLords}
+            birth={birth}
             timezone={timezone}
           />
         </div>

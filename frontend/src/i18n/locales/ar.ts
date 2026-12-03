@@ -264,6 +264,8 @@ const ar: Record<string, string> = {
 
   dasha_title: "فيمشوتاري ماهاداشا",
   dasha_duration: "المدة",
+  dasha_age: "العمر عند البداية",
+  dasha_nak_lord_note: "بين قوسين: سيد النكشترا التي يقع فيها هذا الكوكب في هذه الخريطة.",
   dasha_from: "من",
   dasha_to: "إلى",
   dasha_benefit_bhavas: "البيوت المستفيدة",

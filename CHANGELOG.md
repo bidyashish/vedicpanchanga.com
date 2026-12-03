@@ -42,6 +42,15 @@ All notable changes to this project are documented here. The format follows
   text and icon as well as colour. The "Age at Start" column and the
   nakshatra lord shown beside each Mahadasha lord were dropped.
 
+- **Dasha viewer follow-up** (#107). The five levels are labelled Maha,
+  Bhukti, Antar, Sukshma and Prana in English and Tamil (other languages keep
+  their existing names). The planet symbol icons are gone; each dasha lord is
+  followed by the lord of the Nakshatra it occupies in the chart, as in
+  "Rahu (Moon)". The hierarchy has an "Age at Start" column again ("-" for
+  sub-periods of the first Mahadasha that began before birth). With seven
+  columns the table needs about 900px, so narrower layouts use the stacked
+  rows.
+
 - **Kundali tables made easier to read and to use without a mouse** (#107
   follow-up). Graha Positions, Jaimini Karakas and Ashtakavarga share the
   Dasha viewer's plain column headers (no forced uppercase or letter

@@ -605,6 +605,8 @@ export function KundaliPage({ sharedLocation, onLocationChange }: Props) {
                 dasha={data.dasha}
                 dashaAntar={data.dasha_antar}
                 benefitHouses={data.dasha_benefit_houses}
+                planets={data.planets_data}
+                birthUtc={data.birth.utc_time}
                 timezone={data.birth.timezone}
               />
               <JaiminiSection

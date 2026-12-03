@@ -264,6 +264,8 @@ const he: Record<string, string> = {
 
   dasha_title: "וימשוטרי מהדשה",
   dasha_duration: "משך",
+  dasha_age: "גיל בהתחלה",
+  dasha_nak_lord_note: "בסוגריים: אדון הנקשטרה שבה נמצא כוכב זה במפה זו.",
   dasha_from: "מ-",
   dasha_to: "עד",
   dasha_benefit_bhavas: "בתים מיטיבים",

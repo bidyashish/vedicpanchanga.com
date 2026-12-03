@@ -264,6 +264,8 @@ const ja: Record<string, string> = {
 
   dasha_title: "ヴィムショーッタリー大期（マハーダシャー）",
   dasha_duration: "期間",
+  dasha_age: "開始時年齢",
+  dasha_nak_lord_note: "括弧内：このチャートでその惑星が位置する星宿の支配星。",
   dasha_from: "から",
   dasha_to: "まで",
   dasha_benefit_bhavas: "恩恵ハウス",

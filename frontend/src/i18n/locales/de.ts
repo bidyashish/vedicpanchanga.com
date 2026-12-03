@@ -266,6 +266,9 @@ const de: Record<string, string> = {
 
   dasha_title: "Vimshottari Mahadasha",
   dasha_duration: "Dauer",
+  dasha_age: "Alter bei Beginn",
+  dasha_nak_lord_note:
+    "In Klammern: der Herrscher des Nakshatra, in dem dieser Planet im Horoskop steht.",
   dasha_from: "Von",
   dasha_to: "Bis",
   dasha_benefit_bhavas: "Nutzen-Bhavas",

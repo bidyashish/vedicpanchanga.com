@@ -5,10 +5,11 @@ import { MAX_LEVEL, childPeriods, statusOf, type MahadashaNode, type Period } fr
 import {
   FOCUS_RING,
   LevelBadge,
-  PlanetIcon,
+  LordName,
   StatusBadge,
   showsTime,
   useDashaFormat,
+  type NakLords,
 } from "./DashaParts";
 
 interface Row {
@@ -27,6 +28,9 @@ interface Props {
   at: number;
   /** Houses per dasha lord, from the chart engine. */
   benefitHouses?: Record<string, number[]>;
+  nakLords?: NakLords;
+  /** Birth instant, UTC ms; enables the "Age at Start" column. */
+  birth?: number;
   timezone?: string;
 }
 
@@ -51,7 +55,9 @@ function visibleRows(
 }
 
 const HEAD = "px-2 py-2 text-start text-mini font-semibold whitespace-nowrap text-ink-soft";
-const WIDE_ONLY = "hidden @2xl:table-cell";
+// The seven-column table needs about 900px (more in Tamil / Russian);
+// below that each row stacks its details under the name instead.
+const WIDE_ONLY = "hidden @4xl:table-cell";
 const CELL = `${WIDE_ONLY} num px-2 py-2 align-middle text-start whitespace-nowrap tabular-nums`;
 
 /** Expandable five-level hierarchy for the selected Mahadasha. */
@@ -62,6 +68,8 @@ export function DashaTree({
   onToggle,
   at,
   benefitHouses,
+  nakLords,
+  birth,
   timezone,
 }: Props) {
   const { t } = useI18n();
@@ -86,6 +94,11 @@ export function DashaTree({
             <th scope="col" className={`${HEAD} ${WIDE_ONLY}`}>
               {t("dasha_duration")}
             </th>
+            {birth !== undefined && (
+              <th scope="col" className={`${HEAD} ${WIDE_ONLY}`}>
+                {t("dasha_age")}
+              </th>
+            )}
             {benefitHouses && (
               <th scope="col" className={`${HEAD} ${WIDE_ONLY}`}>
                 {t("dasha_benefit_bhavas")}
@@ -107,9 +120,8 @@ export function DashaTree({
             const name = (
               <>
                 <LevelBadge level={level} />
-                <PlanetIcon lord={period.lord} />
                 <span className="font-semibold text-ink">
-                  {f.levelName(level)} - {f.planet(period.lord)}
+                  {f.levelName(level)} - <LordName lord={period.lord} nakLords={nakLords} />
                 </span>
               </>
             );
@@ -129,7 +141,7 @@ export function DashaTree({
                       <span
                         key={depth}
                         aria-hidden="true"
-                        className="ms-3.5 w-1.5 shrink-0 border-s border-dotted border-parchment-300 @2xl:w-3"
+                        className="ms-3.5 w-1.5 shrink-0 border-s border-dotted border-parchment-300 @4xl:w-3"
                       />
                     ))}
                     <div className="min-w-0 flex-1 px-1 py-1">
@@ -155,7 +167,7 @@ export function DashaTree({
                           {name}
                         </div>
                       )}
-                      <div className="num px-1 ps-7 pb-1 text-mini text-ink-soft tabular-nums @2xl:hidden">
+                      <div className="num px-1 ps-7 pb-1 text-mini text-ink-soft tabular-nums @4xl:hidden">
                         <div>
                           {f.date(period.start)}
                           {withTime && <> {f.time(period.start)}</>} - {f.date(period.end)}
@@ -163,6 +175,14 @@ export function DashaTree({
                         </div>
                         <div>
                           {f.duration(period.years)}
+                          {birth !== undefined && (
+                            <>
+                              {" · "}
+                              <span className="whitespace-nowrap">
+                                {t("dasha_age")}: {f.age(birth, period.start)}
+                              </span>
+                            </>
+                          )}
                           {benefitHouses && (
                             <>
                               {" · "}
@@ -187,6 +207,7 @@ export function DashaTree({
                   {withTime && <div className="text-mini text-ink-soft">{f.time(period.end)}</div>}
                 </td>
                 <td className={CELL}>{f.duration(period.years)}</td>
+                {birth !== undefined && <td className={CELL}>{f.age(birth, period.start)}</td>}
                 {benefitHouses && <td className={CELL}>{houses}</td>}
                 <td className="px-2 py-2 align-middle text-start">
                   <StatusBadge status={status} />
@@ -196,6 +217,7 @@ export function DashaTree({
           })}
         </tbody>
       </table>
+      {nakLords && <p className="meta px-2 py-2">{t("dasha_nak_lord_note")}</p>}
     </section>
   );
 }

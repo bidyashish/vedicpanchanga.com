@@ -266,6 +266,9 @@ const pt: Record<string, string> = {
 
   dasha_title: "Vimshottari Mahadasha",
   dasha_duration: "Duracao",
+  dasha_age: "Idade no início",
+  dasha_nak_lord_note:
+    "Entre parênteses: o regente do Nakshatra que esse planeta ocupa neste mapa.",
   dasha_from: "De",
   dasha_to: "Até",
   dasha_benefit_bhavas: "Bhavas beneficiados",

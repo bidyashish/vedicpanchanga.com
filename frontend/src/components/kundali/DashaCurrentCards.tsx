@@ -4,7 +4,7 @@ import { useId } from "react";
 import { DatePicker } from "@/components/ui/date-picker";
 import { useI18n } from "@/i18n";
 import { MAX_LEVEL, type Period } from "@/lib/dasha";
-import { PlanetIcon, showsTime, useDashaFormat } from "./DashaParts";
+import { LordName, showsTime, useDashaFormat, type NakLords } from "./DashaParts";
 
 interface Props {
   /** Periods running on the reference date, Mahadasha first (empty when
@@ -14,6 +14,7 @@ interface Props {
   onRefDateChange: (iso: string) => void;
   minYear: number;
   maxYear: number;
+  nakLords?: NakLords;
   timezone?: string;
 }
 
@@ -24,6 +25,7 @@ export function DashaCurrentCards({
   onRefDateChange,
   minYear,
   maxYear,
+  nakLords,
   timezone,
 }: Props) {
   const { t } = useI18n();
@@ -78,11 +80,8 @@ export function DashaCurrentCards({
                   ].join(" ")}
                 >
                   <div className="text-mini text-ink-soft">{f.levelName(level)}</div>
-                  <div className="mt-1 flex items-center gap-2">
-                    <PlanetIcon lord={p.lord} large />
-                    <span className="text-lg font-semibold leading-tight text-ink">
-                      {f.planet(p.lord)}
-                    </span>
+                  <div className="mt-1 font-semibold leading-tight text-ink">
+                    <LordName lord={p.lord} nakLords={nakLords} />
                   </div>
                   <div className="num mt-2 text-mini text-ink-soft tabular-nums">
                     <div className="whitespace-nowrap">{f.date(p.start)} -</div>

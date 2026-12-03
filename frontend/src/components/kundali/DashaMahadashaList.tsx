@@ -2,13 +2,14 @@ import { useId } from "react";
 
 import { useI18n } from "@/i18n";
 import type { MahadashaNode } from "@/lib/dasha";
-import { FOCUS_RING, PlanetIcon, useDashaFormat } from "./DashaParts";
+import { FOCUS_RING, LordName, useDashaFormat, type NakLords } from "./DashaParts";
 
 interface Props {
   mahadashas: MahadashaNode[];
   selected: number;
   activeIndex: number | undefined;
   onSelect: (index: number) => void;
+  nakLords?: NakLords;
   timezone?: string;
 }
 
@@ -19,6 +20,7 @@ export function DashaMahadashaList({
   selected,
   activeIndex,
   onSelect,
+  nakLords,
   timezone,
 }: Props) {
   const { t } = useI18n();
@@ -49,10 +51,11 @@ export function DashaMahadashaList({
                     : "border-parchment-200 hover:bg-parchment-100",
                 ].join(" ")}
               >
-                <PlanetIcon lord={md.lord} />
                 <span className="min-w-0 flex-1">
                   <span className="flex items-center gap-1.5">
-                    <span className="font-semibold text-ink">{f.planet(md.lord)}</span>
+                    <span className="font-semibold text-ink">
+                      <LordName lord={md.lord} nakLords={nakLords} />
+                    </span>
                     {isActive && (
                       <>
                         <span

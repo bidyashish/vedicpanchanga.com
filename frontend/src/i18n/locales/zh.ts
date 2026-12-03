@@ -264,6 +264,8 @@ const zh: Record<string, string> = {
 
   dasha_title: "维姆肖塔里大运",
   dasha_duration: "时长",
+  dasha_age: "起始年龄",
+  dasha_nak_lord_note: "括号内：该行星在此星盘中所在星宿的主星。",
   dasha_from: "始于",
   dasha_to: "止于",
   dasha_benefit_bhavas: "受益宫位",

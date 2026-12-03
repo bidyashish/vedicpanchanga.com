@@ -264,6 +264,8 @@ const bn: Record<string, string> = {
 
   dasha_title: "বিংশোত্তরী মহাদশা",
   dasha_duration: "সময়কাল",
+  dasha_age: "শুরুর বয়স",
+  dasha_nak_lord_note: "বন্ধনীতে: এই কুণ্ডলীতে গ্রহটি যে নক্ষত্রে আছে তার অধিপতি।",
   dasha_from: "থেকে",
   dasha_to: "পর্যন্ত",
   dasha_benefit_bhavas: "লাভ ভাব",
