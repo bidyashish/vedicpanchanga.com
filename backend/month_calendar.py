@@ -83,14 +83,6 @@ _SERIES_MARKER = {
 _KRITTIKA, _ARDRA = 2, 5  # 0-based nakshatra indices
 
 
-def _tithi_label(index: int) -> str:
-    """'Shukla Ashtami' / 'Krishna Navami' / 'Purnima' / 'Amavasya'."""
-    if index in (15, 30):
-        return tithi_name(index)
-    paksha = SHUKLA if index < 15 else KRISHNA
-    return f"{paksha} {tithi_name(index).split()[-1]}"
-
-
 def _segment_at(segments: List[_Segment], starts: List[float], jd: float) -> _Segment:
     return segments[max(bisect.bisect_right(starts, jd) - 1, 0)]
 
@@ -207,7 +199,7 @@ def compute_month_calendar(
                 "sunset": _iso(sky, day.sunset),
                 "tithi": {
                     "index": tithi.index,
-                    "name": _tithi_label(tithi.index),
+                    "name": tithi_name(tithi.index),
                     "paksha": SHUKLA if tithi.index <= 15 else KRISHNA,
                     "ends_at": _iso(sky, tithi.end),
                 },

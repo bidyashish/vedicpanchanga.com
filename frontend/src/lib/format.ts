@@ -105,9 +105,10 @@ export function formatTimeWithDate(iso?: string | null, tz?: string, refDate?: s
   const d = new Date(iso);
   const timePart = isolateLtr(formatIntl(d, { ...TIME_OPTS, timeZone: tz }));
   if (!refDate) return timePart;
-  const refDay = new Date(refDate + "T00:00:00").toLocaleDateString("en-CA", {
-    timeZone: tz,
-  });
+  // refDate is already the calendar day at the location (YYYY-MM-DD). Do not
+  // route it through Date: that reads it as browser-local midnight, which is
+  // the previous day at the location for a browser east of it.
+  const refDay = refDate.slice(0, 10);
   const isoDay = d.toLocaleDateString("en-CA", { timeZone: tz });
   if (refDay === isoDay) return timePart;
   const suffix = formatIntl(d, { day: "numeric", month: "short", timeZone: tz });
