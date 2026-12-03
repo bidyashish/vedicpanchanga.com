@@ -236,6 +236,44 @@ export interface FestivalsResponse {
   periods: FestivalPeriod[];
 }
 
+export type CalendarMarker =
+  | "amavasya"
+  | "pournami"
+  | "ekadashi"
+  | "pradosham"
+  | "shivaratri"
+  | "sankatahara_chaturthi"
+  | "shashti"
+  | "krittikai"
+  | "thiruvathirai"
+  | "ashtami"
+  | "navami";
+
+/** One cell of the month grid (`GET /api/month-calendar`). Tithi and
+ * nakshatra are the ones running at local sunrise. */
+export interface MonthCalendarDay {
+  date: string;
+  day: number;
+  in_month: boolean;
+  /** 0 = Sunday .. 6 = Saturday */
+  weekday: number;
+  sunrise: string;
+  sunset: string;
+  tithi: { index: number; name: string; paksha: string; ends_at: string };
+  nakshatra: { index: number; name: string; ends_at: string };
+  tamil: { date: number; month: { id: number; en: string; ta: string } };
+  markers: CalendarMarker[];
+  festivals: { id: string; name: string; major: boolean }[];
+}
+
+export interface MonthCalendarResponse {
+  year: number;
+  month: number;
+  location: { latitude: number; longitude: number; timezone: string };
+  markers: CalendarMarker[];
+  days: MonthCalendarDay[];
+}
+
 export type FriendshipCode = "GF" | "F" | "N" | "E" | "GE" | "";
 
 export interface Friendships {

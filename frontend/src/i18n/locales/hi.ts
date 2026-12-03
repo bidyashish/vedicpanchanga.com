@@ -1108,6 +1108,35 @@ const hi: Record<string, string> = {
   gender_male: "पुरुष",
   gender_female: "स्त्री",
   gender_unspecified: "निर्दिष्ट नहीं",
+  nav_calendar: "कैलेंडर",
+  calendar_eyebrow: "दैनिक और मासिक कैलेंडर",
+  calendar_title: "आपके शहर का तमिल और हिन्दू कैलेंडर",
+  calendar_subtitle:
+    "मासिक दृश्य में कोई भी दिन चुनें और उसका पूरा पञ्चाङ्ग देखें। हर खाने में तमिल तिथि, सूर्योदय के समय की तिथि और नक्षत्र, तथा उस दिन के व्रत और त्योहार दिखते हैं।",
+  calendar_prev_day: "पिछला दिन",
+  calendar_next_day: "अगला दिन",
+  calendar_prev_month: "पिछला महीना",
+  calendar_next_month: "अगला महीना",
+  calendar_loading: "महीने की गणना हो रही है...",
+  calendar_error: "कैलेंडर की गणना नहीं हो सकी।",
+  calendar_full_panchang: "इस दिन का पूरा पञ्चाङ्ग खोलें",
+  calendar_timings_title: "दिन के समय",
+  calendar_chandrashtama: "चन्द्राष्टम",
+  calendar_summary_title: "इस महीने",
+  calendar_legend_title: "चिह्न",
+  calendar_legend_note:
+    "हर खाने की तिथि और नक्षत्र सूर्योदय के समय के हैं। व्रत उसी दिन दिखाए जाते हैं जिस दिन वे रखे जाते हैं, जो सूर्योदय की तिथि से अलग हो सकता है।",
+  calendar_specs_title: "गणना कैसे होती है",
+  calendar_specs_note:
+    "चुने हुए स्थान के लिए सूर्य और चन्द्रमा की स्थिति से गणना की गई है, और हर दिन सूर्योदय से अगले सूर्योदय तक माना गया है। कुछ भी छपे पंचांग से नहीं लिया गया।",
+  calendar_rasi_title: "जन्म राशि के अनुसार चन्द्रबल",
+  calendar_rasi_sub: "दिन का चन्द्रबल और चन्द्राष्टम",
+  calendar_rasi_good: "अनुकूल",
+  calendar_rasi_plain: "सामान्य",
+  calendar_mk_pradosham: "प्रदोष व्रत",
+  calendar_mk_shivaratri: "मासिक शिवरात्रि",
+  calendar_mk_sankatahara_chaturthi: "संकष्टी चतुर्थी",
+  calendar_mk_shashti: "षष्ठी व्रत",
 };
 
 export default hi;

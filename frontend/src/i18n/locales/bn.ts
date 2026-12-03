@@ -1106,6 +1106,35 @@ const bn: Record<string, string> = {
   gender_male: "পুরুষ",
   gender_female: "মহিলা",
   gender_unspecified: "উল্লেখ করা হয়নি",
+  nav_calendar: "ক্যালেন্ডার",
+  calendar_eyebrow: "দৈনিক ও মাসিক ক্যালেন্ডার",
+  calendar_title: "আপনার শহরের তামিল ও হিন্দু ক্যালেন্ডার",
+  calendar_subtitle:
+    "মাসের ছকে যেকোনো দিন বেছে নিয়ে তার সম্পূর্ণ পঞ্জিকা দেখুন। প্রতিটি ঘরে তামিল তারিখ, সূর্যোদয়ের তিথি ও নক্ষত্র এবং সেই দিনের ব্রত ও উৎসব দেখানো হয়।",
+  calendar_prev_day: "আগের দিন",
+  calendar_next_day: "পরের দিন",
+  calendar_prev_month: "আগের মাস",
+  calendar_next_month: "পরের মাস",
+  calendar_loading: "মাসের গণনা হচ্ছে...",
+  calendar_error: "ক্যালেন্ডার গণনা করা যায়নি।",
+  calendar_full_panchang: "এই দিনের সম্পূর্ণ পঞ্জিকা খুলুন",
+  calendar_timings_title: "দিনের সময়সূচি",
+  calendar_chandrashtama: "চন্দ্রাষ্টম",
+  calendar_summary_title: "এই মাসে",
+  calendar_legend_title: "চিহ্ন",
+  calendar_legend_note:
+    "প্রতিটি ঘরের তিথি ও নক্ষত্র সূর্যোদয়ের সময়ের। ব্রত যেদিন পালন করা হয় সেদিনই দেখানো হয়, যা সূর্যোদয়ের তিথি থেকে আলাদা হতে পারে।",
+  calendar_specs_title: "গণনার পদ্ধতি",
+  calendar_specs_note:
+    "বেছে নেওয়া স্থানের জন্য সূর্য ও চন্দ্রের অবস্থান থেকে গণনা করা হয়েছে, এবং প্রতিটি দিন সূর্যোদয় থেকে পরের সূর্যোদয় পর্যন্ত ধরা হয়েছে। ছাপা পঞ্জিকা থেকে কিছুই নেওয়া হয়নি।",
+  calendar_rasi_title: "জন্মরাশি অনুযায়ী চন্দ্রবল",
+  calendar_rasi_sub: "দিনের চন্দ্রবল ও চন্দ্রাষ্টম",
+  calendar_rasi_good: "অনুকূল",
+  calendar_rasi_plain: "সাধারণ",
+  calendar_mk_pradosham: "প্রদোষ ব্রত",
+  calendar_mk_shivaratri: "মাসিক শিবরাত্রি",
+  calendar_mk_sankatahara_chaturthi: "সংকষ্টী চতুর্থী",
+  calendar_mk_shashti: "ষষ্ঠী ব্রত",
 };
 
 export default bn;

@@ -56,6 +56,7 @@ needs a rebuild. Restarting the dev server is not enough.
 | `/muhurta`                                                        | Muhurta finder                                 |
 | `/transits`                                                       | Planetary transit timeline                     |
 | `/festivals`                                                      | Hindu festival calendar for the chosen city    |
+| `/calendar`                                                       | Daily + monthly Tamil / Hindu calendar         |
 | `/frequency`                                                      | Healing frequency / tone generator             |
 | `/learn/{kundali,planets,panchang,dasha,nakshatras,rashi,vargas}` | Long-form articles (`pages/articles/`)         |
 | `/account`                                                        | Profile, plan, saved charts (noindex, no ads)  |
@@ -81,6 +82,7 @@ src/
 │   ├── MuhurtaPage.tsx     date-range scanner with native filters
 │   ├── TransitsPage.tsx    transit timeline
 │   ├── FestivalsPage.tsx   festival / vrat / Shraddha dates + timings from /api/festivals
+│   ├── CalendarPage.tsx    month grid + daily Panchangam from /api/month-calendar + /api/get-panchang
 │   ├── FrequencyPage.tsx   tone generator (Solfeggio, chakra, Navagraha presets)
 │   ├── AccountPage.tsx     /account: profile, Premium plan, saved charts, security
 │   ├── PrivacyPage.tsx / TermsPage.tsx

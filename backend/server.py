@@ -21,6 +21,7 @@ from auth import require_api_key
 from ayanamsa import AYANAMSA_OPTIONS
 from calculator import compute_chart
 from festivals import MAX_YEAR, MIN_YEAR, compute_festivals
+from month_calendar import compute_month_calendar
 from muhurta import find_muhurtas, list_purposes
 from pdf import render_pdf
 from transits import compute_transits
@@ -415,6 +416,40 @@ def get_festivals(
     except Exception as e:
         logging.exception("Festival computation failed")
         raise HTTPException(status_code=500, detail=f"Festival error: {e}")
+
+
+@api_router.get("/month-calendar")
+def get_month_calendar(
+    latitude: float,
+    longitude: float,
+    year: Optional[int] = None,
+    month: Optional[int] = None,
+    timezone: Optional[str] = None,
+):
+    """One Gregorian month as whole Sunday-to-Saturday weeks: for every day
+    the sunrise tithi and nakshatra, the Tamil solar date, that day's
+    festivals and the observance markers (Amavasya, Pournami, Ekadashi,
+    Pradosham, Shashti, ...). Backs the month grid on the /calendar page."""
+    from datetime import date as date_cls
+
+    today = date_cls.today()
+    if year is None:
+        year = today.year
+    if month is None:
+        month = today.month
+    if not MIN_YEAR <= year <= MAX_YEAR:
+        raise HTTPException(
+            status_code=400, detail=f"year must be between {MIN_YEAR} and {MAX_YEAR}"
+        )
+    if not 1 <= month <= 12:
+        raise HTTPException(status_code=400, detail="month must be between 1 and 12")
+    if not (-90 <= latitude <= 90 and -180 <= longitude <= 180):
+        raise HTTPException(status_code=400, detail="latitude / longitude out of range")
+    try:
+        return compute_month_calendar(year, month, latitude, longitude, timezone)
+    except Exception as e:
+        logging.exception("Month calendar computation failed")
+        raise HTTPException(status_code=500, detail=f"Calendar error: {e}")
 
 
 class PrintPdfRequest(BaseModel):

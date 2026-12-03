@@ -1125,6 +1125,35 @@ const pt: Record<string, string> = {
   gender_male: "Masculino",
   gender_female: "Feminino",
   gender_unspecified: "Não indicado",
+  nav_calendar: "Calendário",
+  calendar_eyebrow: "Calendário diário e mensal",
+  calendar_title: "Calendário tâmil e hindu para a sua cidade",
+  calendar_subtitle:
+    "Escolha qualquer dia na vista mensal para ver o Panchang completo. Cada célula mostra a data tâmil, o tithi e o nakshatra ao nascer do Sol, e os jejuns e festivais desse dia.",
+  calendar_prev_day: "Dia anterior",
+  calendar_next_day: "Dia seguinte",
+  calendar_prev_month: "Mês anterior",
+  calendar_next_month: "Mês seguinte",
+  calendar_loading: "A calcular o mês...",
+  calendar_error: "Não foi possível calcular o calendário.",
+  calendar_full_panchang: "Abrir o Panchang completo deste dia",
+  calendar_timings_title: "Horários do dia",
+  calendar_chandrashtama: "Chandrashtama",
+  calendar_summary_title: "Este mês",
+  calendar_legend_title: "Símbolos",
+  calendar_legend_note:
+    "O tithi e o nakshatra de cada célula são os vigentes ao nascer do Sol. Os jejuns ficam no dia em que são observados, que pode diferir do tithi do nascer do Sol.",
+  calendar_specs_title: "Como é calculado",
+  calendar_specs_note:
+    "Calculado a partir das posições do Sol e da Lua para o local escolhido; cada dia vai de um nascer do Sol ao seguinte. Nada é copiado de um almanaque impresso.",
+  calendar_rasi_title: "Força lunar por signo natal",
+  calendar_rasi_sub: "Chandrabalam e Chandrashtama do dia",
+  calendar_rasi_good: "Favorável",
+  calendar_rasi_plain: "Normal",
+  calendar_mk_pradosham: "Pradosham",
+  calendar_mk_shivaratri: "Shivaratri mensal",
+  calendar_mk_sankatahara_chaturthi: "Sankatahara Chaturthi",
+  calendar_mk_shashti: "Jejum de Shashti",
 };
 
 export default pt;

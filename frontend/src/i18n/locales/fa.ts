@@ -1116,6 +1116,35 @@ const fa: Record<string, string> = {
   gender_male: "مرد",
   gender_female: "زن",
   gender_unspecified: "مشخص نشده",
+  nav_calendar: "تقویم",
+  calendar_eyebrow: "تقویم روزانه و ماهانه",
+  calendar_title: "تقویم تامیلی و هندو برای شهر شما",
+  calendar_subtitle:
+    "هر روزی را در نمای ماه انتخاب کنید تا پنچانگهٔ کامل آن را ببینید. هر خانه تاریخ تامیلی، تیتی و نکشتره در طلوع آفتاب و روزه‌ها و جشن‌های آن روز را نشان می‌دهد.",
+  calendar_prev_day: "روز قبل",
+  calendar_next_day: "روز بعد",
+  calendar_prev_month: "ماه قبل",
+  calendar_next_month: "ماه بعد",
+  calendar_loading: "در حال محاسبهٔ ماه...",
+  calendar_error: "محاسبهٔ تقویم ممکن نشد.",
+  calendar_full_panchang: "باز کردن پنچانگهٔ کامل این روز",
+  calendar_timings_title: "زمان‌های روز",
+  calendar_chandrashtama: "چندراشتمه",
+  calendar_summary_title: "این ماه",
+  calendar_legend_title: "نمادها",
+  calendar_legend_note:
+    "تیتی و نکشترهٔ هر خانه مربوط به لحظهٔ طلوع آفتاب است. روزه‌ها در روزی که گرفته می‌شوند نشان داده می‌شوند که ممکن است با تیتی طلوع آفتاب فرق کند.",
+  calendar_specs_title: "روش محاسبه",
+  calendar_specs_note:
+    "از موقعیت خورشید و ماه برای مکان انتخاب‌شده محاسبه شده و هر روز از طلوع آفتاب تا طلوع بعدی است. چیزی از تقویم چاپی برداشته نشده است.",
+  calendar_rasi_title: "نیروی ماه بر پایهٔ نشان تولد",
+  calendar_rasi_sub: "چندربلم و چندراشتمهٔ روز",
+  calendar_rasi_good: "مساعد",
+  calendar_rasi_plain: "معمولی",
+  calendar_mk_pradosham: "پرادوشم",
+  calendar_mk_shivaratri: "شیواراتری ماهانه",
+  calendar_mk_sankatahara_chaturthi: "سنکتهره چترتی",
+  calendar_mk_shashti: "روزهٔ ششتی",
 };
 
 export default fa;

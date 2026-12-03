@@ -1143,6 +1143,35 @@ const en: Record<string, string> = {
   gender_male: "Male",
   gender_female: "Female",
   gender_unspecified: "Not specified",
+  nav_calendar: "Calendar",
+  calendar_eyebrow: "Daily and monthly calendar",
+  calendar_title: "Tamil and Hindu calendar for your city",
+  calendar_subtitle:
+    "Pick any day in the month view to see its full Panchangam. Every cell shows the Tamil date, the tithi and nakshatra at sunrise, and that day's fasts and festivals.",
+  calendar_prev_day: "Previous day",
+  calendar_next_day: "Next day",
+  calendar_prev_month: "Previous month",
+  calendar_next_month: "Next month",
+  calendar_loading: "Computing the month...",
+  calendar_error: "Could not compute the calendar.",
+  calendar_full_panchang: "Open the full Panchang for this day",
+  calendar_timings_title: "Timings of the day",
+  calendar_chandrashtama: "Chandrashtama",
+  calendar_summary_title: "This month",
+  calendar_legend_title: "Symbols",
+  calendar_legend_note:
+    "Tithi and nakshatra in each cell are the ones running at sunrise. Fasts are placed on the day they are observed, which can differ from the sunrise tithi.",
+  calendar_specs_title: "How it is calculated",
+  calendar_specs_note:
+    "Computed from the positions of the Sun and Moon for the chosen place, with each day running from sunrise to sunrise. Nothing is copied from a printed almanac.",
+  calendar_rasi_title: "Moon strength by birth sign",
+  calendar_rasi_sub: "Chandrabalam and Chandrashtama for the day",
+  calendar_rasi_good: "Favourable",
+  calendar_rasi_plain: "Ordinary",
+  calendar_mk_pradosham: "Pradosham",
+  calendar_mk_shivaratri: "Monthly Shivaratri",
+  calendar_mk_sankatahara_chaturthi: "Sankatahara Chaturthi",
+  calendar_mk_shashti: "Shashti fast",
 };
 
 export default en;

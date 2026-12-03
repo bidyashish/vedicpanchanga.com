@@ -1098,6 +1098,35 @@ const zh: Record<string, string> = {
   gender_male: "男",
   gender_female: "女",
   gender_unspecified: "未指定",
+  nav_calendar: "日历",
+  calendar_eyebrow: "每日与每月日历",
+  calendar_title: "您所在城市的泰米尔历与印度历",
+  calendar_subtitle:
+    "在月视图中点选任意一天，即可查看当天完整的潘查昂迦。每个格子显示泰米尔历日期、日出时的阴历日与星宿，以及当天的斋戒和节日。",
+  calendar_prev_day: "前一天",
+  calendar_next_day: "后一天",
+  calendar_prev_month: "上个月",
+  calendar_next_month: "下个月",
+  calendar_loading: "正在计算本月...",
+  calendar_error: "无法计算日历。",
+  calendar_full_panchang: "打开当天的完整潘查昂迦",
+  calendar_timings_title: "当日时段",
+  calendar_chandrashtama: "月居第八宫",
+  calendar_summary_title: "本月",
+  calendar_legend_title: "符号",
+  calendar_legend_note:
+    "每个格子中的阴历日和星宿以日出时为准。斋戒标在实际守斋的那一天，可能与日出时的阴历日不同。",
+  calendar_specs_title: "计算方式",
+  calendar_specs_note:
+    "根据所选地点的太阳和月亮位置计算，每一天从日出算到次日日出。没有任何内容抄自印刷历书。",
+  calendar_rasi_title: "按出生月座看月力",
+  calendar_rasi_sub: "当日的月力与月居第八宫",
+  calendar_rasi_good: "有利",
+  calendar_rasi_plain: "平常",
+  calendar_mk_pradosham: "普拉多什斋戒",
+  calendar_mk_shivaratri: "每月湿婆之夜",
+  calendar_mk_sankatahara_chaturthi: "除障第四日斋戒",
+  calendar_mk_shashti: "第六日斋戒",
 };
 
 export default zh;

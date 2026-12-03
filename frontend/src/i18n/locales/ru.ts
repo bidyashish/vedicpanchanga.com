@@ -1121,6 +1121,35 @@ const ru: Record<string, string> = {
   gender_male: "Мужской",
   gender_female: "Женский",
   gender_unspecified: "Не указан",
+  nav_calendar: "Календарь",
+  calendar_eyebrow: "Календарь на день и месяц",
+  calendar_title: "Тамильский и индуистский календарь для вашего города",
+  calendar_subtitle:
+    "Выберите любой день в сетке месяца, чтобы увидеть его полную Панчангу. В каждой ячейке показаны тамильская дата, титхи и накшатра на восходе, а также посты и праздники этого дня.",
+  calendar_prev_day: "Предыдущий день",
+  calendar_next_day: "Следующий день",
+  calendar_prev_month: "Предыдущий месяц",
+  calendar_next_month: "Следующий месяц",
+  calendar_loading: "Рассчитываем месяц...",
+  calendar_error: "Не удалось рассчитать календарь.",
+  calendar_full_panchang: "Открыть полную Панчангу на этот день",
+  calendar_timings_title: "Время дня",
+  calendar_chandrashtama: "Чандраштама",
+  calendar_summary_title: "В этом месяце",
+  calendar_legend_title: "Обозначения",
+  calendar_legend_note:
+    "Титхи и накшатра в каждой ячейке указаны на момент восхода. Посты отмечены в день их соблюдения, который может не совпадать с титхи на восходе.",
+  calendar_specs_title: "Как это рассчитано",
+  calendar_specs_note:
+    "Рассчитано по положениям Солнца и Луны для выбранного места; каждый день длится от восхода до следующего восхода. Ничего не взято из печатного альманаха.",
+  calendar_rasi_title: "Сила Луны по знаку рождения",
+  calendar_rasi_sub: "Чандрабала и Чандраштама на день",
+  calendar_rasi_good: "Благоприятно",
+  calendar_rasi_plain: "Обычно",
+  calendar_mk_pradosham: "Прадошам",
+  calendar_mk_shivaratri: "Ежемесячная Шиваратри",
+  calendar_mk_sankatahara_chaturthi: "Санкатахара Чатуртхи",
+  calendar_mk_shashti: "Пост Шаштхи",
 };
 
 export default ru;

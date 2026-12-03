@@ -1106,6 +1106,35 @@ const he: Record<string, string> = {
   gender_male: "זכר",
   gender_female: "נקבה",
   gender_unspecified: "לא צוין",
+  nav_calendar: "לוח שנה",
+  calendar_eyebrow: "לוח שנה יומי וחודשי",
+  calendar_title: "לוח שנה טמילי והינדי לעיר שלך",
+  calendar_subtitle:
+    "בחרו יום כלשהו בתצוגת החודש כדי לראות את הפנצ'נגה המלאה שלו. כל משבצת מציגה את התאריך הטמילי, את הטיתי והנקשטרה בזריחה ואת הצומות והחגים של אותו יום.",
+  calendar_prev_day: "היום הקודם",
+  calendar_next_day: "היום הבא",
+  calendar_prev_month: "החודש הקודם",
+  calendar_next_month: "החודש הבא",
+  calendar_loading: "מחשב את החודש...",
+  calendar_error: "לא ניתן היה לחשב את לוח השנה.",
+  calendar_full_panchang: "פתיחת הפנצ'נגה המלאה ליום זה",
+  calendar_timings_title: "זמני היום",
+  calendar_chandrashtama: "צ'נדראשטמה",
+  calendar_summary_title: "החודש",
+  calendar_legend_title: "סמלים",
+  calendar_legend_note:
+    "הטיתי והנקשטרה בכל משבצת הם אלה שחלים בזריחה. צומות מוצגים ביום שבו מקיימים אותם, ולעיתים זה שונה מהטיתי של הזריחה.",
+  calendar_specs_title: "שיטת החישוב",
+  calendar_specs_note:
+    "מחושב ממיקומי השמש והירח עבור המקום שנבחר, וכל יום נמשך מזריחה עד הזריחה הבאה. דבר אינו מועתק מלוח מודפס.",
+  calendar_rasi_title: "כוח הירח לפי מזל הלידה",
+  calendar_rasi_sub: "צ'נדרבלם וצ'נדראשטמה ליום זה",
+  calendar_rasi_good: "מיטיב",
+  calendar_rasi_plain: "רגיל",
+  calendar_mk_pradosham: "פראדושם",
+  calendar_mk_shivaratri: "שיווראטרי חודשי",
+  calendar_mk_sankatahara_chaturthi: "סנקטהרה צ'טורתי",
+  calendar_mk_shashti: "צום שאשטהי",
 };
 
 export default he;

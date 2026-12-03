@@ -85,6 +85,7 @@ and `/api/health` are always open; everything else honours `API_KEYS`.
 | POST | `/api/find-muhurta` | Scan a date range (max 120 days) and score each day 0-100 with reasons |
 | GET | `/api/transits` | Sign ingresses, nakshatra changes and retrograde stations for a date range |
 | GET | `/api/festivals` | Hindu festival calendar for a year and place: festivals, vrats, Ekadashi, Sankranti, eclipses, Shraddha tithis with exact local tithi spans and puja windows, plus Adhika Masa / Chaturmas / Pitru Paksha / Navratri / Durga Puja periods |
+| GET | `/api/month-calendar` | Sunday-to-Saturday grid for one Gregorian month and place: per day the sunrise tithi and nakshatra with end times, Tamil date, festivals and observance markers (Pradosham, Ekadashi, Shashti, Krittikai, ...). Params: `latitude`, `longitude`, optional `year`, `month`, `timezone`. |
 | GET | `/api/suggest-lang` | UI locale suggestion from Cloudflare country header with Accept-Language fallback |
 | GET | `/api/geo-ip` | Approximate visitor location from Cloudflare geo headers |
 | POST | `/api/print-pdf` | Multi-page PDF report in any of the 15 locales |
@@ -130,6 +131,7 @@ backend/
 ├── muhurta.py                 Muhurta scanner with purpose-based scoring and vetoes
 ├── transits.py                Planetary transit timeline
 ├── festivals.py               Festival calendar: tithi / nakshatra / Sankranti rules -> local dates and timings
+├── month_calendar.py          Month grid for /calendar: sunrise tithi / nakshatra, Tamil date, observance markers
 ├── dasha_extras.py            Vimshottari Antardasha + Pratyantar (levels 2 and 3)
 ├── jaimini.py                 Chara karakas + Karakamsa / Swamsa charts
 ├── relationships.py           Natural / temporal / 5-fold friendship matrices

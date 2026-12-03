@@ -1136,6 +1136,35 @@ const fr: Record<string, string> = {
   gender_male: "Masculin",
   gender_female: "Féminin",
   gender_unspecified: "Non précisé",
+  nav_calendar: "Calendrier",
+  calendar_eyebrow: "Calendrier quotidien et mensuel",
+  calendar_title: "Calendrier tamoul et hindou pour votre ville",
+  calendar_subtitle:
+    "Choisissez un jour dans la vue mensuelle pour afficher son Panchang complet. Chaque case indique la date tamoule, le tithi et le nakshatra au lever du Soleil, ainsi que les jeûnes et les fêtes du jour.",
+  calendar_prev_day: "Jour précédent",
+  calendar_next_day: "Jour suivant",
+  calendar_prev_month: "Mois précédent",
+  calendar_next_month: "Mois suivant",
+  calendar_loading: "Calcul du mois...",
+  calendar_error: "Impossible de calculer le calendrier.",
+  calendar_full_panchang: "Ouvrir le Panchang complet de ce jour",
+  calendar_timings_title: "Horaires du jour",
+  calendar_chandrashtama: "Chandrashtama",
+  calendar_summary_title: "Ce mois-ci",
+  calendar_legend_title: "Symboles",
+  calendar_legend_note:
+    "Le tithi et le nakshatra de chaque case sont ceux en cours au lever du Soleil. Les jeûnes sont placés au jour où ils sont observés, qui peut différer du tithi du lever du Soleil.",
+  calendar_specs_title: "Méthode de calcul",
+  calendar_specs_note:
+    "Calculé à partir des positions du Soleil et de la Lune pour le lieu choisi ; chaque jour va d'un lever du Soleil au suivant. Rien n'est copié d'un almanach imprimé.",
+  calendar_rasi_title: "Force lunaire selon le signe natal",
+  calendar_rasi_sub: "Chandrabalam et Chandrashtama du jour",
+  calendar_rasi_good: "Favorable",
+  calendar_rasi_plain: "Ordinaire",
+  calendar_mk_pradosham: "Pradosham",
+  calendar_mk_shivaratri: "Shivaratri mensuelle",
+  calendar_mk_sankatahara_chaturthi: "Sankatahara Chaturthi",
+  calendar_mk_shashti: "Jeûne de Shashti",
 };
 
 export default fr;

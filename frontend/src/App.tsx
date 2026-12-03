@@ -26,6 +26,9 @@ const TransitsPage = lazy(() =>
 const FestivalsPage = lazy(() =>
   import("@/pages/FestivalsPage").then((m) => ({ default: m.FestivalsPage })),
 );
+const CalendarPage = lazy(() =>
+  import("@/pages/CalendarPage").then((m) => ({ default: m.CalendarPage })),
+);
 const FrequencyPage = lazy(() =>
   import("@/pages/FrequencyPage").then((m) => ({ default: m.FrequencyPage })),
 );
@@ -66,6 +69,7 @@ export type View =
   | "muhurta"
   | "transits"
   | "festivals"
+  | "calendar"
   | "frequency"
   | "privacy"
   | "terms"
@@ -84,6 +88,7 @@ const MONETIZED_VIEWS = new Set<View>([
   "muhurta",
   "transits",
   "festivals",
+  "calendar",
   "frequency",
   "learn-kundali",
   "learn-planets",
@@ -102,6 +107,7 @@ const VIEW_PATH: Record<View, string> = {
   muhurta: "/muhurta",
   transits: "/transits",
   festivals: "/festivals",
+  calendar: "/calendar",
   frequency: "/frequency",
   privacy: "/privacy",
   terms: "/terms",
@@ -158,6 +164,14 @@ const SEO_BY_VIEW: Record<
     canonical: `${SITE}/festivals`,
     keywords:
       "hindu festivals, hindu calendar, festival dates by city, pitru paksha shraddha dates, ekadashi dates, navratri dates, diwali date, holi date, sankranti dates, adhika masa, chaturmas, hindu vrat calendar",
+  },
+  calendar: {
+    title: "Tamil Daily & Monthly Calendar - Panchangam, Tithi, Nakshatra · Vedic Panchanga",
+    description:
+      "Tamil and Hindu calendar for your city: a month grid with Tamil date, tithi, nakshatra, Pradosham, Ekadashi, Shashti, Krittikai and festival markers, plus the full daily Panchangam with Rahu Kalam, Yamagandam, Gulikai and Chandrashtama.",
+    canonical: `${SITE}/calendar`,
+    keywords:
+      "tamil calendar, tamil daily calendar, tamil monthly calendar, tamil panchangam, pradosham dates, ekadashi dates, sashti viratham, krittikai, amavasai, pournami, rahu kalam today, chandrashtama",
   },
   frequency: {
     title:
@@ -260,6 +274,8 @@ function viewFromPath(): View {
       return "transits";
     case "/festivals":
       return "festivals";
+    case "/calendar":
+      return "calendar";
     case "/frequency":
       return "frequency";
     case "/privacy":
@@ -409,6 +425,7 @@ export default function App() {
           {view === "muhurta" && <MuhurtaPage defaultLocation={sharedLocation} />}
           {view === "transits" && <TransitsPage defaultLocation={sharedLocation} />}
           {view === "festivals" && <FestivalsPage defaultLocation={sharedLocation} />}
+          {view === "calendar" && <CalendarPage defaultLocation={sharedLocation} />}
           {view === "frequency" && <FrequencyPage />}
           {view === "privacy" && <PrivacyPage />}
           {view === "terms" && <TermsPage />}

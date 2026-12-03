@@ -43,6 +43,7 @@ backend/
 ├── jaimini.py             Chara karakas + Karakamsa / Swamsa charts.
 ├── kalsarpa.py            Kalsarpa Yoga detection.
 ├── festivals.py           Festival / vrat / Shraddha engine (GET /api/festivals).
+├── month_calendar.py      Month grid + observance markers for /calendar (GET /api/month-calendar).
 ├── mangal.py              Mangal Dosha analysis.
 ├── sade_sati.py           Saturn-from-Moon 120-year transit table.
 ├── gowri_panchang.py      Tamil/Telugu Gowri Panchangam.

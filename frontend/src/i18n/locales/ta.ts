@@ -1113,6 +1113,35 @@ const ta: Record<string, string> = {
   gender_male: "ஆண்",
   gender_female: "பெண்",
   gender_unspecified: "குறிப்பிடப்படவில்லை",
+  nav_calendar: "நாட்காட்டி",
+  calendar_eyebrow: "தினசரி மற்றும் மாத நாட்காட்டி",
+  calendar_title: "உங்கள் ஊருக்கான தமிழ் நாட்காட்டி",
+  calendar_subtitle:
+    "மாதக் காட்சியில் எந்த நாளையும் தேர்ந்தெடுத்து அதன் முழுப் பஞ்சாங்கத்தைப் பாருங்கள். ஒவ்வொரு கட்டத்திலும் தமிழ் தேதி, சூரிய உதயத்தின் திதி மற்றும் நட்சத்திரம், அன்றைய விரதங்கள் மற்றும் பண்டிகைகள் காட்டப்படும்.",
+  calendar_prev_day: "முந்தைய நாள்",
+  calendar_next_day: "அடுத்த நாள்",
+  calendar_prev_month: "முந்தைய மாதம்",
+  calendar_next_month: "அடுத்த மாதம்",
+  calendar_loading: "மாதம் கணக்கிடப்படுகிறது...",
+  calendar_error: "நாட்காட்டியைக் கணக்கிட முடியவில்லை.",
+  calendar_full_panchang: "இந்த நாளின் முழுப் பஞ்சாங்கத்தைத் திறக்கவும்",
+  calendar_timings_title: "இன்றைய நேரங்கள்",
+  calendar_chandrashtama: "சந்திராஷ்டமம்",
+  calendar_summary_title: "இந்த மாதம்",
+  calendar_legend_title: "குறியீடுகள்",
+  calendar_legend_note:
+    "ஒவ்வொரு கட்டத்திலும் உள்ள திதியும் நட்சத்திரமும் சூரிய உதயத்தின்போது நடப்பவை. விரதங்கள் அவை அனுசரிக்கப்படும் நாளில் காட்டப்படுகின்றன; அது சூரிய உதய திதியிலிருந்து வேறுபடலாம்.",
+  calendar_specs_title: "கணக்கீட்டு முறை",
+  calendar_specs_note:
+    "தேர்ந்தெடுத்த ஊருக்கு சூரியன், சந்திரன் நிலைகளிலிருந்து கணக்கிடப்படுகிறது; ஒவ்வொரு நாளும் சூரிய உதயம் முதல் அடுத்த சூரிய உதயம் வரை. அச்சிட்ட பஞ்சாங்கத்திலிருந்து எதுவும் எடுக்கப்படவில்லை.",
+  calendar_rasi_title: "ராசி வாரியாக சந்திரபலம்",
+  calendar_rasi_sub: "இன்றைய சந்திரபலம் மற்றும் சந்திராஷ்டமம்",
+  calendar_rasi_good: "அனுகூலம்",
+  calendar_rasi_plain: "சாதாரணம்",
+  calendar_mk_pradosham: "பிரதோஷம்",
+  calendar_mk_shivaratri: "மாத சிவராத்திரி",
+  calendar_mk_sankatahara_chaturthi: "சங்கடஹர சதுர்த்தி",
+  calendar_mk_shashti: "சஷ்டி விரதம்",
 };
 
 export default ta;

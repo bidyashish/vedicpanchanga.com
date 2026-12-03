@@ -1106,6 +1106,35 @@ const ne: Record<string, string> = {
   gender_male: "पुरुष",
   gender_female: "महिला",
   gender_unspecified: "उल्लेख गरिएको छैन",
+  nav_calendar: "पात्रो",
+  calendar_eyebrow: "दैनिक र मासिक पात्रो",
+  calendar_title: "तपाईंको सहरको तमिल र हिन्दू पात्रो",
+  calendar_subtitle:
+    "महिनाको तालिकामा कुनै पनि दिन छानेर त्यसको पूरा पञ्चाङ्ग हेर्नुहोस्। हरेक कोठामा तमिल गते, सूर्योदयको तिथि र नक्षत्र, तथा त्यस दिनका व्रत र चाडपर्व देखिन्छन्।",
+  calendar_prev_day: "अघिल्लो दिन",
+  calendar_next_day: "अर्को दिन",
+  calendar_prev_month: "अघिल्लो महिना",
+  calendar_next_month: "अर्को महिना",
+  calendar_loading: "महिनाको गणना हुँदैछ...",
+  calendar_error: "पात्रो गणना गर्न सकिएन।",
+  calendar_full_panchang: "यस दिनको पूरा पञ्चाङ्ग खोल्नुहोस्",
+  calendar_timings_title: "दिनका समय",
+  calendar_chandrashtama: "चन्द्राष्टम",
+  calendar_summary_title: "यो महिना",
+  calendar_legend_title: "चिह्नहरू",
+  calendar_legend_note:
+    "हरेक कोठाको तिथि र नक्षत्र सूर्योदयको समयका हुन्। व्रत जुन दिन बसिन्छ त्यही दिन देखाइन्छ, जुन सूर्योदयको तिथिभन्दा फरक हुन सक्छ।",
+  calendar_specs_title: "गणना कसरी हुन्छ",
+  calendar_specs_note:
+    "छानिएको स्थानका लागि सूर्य र चन्द्रमाको स्थितिबाट गणना गरिएको हो, र हरेक दिन सूर्योदयदेखि अर्को सूर्योदयसम्म मानिएको छ। छापिएको पात्रोबाट केही लिइएको छैन।",
+  calendar_rasi_title: "जन्म राशि अनुसार चन्द्रबल",
+  calendar_rasi_sub: "दिनको चन्द्रबल र चन्द्राष्टम",
+  calendar_rasi_good: "अनुकूल",
+  calendar_rasi_plain: "सामान्य",
+  calendar_mk_pradosham: "प्रदोष व्रत",
+  calendar_mk_shivaratri: "मासिक शिवरात्रि",
+  calendar_mk_sankatahara_chaturthi: "संकष्टी चतुर्थी",
+  calendar_mk_shashti: "षष्ठी व्रत",
 };
 
 export default ne;

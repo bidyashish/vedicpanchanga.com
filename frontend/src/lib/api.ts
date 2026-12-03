@@ -9,6 +9,7 @@ import type {
   PanchangData,
   TransitsResponse,
   FestivalsResponse,
+  MonthCalendarResponse,
   AuthConfig,
   AuthUser,
   SavedChart,
@@ -187,6 +188,21 @@ export function fetchFestivals(params: FestivalsParams): Promise<FestivalsRespon
   });
   if (params.timezone) qs.set("timezone", params.timezone);
   return request<FestivalsResponse>(`${API}/festivals?${qs.toString()}`);
+}
+
+export interface MonthCalendarParams extends FestivalsParams {
+  month: number;
+}
+
+export function fetchMonthCalendar(params: MonthCalendarParams): Promise<MonthCalendarResponse> {
+  const qs = new URLSearchParams({
+    year: String(params.year),
+    month: String(params.month),
+    latitude: String(params.latitude),
+    longitude: String(params.longitude),
+  });
+  if (params.timezone) qs.set("timezone", params.timezone);
+  return request<MonthCalendarResponse>(`${API}/month-calendar?${qs.toString()}`);
 }
 
 export function fetchMuhurtaPurposes(): Promise<MuhurtaPurpose[]> {

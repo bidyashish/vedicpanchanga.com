@@ -1120,6 +1120,35 @@ const ja: Record<string, string> = {
   gender_male: "男性",
   gender_female: "女性",
   gender_unspecified: "未指定",
+  nav_calendar: "カレンダー",
+  calendar_eyebrow: "日別・月別カレンダー",
+  calendar_title: "お住まいの都市のタミル暦・ヒンドゥー暦",
+  calendar_subtitle:
+    "月表示で日付を選ぶと、その日の詳しいパンチャーンガが表示されます。各マスにはタミル暦の日付、日の出時のティティとナクシャトラ、その日の断食と祭日が表示されます。",
+  calendar_prev_day: "前日",
+  calendar_next_day: "翌日",
+  calendar_prev_month: "前月",
+  calendar_next_month: "翌月",
+  calendar_loading: "月を計算しています...",
+  calendar_error: "カレンダーを計算できませんでした。",
+  calendar_full_panchang: "この日の完全なパンチャーンガを開く",
+  calendar_timings_title: "この日の時間帯",
+  calendar_chandrashtama: "チャンドラーシュタマ",
+  calendar_summary_title: "今月",
+  calendar_legend_title: "記号",
+  calendar_legend_note:
+    "各マスのティティとナクシャトラは日の出時のものです。断食は実際に行う日に表示するため、日の出時のティティと異なる場合があります。",
+  calendar_specs_title: "計算方法",
+  calendar_specs_note:
+    "選んだ場所での太陽と月の位置から計算し、一日は日の出から次の日の出までとしています。印刷された暦からの転記は一切ありません。",
+  calendar_rasi_title: "生まれの月星座ごとの月の力",
+  calendar_rasi_sub: "この日のチャンドラバラムとチャンドラーシュタマ",
+  calendar_rasi_good: "良好",
+  calendar_rasi_plain: "普通",
+  calendar_mk_pradosham: "プラドーシャ",
+  calendar_mk_shivaratri: "月例シヴァラートリ",
+  calendar_mk_sankatahara_chaturthi: "サンカタハラ・チャトゥルティー",
+  calendar_mk_shashti: "シャシュティーの断食",
 };
 
 export default ja;

@@ -1127,6 +1127,35 @@ const es: Record<string, string> = {
   gender_male: "Masculino",
   gender_female: "Femenino",
   gender_unspecified: "Sin especificar",
+  nav_calendar: "Calendario",
+  calendar_eyebrow: "Calendario diario y mensual",
+  calendar_title: "Calendario tamil e hindú para tu ciudad",
+  calendar_subtitle:
+    "Elige cualquier día en la vista mensual para ver su Panchang completo. Cada casilla muestra la fecha tamil, el tithi y el nakshatra al amanecer, y los ayunos y festividades de ese día.",
+  calendar_prev_day: "Día anterior",
+  calendar_next_day: "Día siguiente",
+  calendar_prev_month: "Mes anterior",
+  calendar_next_month: "Mes siguiente",
+  calendar_loading: "Calculando el mes...",
+  calendar_error: "No se pudo calcular el calendario.",
+  calendar_full_panchang: "Abrir el Panchang completo de este día",
+  calendar_timings_title: "Horarios del día",
+  calendar_chandrashtama: "Chandrashtama",
+  calendar_summary_title: "Este mes",
+  calendar_legend_title: "Símbolos",
+  calendar_legend_note:
+    "El tithi y el nakshatra de cada casilla son los vigentes al amanecer. Los ayunos se colocan en el día en que se observan, que puede diferir del tithi del amanecer.",
+  calendar_specs_title: "Cómo se calcula",
+  calendar_specs_note:
+    "Calculado a partir de las posiciones del Sol y la Luna para el lugar elegido; cada día va de un amanecer al siguiente. Nada se copia de un almanaque impreso.",
+  calendar_rasi_title: "Fuerza lunar según el signo natal",
+  calendar_rasi_sub: "Chandrabalam y Chandrashtama del día",
+  calendar_rasi_good: "Favorable",
+  calendar_rasi_plain: "Normal",
+  calendar_mk_pradosham: "Pradosham",
+  calendar_mk_shivaratri: "Shivaratri mensual",
+  calendar_mk_sankatahara_chaturthi: "Sankatahara Chaturthi",
+  calendar_mk_shashti: "Ayuno de Shashti",
 };
 
 export default es;

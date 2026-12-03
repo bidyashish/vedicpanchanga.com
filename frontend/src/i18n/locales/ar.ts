@@ -1109,6 +1109,35 @@ const ar: Record<string, string> = {
   gender_male: "ذكر",
   gender_female: "أنثى",
   gender_unspecified: "غير محدد",
+  nav_calendar: "التقويم",
+  calendar_eyebrow: "التقويم اليومي والشهري",
+  calendar_title: "التقويم التاميلي والهندوسي لمدينتك",
+  calendar_subtitle:
+    "اختر أي يوم من عرض الشهر لترى البانشانغا الكاملة له. تعرض كل خانة التاريخ التاميلي، والتيتي والناكشاترا عند الشروق، وأصوام ذلك اليوم وأعياده.",
+  calendar_prev_day: "اليوم السابق",
+  calendar_next_day: "اليوم التالي",
+  calendar_prev_month: "الشهر السابق",
+  calendar_next_month: "الشهر التالي",
+  calendar_loading: "جارٍ حساب الشهر...",
+  calendar_error: "تعذّر حساب التقويم.",
+  calendar_full_panchang: "افتح البانشانغا الكاملة لهذا اليوم",
+  calendar_timings_title: "أوقات اليوم",
+  calendar_chandrashtama: "تشاندراشتاما",
+  calendar_summary_title: "هذا الشهر",
+  calendar_legend_title: "الرموز",
+  calendar_legend_note:
+    "التيتي والناكشاترا في كل خانة هما الساريان عند الشروق. توضع الأصوام في اليوم الذي تُصام فيه، وقد يختلف عن تيتي الشروق.",
+  calendar_specs_title: "طريقة الحساب",
+  calendar_specs_note:
+    "محسوب من مواقع الشمس والقمر للمكان المختار، ويمتد كل يوم من الشروق إلى الشروق التالي. لا شيء منقول من تقويم مطبوع.",
+  calendar_rasi_title: "قوة القمر حسب برج الميلاد",
+  calendar_rasi_sub: "تشاندرابالام وتشاندراشتاما لهذا اليوم",
+  calendar_rasi_good: "مواتٍ",
+  calendar_rasi_plain: "عادي",
+  calendar_mk_pradosham: "برادوشام",
+  calendar_mk_shivaratri: "شيفاراتري الشهرية",
+  calendar_mk_sankatahara_chaturthi: "سانكاتاهارا تشاتورتي",
+  calendar_mk_shashti: "صوم شاشتي",
 };
 
 export default ar;

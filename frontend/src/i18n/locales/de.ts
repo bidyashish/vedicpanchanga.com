@@ -1133,6 +1133,35 @@ const de: Record<string, string> = {
   gender_male: "Männlich",
   gender_female: "Weiblich",
   gender_unspecified: "Keine Angabe",
+  nav_calendar: "Kalender",
+  calendar_eyebrow: "Tages- und Monatskalender",
+  calendar_title: "Tamilischer und hinduistischer Kalender für deine Stadt",
+  calendar_subtitle:
+    "Wähle in der Monatsansicht einen Tag, um sein vollständiges Panchang zu sehen. Jedes Feld zeigt das tamilische Datum, Tithi und Nakshatra bei Sonnenaufgang sowie die Fastentage und Feste des Tages.",
+  calendar_prev_day: "Vorheriger Tag",
+  calendar_next_day: "Nächster Tag",
+  calendar_prev_month: "Vorheriger Monat",
+  calendar_next_month: "Nächster Monat",
+  calendar_loading: "Monat wird berechnet...",
+  calendar_error: "Der Kalender konnte nicht berechnet werden.",
+  calendar_full_panchang: "Vollständiges Panchang für diesen Tag öffnen",
+  calendar_timings_title: "Zeiten des Tages",
+  calendar_chandrashtama: "Chandrashtama",
+  calendar_summary_title: "Diesen Monat",
+  calendar_legend_title: "Symbole",
+  calendar_legend_note:
+    "Tithi und Nakshatra in jedem Feld gelten bei Sonnenaufgang. Fastentage stehen an dem Tag, an dem sie gehalten werden; das kann vom Tithi bei Sonnenaufgang abweichen.",
+  calendar_specs_title: "So wird gerechnet",
+  calendar_specs_note:
+    "Berechnet aus den Positionen von Sonne und Mond für den gewählten Ort; jeder Tag reicht von Sonnenaufgang bis Sonnenaufgang. Nichts ist aus einem gedruckten Almanach übernommen.",
+  calendar_rasi_title: "Mondstärke nach Geburtszeichen",
+  calendar_rasi_sub: "Chandrabalam und Chandrashtama des Tages",
+  calendar_rasi_good: "Günstig",
+  calendar_rasi_plain: "Normal",
+  calendar_mk_pradosham: "Pradosham",
+  calendar_mk_shivaratri: "Monatliches Shivaratri",
+  calendar_mk_sankatahara_chaturthi: "Sankatahara Chaturthi",
+  calendar_mk_shashti: "Shashti-Fasten",
 };
 
 export default de;
