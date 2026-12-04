@@ -54,6 +54,41 @@ judged on the Moon sign at the window start (`_moonsign_at`), not the sunrise
 Moon sign. The window is not restricted to daylight and does not avoid Rahu
 Kalam; those are returned alongside for the reader.
 
+### Strict window for marriage (`_strict_window`)
+
+Marriage does not use the ranking above. Its `window_rules` reproduce
+DrikPanchang's Vivaha list (New Delhi 2026-2027: 729 of 730 days agree, and
+every published start / end time is within 3 minutes). **Kind:** convention
+fitted to an external source.
+
+1. Take the day's nakshatras from sunrise to the next sunrise and keep the
+   eleven marriage stars: Rohini, Mrigashira, Magha, Uttara Phalguni, Hasta,
+   Swati, Anuradha, Mula, Uttara Ashadha, Uttara Bhadrapada, Revati.
+2. Drop the gandanta quarters: the first pada of Magha and Mula and the last
+   pada of Revati (a pada is a quarter of the nakshatra's time span).
+3. Cut out the nine prohibited yogas (Vishkumbha, Atiganda, Shula, Ganda,
+   Vyaghata, Vajra, Vyatipata, Parigha, Vaidhriti).
+4. Cut out Vishti (Bhadra) and the four fixed karanas (Shakuni, Chatushpada,
+   Naga, Kimstughna). The fixed karanas also remove the end of Krishna
+   Chaturdashi, Amavasya and the start of Shukla Pratipada.
+5. The first span that is left is the muhurta window. No minimum length is
+   applied (Drik publishes windows as short as 7 minutes).
+
+When nothing is left the day gets a caution ("No auspicious nakshatra is
+available", "A prohibited yoga covers the auspicious nakshatra", ...) and its
+score is capped at 40, below the listing threshold. Tithi and weekday never
+remove a day; favourable ones only raise the score.
+
+Two details are empirical, copied from what Drik does rather than from a text:
+only the first two nakshatras and the first two yogas of the panchang day are
+considered (a third nakshatra shortly before the next sunrise never opens a
+window, a third yoga never closes one), and the window shown is the first
+span, not the longest. One known difference remains: 8 May 2027, where Drik
+rejects a 16-minute span of Rohini before Atiganda.
+
+Tests: `tests/test_marriage_drik.py` (fixture
+`tests/fixtures/drikpanchang_marriage_delhi_2026_2027.json`).
+
 ### Vetoes
 
 A veto forces the score to 0 and sets `vetoed: true`. Which vetoes apply is
@@ -61,14 +96,14 @@ part of each purpose definition.
 
 | Veto | Rule | Kind |
 | --- | --- | --- |
-| `combust` | Jupiter within 11 degrees of the Sun, or Venus within 8 degrees (retrograde) / 6 degrees (direct), tested on the day and 3 days either side (Vriddha / Balya tara) | astronomical + convention |
-| `chaturmas` | between Devshayani Ekadashi (Ashadha Shukla 11) and Devutthana Ekadashi (Kartika Shukla 11), found by `_chaturmas_span` | astronomical + convention |
+| `combust` | Jupiter within 11 degrees of the Sun, or Venus within 8 degrees (retrograde) / 6.3 degrees (direct), tested on the day and 3 days either side (Vriddha / Balya tara) | astronomical + convention |
+| `chaturmas` | from the start of the Devshayani Ekadashi tithi (Ashadha Shukla 11) to the start of the Devutthana Ekadashi tithi (Kartika Shukla 11), found by `_chaturmas_span`; a day (sunrise to next sunrise) that overlaps the period at all is blocked | astronomical + convention |
 | `kharmas` | Sun in sidereal Dhanu or Meena at any time between sunrise and the next sunrise, so the two sankranti days are blocked too (the panchang's `kharmas` field) | astronomical + convention |
-| `adhika` | the day lies in an intercalary lunar month (`_is_adhika_day`: no sankranti between the bounding new moons) | astronomical + convention |
+| `adhika` | sunrise or the next sunrise lies in an intercalary lunar month (`_is_adhika_at`: no sankranti between the bounding new moons), so the days the month begins and ends in are blocked too | astronomical + convention |
 
-Note on the Venus orb: the 6 degree direct orb is deliberately tighter than
+Note on the Venus orb: the 6.3 degree direct orb is deliberately tighter than
 the classical 10 degrees (which the Dosha Tyajyam panel in `tyajyam.py` uses);
-the code comment says it was chosen to match published udaya / asta dates. See the open questions in
+it was chosen to match DrikPanchang's 2026-2027 udaya / asta dates (real heliacal dates move by about a day around any fixed orb). See the open questions in
 [`../calculation-reference.md`](../calculation-reference.md).
 
 ### Purpose tables
@@ -77,9 +112,10 @@ the code comment says it was chosen to match published udaya / asta dates. See t
 bhoomi_pujan, property_purchase, vehicle, gold_purchase, business, travel,
 education, namakarana, annaprashana, medical. Each has good / bad tithis,
 good / bad nakshatras, good / bad weekdays and its veto list. Rikta tithis
-(4, 9, 14 of both pakshas) and Amavasya are bad for most purposes. The tables
+(4, 9, 14 of both pakshas) and Amavasya are bad for every purpose except
+marriage (see the strict window above). The other tables
 follow the Muhurta Chintamani lists as published by mainstream panchangas; they
-are not pinned to one external source cell by cell.
+are not pinned to one external source cell by cell; only marriage is.
 
 Out of scope (not computed): lagna shuddhi (choosing the rising sign and
 navamsa for the event), Panchaka, Vedha / Latta / Ekargala and the other
@@ -88,7 +124,7 @@ exceptions. The finder is a first filter on panchang shuddhi, not a complete
 muhurta.
 
 Tests: `tests/test_muhurta.py`, `tests/test_muhurta_vetoes.py`,
-`tests/test_muhurta_api.py`.
+`tests/test_muhurta_api.py`, `tests/test_marriage_drik.py`.
 
 ### Worked example
 

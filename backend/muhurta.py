@@ -18,6 +18,10 @@ of the per-purpose tables, universal rules apply to every purpose:
   Chaturmas (Devshayani Ekadashi to Devuthani Ekadashi), Kharmas/Malmas
   (Sun in Dhanu or Meena) and Adhika Maas. A vetoed day scores 0
   regardless of tithi/nakshatra/vara quality.
+- Marriage additionally uses a strict window rule (`window_rules`) fitted to
+  DrikPanchang's published Vivaha list: the day qualifies only when part of
+  an auspicious nakshatra survives the excluded padas, the prohibited yogas
+  and the prohibited karanas. See `_strict_window`.
 
 We score each day 0-100 then rank. Deliberately out of scope at day-level
 granularity: lagna selection within the window.
@@ -36,7 +40,7 @@ import swisseph as swe
 
 from advanced_panchang import chandra_house, compute_detailed_panchang, tara_position
 from ayanamsa import sidereal_context
-from constants import NAKSHATRAS
+from constants import NAKSHATRAS, YOGAS
 from panchang_constants import (
     GOOD_CHANDRA_HOUSES,
     GOOD_TARA_POSITIONS,
@@ -92,8 +96,10 @@ _TARA_BALA_PAD_DAYS = 3.0
 # Direct (superior-conjunction side) Venus is bright enough to be seen at
 # ~6 deg from the Sun, so published udaya/asta dates (DrikPanchang et al.)
 # correspond to a tighter orb than the classical 10 deg used for display
-# in the Dosha Tyajyam panel.
-_MUHURTA_SHUKRA_ORB_DIRECT = 6.0
+# in the Dosha Tyajyam panel. 6.3 reproduces every Drik New Delhi 2026-2027
+# Shukra asta / Balya / Vriddha day (real heliacal dates vary by about a
+# day around any fixed orb).
+_MUHURTA_SHUKRA_ORB_DIRECT = 6.3
 # Kharmas / Malmas comes from the panchang's `kharmas` field.
 
 _SYNODIC_MONTH = 29.530589  # days
@@ -160,12 +166,14 @@ def _sankranti_between(jd1: float, jd2: float) -> bool:
 
 @_lru_cache(maxsize=32)
 def _chaturmas_span(year: int) -> Tuple[float, float]:
-    """(start_jd, end_jd) of Chaturmas for the year: start of Devshayani
-    Ekadashi (Ashadha Shukla 11) to end of Devuthani Ekadashi (Kartika
-    Shukla 11). Amanta months are anchored by the sankranti they contain:
+    """(start_jd, end_jd) of Chaturmas for the year: from the moment
+    Devshayani Ekadashi tithi (Ashadha Shukla 11) begins to the moment
+    Devuthani Ekadashi tithi (Kartika Shukla 11) begins - DrikPanchang frees
+    the day after Devuthani even when the tithi runs past its sunrise
+    (10 Nov 2027). Amanta months are anchored by the sankranti they contain:
     Ashadha holds Karka sankranti, Kartika holds Vrishchika sankranti."""
     spans = []
-    for sank_long, ek_target in ((90.0, 120.0), (210.0, 132.0)):
+    for sank_long, ek_target in ((90.0, 120.0), (210.0, 120.0)):
         sank = _sankranti_jd(year, sank_long)
         nm = _prev_new_moon(sank)
         spans.append(
@@ -174,13 +182,17 @@ def _chaturmas_span(year: int) -> Tuple[float, float]:
     return spans[0], spans[1]
 
 
-@_lru_cache(maxsize=512)
-def _is_adhika_day(jd_day: int) -> bool:
-    """True when the lunar month containing this day (integer JD) has no
+@_lru_cache(maxsize=64)
+def _month_is_adhika(nm_key: float) -> bool:
+    """True when the lunar month starting at new moon `nm_key` (JD) has no
     sankranti - an Adhika Maas, barred for shubha karya."""
-    nm = _prev_new_moon(float(jd_day))
-    nm_next = _elongation_crossing(nm + _SYNODIC_MONTH, 0)
-    return not _sankranti_between(nm, nm_next)
+    nm_next = _elongation_crossing(nm_key + _SYNODIC_MONTH, 0)
+    return not _sankranti_between(nm_key, nm_next)
+
+
+def _is_adhika_at(jd: float) -> bool:
+    """True when the instant `jd` falls in an Adhika Maas."""
+    return _month_is_adhika(round(_prev_new_moon(jd), 3))
 
 
 @_lru_cache(maxsize=512)
@@ -217,14 +229,17 @@ def _combust_labels(jd_day: int) -> Tuple[str, ...]:
     return tuple(labels)
 
 
-def _sunrise_jd(panch: Dict[str, Any]) -> Optional[float]:
-    sunrise = panch.get("sun_moon", {}).get("sunrise")
-    if not sunrise:
+def _iso_jd(iso: Optional[str]) -> Optional[float]:
+    if not iso:
         return None
-    utc = dt_cls.fromisoformat(sunrise).astimezone(_timezone.utc)
+    utc = dt_cls.fromisoformat(iso).astimezone(_timezone.utc)
     return swe.julday(
         utc.year, utc.month, utc.day, utc.hour + utc.minute / 60 + utc.second / 3600
     )
+
+
+def _sunrise_jd(panch: Dict[str, Any]) -> Optional[float]:
+    return _iso_jd(panch.get("sun_moon", {}).get("sunrise"))
 
 
 def _veto_reasons(panch: Dict[str, Any], purpose_cfg: Dict[str, Any]) -> List[str]:
@@ -236,6 +251,10 @@ def _veto_reasons(panch: Dict[str, Any], purpose_cfg: Dict[str, Any]) -> List[st
     jd = _sunrise_jd(panch)
     if jd is None:
         return reasons
+    # The panchang day runs sunrise to next sunrise; a blackout that begins
+    # or ends inside it still prohibits the day (Drik: "day partially
+    # overlaps").
+    jd_end = _iso_jd(panch.get("sun_moon", {}).get("next_sunrise")) or jd + 1.0
     if "combust" in vetoes:
         for label in _combust_labels(round(jd)):
             reasons.append(f"{label} - event prohibited")
@@ -256,13 +275,154 @@ def _veto_reasons(panch: Dict[str, Any], purpose_cfg: Dict[str, Any]) -> List[st
         # Chaturmas never straddles a Gregorian year boundary (Jul-Nov).
         utc_year = swe.revjul(jd)[0]
         start, end = _chaturmas_span(utc_year)
-        if start <= jd < end:
+        if start <= jd and jd_end <= end:
             reasons.append(
                 "Chaturmas (Devshayani to Devuthani Ekadashi) - event prohibited"
             )
-    if "adhika" in vetoes and _is_adhika_day(round(jd)):
-        reasons.append("Adhika Maas (intercalary month) - event prohibited")
+        elif jd < end and start < jd_end:
+            reasons.append(
+                "Chaturmas (Devshayani to Devuthani Ekadashi) - day partially"
+                " overlaps the prohibited period"
+            )
+    if "adhika" in vetoes:
+        at_start, at_end = _is_adhika_at(jd), _is_adhika_at(jd_end)
+        if at_start and at_end:
+            reasons.append("Adhika Maas (intercalary month) - event prohibited")
+        elif at_start or at_end:
+            reasons.append(
+                "Adhika Maas (intercalary month) - day partially overlaps the"
+                " prohibited month"
+            )
     return reasons
+
+
+# ---- Strict window rule (Vivaha) ----
+# Fitted to DrikPanchang's Vivaha list for New Delhi 2026-2027: all 155
+# published days and their start / end times are reproduced (see
+# tests/test_marriage_drik.py). Tithi and weekday do not gate a day there.
+
+# Nine inauspicious nitya yogas, prohibited for their whole span.
+_VIVAHA_BAD_YOGAS = {
+    "Vishkumbha",
+    "Atiganda",
+    "Shula",
+    "Ganda",
+    "Vyaghata",
+    "Vajra",
+    "Vyatipata",
+    "Parigha",
+    "Vaidhriti",
+}
+assert _VIVAHA_BAD_YOGAS <= set(YOGAS)
+# Vishti (Bhadra) and the four fixed karanas. The fixed ones also rule out
+# Krishna Chaturdashi (second half), Amavasya and the first half of Shukla
+# Pratipada, so no separate tithi rule is needed.
+_VIVAHA_BAD_KARANAS = {"Vishti", "Shakuni", "Chatushpada", "Naga", "Kimstughna"}
+# Gandanta quarters: first pada of Magha and Mula, last pada of Revati.
+_VIVAHA_EXCLUDED_PADAS = {"Magha": 1, "Mula": 1, "Revati": 4}
+# Drik only looks at the first two nakshatras and the first two yogas of
+# the panchang day: a third nakshatra never opens a window (19 Apr 2026) and
+# a third yoga never closes one (24 Feb 2026, 22 Feb 2027). Empirical.
+_WINDOW_SEQ_DEPTH = 2
+# A day with no surviving window is capped below any listing threshold.
+_NO_WINDOW_SCORE_CAP = 40
+
+_Span = Tuple[dt_cls, dt_cls]
+
+
+def _cut_spans(pieces: List[_Span], spans: List[_Span]) -> List[_Span]:
+    """`pieces` with every interval in `spans` removed, in time order."""
+    for s0, s1 in spans:
+        nxt = []
+        for p0, p1 in pieces:
+            if s1 <= p0 or s0 >= p1:
+                nxt.append((p0, p1))
+                continue
+            if p0 < s0:
+                nxt.append((p0, s0))
+            if s1 < p1:
+                nxt.append((s1, p1))
+        pieces = nxt
+    return pieces
+
+
+def _entry_span(entry: Dict[str, Any]) -> _Span:
+    return dt_cls.fromisoformat(entry["starts_at"]), dt_cls.fromisoformat(
+        entry["ends_at"]
+    )
+
+
+def _strict_window(
+    panch: Dict[str, Any], purpose_cfg: Dict[str, Any]
+) -> Tuple[Optional[_Span], Optional[str]]:
+    """First span of the panchang day (sunrise to next sunrise) inside an
+    auspicious nakshatra and clear of the purpose's excluded padas,
+    prohibited yogas and prohibited karanas.
+
+    Returns (window, None), or (None, reason) when nothing survives.
+    """
+    rules = purpose_cfg["window_rules"]
+    day_start = dt_cls.fromisoformat(panch["sun_moon"]["sunrise"])
+    day_end = dt_cls.fromisoformat(panch["sun_moon"]["next_sunrise"])
+
+    def in_day(key: str) -> List[Dict[str, Any]]:
+        return [
+            e
+            for e in panch["panchang"][key]
+            if _entry_span(e)[1] > day_start and _entry_span(e)[0] < day_end
+        ]
+
+    pieces: List[_Span] = []
+    for nak in in_day("nakshatra_sequence")[:_WINDOW_SEQ_DEPTH]:
+        if nak["index"] not in purpose_cfg["good_nakshatras"]:
+            continue
+        start, end = _entry_span(nak)
+        pada = (end - start) / 4
+        excluded = rules["excluded_padas"].get(nak["name"])
+        if excluded == 1:
+            start += pada
+        elif excluded == 4:
+            end -= pada
+        start, end = max(start, day_start), min(end, day_end)
+        if start >= end:
+            continue
+        if pieces and pieces[-1][1] == start:
+            pieces[-1] = (pieces[-1][0], end)  # two good stars back to back
+        else:
+            pieces.append((start, end))
+    if not pieces:
+        return None, "No auspicious nakshatra is available"
+
+    pieces = _cut_spans(
+        pieces,
+        [
+            _entry_span(y)
+            for y in in_day("yoga_sequence")[:_WINDOW_SEQ_DEPTH]
+            if y["name"] in rules["bad_yogas"]
+        ],
+    )
+    if not pieces:
+        return None, "A prohibited yoga covers the auspicious nakshatra"
+    pieces = _cut_spans(
+        pieces,
+        [
+            _entry_span(k)
+            for k in in_day("karana_sequence")
+            if k["name"] in rules["bad_karanas"]
+        ],
+    )
+    if not pieces:
+        return None, "Bhadra or a fixed karana covers the auspicious nakshatra"
+    return pieces[0], None
+
+
+def _entry_at(seq: List[Dict[str, Any]], at: dt_cls) -> Dict[str, Any]:
+    """Sequence entry covering the instant `at` (the first entry as fallback)."""
+    for e in seq:
+        start, end = _entry_span(e)
+        if start <= at < end:
+            return e
+    return seq[0]
 
 
 # ---- Purpose rules ----
@@ -271,7 +431,7 @@ PURPOSES: Dict[str, Dict[str, Any]] = {
     "marriage": {
         "label": "Marriage (Vivaha)",
         "good_tithis": _both_pakshas(2, 3, 5, 7, 10, 11, 12, 13),
-        # Classical Vivaha star set per Muhurta Chintamani.
+        # The eleven Vivaha stars DrikPanchang accepts (Shravana is not one).
         "good_nakshatras": _naks(
             "Rohini",
             "Mrigashira",
@@ -282,16 +442,21 @@ PURPOSES: Dict[str, Dict[str, Any]] = {
             "Anuradha",
             "Mula",
             "Uttara Ashadha",
-            "Shravana",
             "Uttara Bhadrapada",
             "Revati",
         ),
         "good_weekdays": {MON, WED, THU, FRI},
-        # No hard weekday avoidance: published vivaha lists (DrikPanchang
-        # et al.) freely include Tue/Sat/Sun dates when the stars fit.
+        # No hard weekday or tithi avoidance: DrikPanchang's vivaha list
+        # freely includes Tue/Sat/Sun and Rikta-tithi dates when the stars
+        # fit. Good tithis / weekdays only raise the score.
         "avoid_weekdays": set(),
-        "bad_tithis": RIKTA_TITHIS | {AMAVASYA},
+        "bad_tithis": {AMAVASYA},
         "vetoes": {"combust", "chaturmas", "kharmas", "adhika"},
+        "window_rules": {
+            "excluded_padas": _VIVAHA_EXCLUDED_PADAS,
+            "bad_yogas": _VIVAHA_BAD_YOGAS,
+            "bad_karanas": _VIVAHA_BAD_KARANAS,
+        },
     },
     "engagement": {
         "label": "Engagement (Sagai / Vagdana)",
@@ -717,6 +882,15 @@ def score_day(
     best_tithi, best_nak, win_start, win_end = _best_window(
         panch, purpose_cfg, birth_nak_idx, birth_sign_id
     )
+    no_window: Optional[str] = None
+    if purpose_cfg.get("window_rules"):
+        window, no_window = _strict_window(panch, purpose_cfg)
+        if window:
+            best_tithi = _entry_at(panch["panchang"]["tithi_sequence"], window[0])
+            best_nak = _entry_at(panch["panchang"]["nakshatra_sequence"], window[0])
+            win_start, win_end = window[0].isoformat(), window[1].isoformat()
+        else:
+            win_start = win_end = None
 
     tithi_idx = best_tithi["index"]
     tithi_name = best_tithi["name"]
@@ -800,6 +974,9 @@ def score_day(
                 f"Inauspicious Tarabalam: {tara} tara for native's nakshatra"
             )
 
+    if no_window:
+        reasons_bad.append(f"{no_window} - no muhurta window")
+        score = min(score, _NO_WINDOW_SCORE_CAP)
     score = 0 if veto else max(0, min(100, score))
 
     aus = panch["auspicious_timings"]

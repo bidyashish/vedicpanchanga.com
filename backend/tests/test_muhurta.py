@@ -177,7 +177,9 @@ def test_new_purposes_listed():
 
 def test_rule_tables_consistent():
     """Good/bad sets must be disjoint, ids in range, and Rikta tithis of BOTH
-    pakshas penalized for every purpose (classical universal rule)."""
+    pakshas penalized for every purpose (classical universal rule). Marriage
+    is the exception: its strict window rule is pinned to DrikPanchang, which
+    lists Rikta-tithi dates (see test_marriage_drik.py)."""
     from muhurta import PURPOSES, RIKTA_TITHIS
 
     assert RIKTA_TITHIS == {4, 9, 14, 19, 24, 29}
@@ -193,7 +195,8 @@ def test_rule_tables_consistent():
         ), f"{pid}: weekday overlap"
         assert all(1 <= t <= 30 for t in good_t | bad_t), f"{pid}: tithi id range"
         assert all(1 <= n <= 27 for n in good_n | bad_n), f"{pid}: nakshatra id range"
-        assert RIKTA_TITHIS <= bad_t, f"{pid}: missing rikta tithis in bad_tithis"
+        if "window_rules" not in cfg:
+            assert RIKTA_TITHIS <= bad_t, f"{pid}: missing rikta tithis in bad_tithis"
 
 
 def test_griha_pravesh_excludes_ugra_purva_bhadrapada():

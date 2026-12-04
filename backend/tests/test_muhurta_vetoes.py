@@ -3,6 +3,7 @@
 Anchors are 2026 events cross-checked against DrikPanchang (New Delhi):
 - Guru Asta (Jupiter combust): dates blocked from Jul 12, 2026
 - Chaturmas: Devshayani Ekadashi Jul 24, 2026 to Devuthani Ekadashi Nov 20, 2026
+  (it ends when the Devuthani Ekadashi tithi begins)
 - Kharmas: Sun in Dhanu from Dec 16, 2026; Sun in Meena Mar 15 - Apr 13, 2026.
   The sankranti days themselves are blocked ("Day partially overlaps with
   Prohibited Solar month"): Dec 16, 2026, Jan 14, 2027 and Mar 15, 2027
@@ -16,7 +17,7 @@ import swisseph as swe
 from muhurta import (
     _chaturmas_span,
     _combust_labels,
-    _is_adhika_day,
+    _is_adhika_at,
     find_muhurtas,
 )
 
@@ -36,7 +37,7 @@ def test_chaturmas_span_2026():
     sy, sm, sd, _ = swe.revjul(start)
     ey, em, ed, _ = swe.revjul(end)
     assert (sy, sm, sd) == (2026, 7, 24)  # Devshayani Ekadashi begins
-    assert (ey, em, ed) == (2026, 11, 21)  # Devuthani Ekadashi ends (01:03 UT)
+    assert (ey, em, ed) == (2026, 11, 20)  # Devuthani Ekadashi tithi begins
 
 
 def test_chaturmas_vetoes_marriage_but_kartika_dwadashi_is_free():
@@ -99,10 +100,10 @@ def test_panchang_kharmas_field():
 
 
 def test_adhika_jyeshtha_2026():
-    assert _is_adhika_day(_jd(2026, 5, 25))
-    assert _is_adhika_day(_jd(2026, 6, 10))
-    assert not _is_adhika_day(_jd(2026, 6, 20))
-    assert not _is_adhika_day(_jd(2026, 5, 10))
+    assert _is_adhika_at(_jd(2026, 5, 25))
+    assert _is_adhika_at(_jd(2026, 6, 10))
+    assert not _is_adhika_at(_jd(2026, 6, 20))
+    assert not _is_adhika_at(_jd(2026, 5, 10))
 
 
 def test_marriage_july_2026_matches_drik_block():
@@ -118,3 +119,26 @@ def test_purpose_without_vetoes_unaffected_by_chaturmas():
     res = find_muhurtas("travel", "2026-08-01", "2026-08-10", **DELHI)
     assert res["total_matches"] > 0
     assert not any(d.get("vetoed") for d in res["all_days"])
+
+
+def test_blackout_edge_days_match_drik():
+    """Days a blackout begins or ends in are prohibited too, and the day
+    after Devuthani Ekadashi is free even while the tithi lingers."""
+    res = find_muhurtas("marriage", "2027-07-12", "2027-07-14", min_score=0, **DELHI)
+    assert not _day_result(res, "2027-07-12")["vetoed"]
+    partial = _day_result(res, "2027-07-13")  # Devshayani tithi starts 12:09
+    assert partial["vetoed"]
+    assert any("partially overlaps" in c for c in partial["cautions"])
+
+    res = find_muhurtas("marriage", "2027-11-09", "2027-11-10", min_score=0, **DELHI)
+    assert _day_result(res, "2027-11-09")["vetoed"]
+    assert not _day_result(res, "2027-11-10")["vetoed"]
+
+    res = find_muhurtas("marriage", "2026-05-15", "2026-05-17", min_score=0, **DELHI)
+    assert not _day_result(res, "2026-05-15")["vetoed"]
+    assert _day_result(res, "2026-05-16")["vetoed"]  # new moon 01:31 on the 17th
+    assert _day_result(res, "2026-05-17")["vetoed"]
+
+    res = find_muhurtas("marriage", "2026-02-04", "2026-02-05", min_score=0, **DELHI)
+    assert _day_result(res, "2026-02-04")["vetoed"]  # Shishutva Shukra
+    assert not _day_result(res, "2026-02-05")["vetoed"]
