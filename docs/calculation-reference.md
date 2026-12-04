@@ -48,7 +48,7 @@ All paths are under `backend/`. "Tests" are files in `backend/tests/`.
 | Moon sign, Sun sign, padas | `_moonsigns_in_window`, `_nakshatra_padas_in_window` | astronomical | `rashi_nakshatra` | `test_panchang_detailed` | panchanga |
 | Chandrabalam, Tarabalam | `_chandrabalam`, `_tarabalam`, `chandra_house`, `tara_position` | lookup | `chandrabalam`, `tarabalam` | `test_balam` | panchanga |
 | Udaya Lagna | `_udaya_lagna_in_window`, `_ascendant_at` | astronomical | `udaya_lagna` | `test_panchang_detailed` | panchanga |
-| Lunar month, samvat, samvatsara | `_amanta_month`, `_chandramasa`, `_shaka_samvatsara`, `_vikram_samvatsara`, `_national_civil_date`, `_nirayana_solar_date` | astronomical + convention | `lunar_month`, `calendars` | `test_drik_delhi_2026`, `test_panchang_detailed`, `test_docs_examples` | panchanga |
+| Lunar month, samvat, samvatsara | `_amanta_month`, `_chandramasa`, `_shaka_samvatsara`, `_vikram_samvatsara`, `_national_civil_date`, `_national_nirayana_date`, `_nirayana_solar_date` | astronomical + convention | `lunar_month`, `calendars` | `test_drik_delhi_2026`, `test_panchang_detailed`, `test_docs_examples` | panchanga |
 | Ritu, ayana | `_ritu_ayana` | astronomical + lookup | `ritu_ayana` | `test_panchang_detailed` | panchanga |
 | Rahu Kalam, Yamaganda, Gulika | `_eight_segments`, `constants.RAHU_KAAL_SEGMENT` etc. | convention + lookup | `inauspicious_timings` | `test_docs_examples` | periods |
 | Abhijit, Vijaya, Brahma, Nishita, Godhuli, Sandhya | `_muhurta_timings` | convention | `auspicious_timings` | `test_dur_muhurtam`, `test_drik_delhi_2026`, `test_docs_examples` | periods |

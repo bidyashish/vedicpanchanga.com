@@ -117,13 +117,14 @@ how the value is derived.
 | `vikram_samvat` | Gregorian year + 57 once the amanta month Chaitra has begun, else + 56 (decided by the lunar month in March / April, by the calendar month otherwise) | convention | matches DrikPanchang |
 | `gujarati_samvat` | Vikram for amanta Kartika .. Phalguna, Vikram - 1 for Chaitra .. Ashwin (the year changes at Kartika Shukla Pratipada, after Diwali) | convention | matches DrikPanchang |
 | `samvatsara_shaka` / `samvatsara_vikram` | `SAMVATSARAS[(shaka + 11) mod 60]` / `SAMVATSARAS[(vikram + 9) mod 60]` | lookup | |
-| `nirayana_solar_month`, `pravishte_day` | sidereal Sun sign -> `NIRAYANA_MONTHS`; day = whole days since that sankranti + 1 (`_nirayana_solar_date`) | astronomical + convention | day count is in Julian-day arithmetic from the sunrise instant, not by the regional sunset / midnight rules |
+| `nirayana_solar_month`, `pravishte_day` | sidereal Sun sign at the end of the civil day -> `NIRAYANA_MONTHS`; the civil day on which the Sun enters the sign is day 1, whatever the hour (`_nirayana_solar_date`). Makara only: a sankranti after sunset starts the month the next day | astronomical + convention | matches DrikPanchang (`test_calendar_fields_drik.py`). On the evening-sankranti day of Makara DrikPanchang prints 0 where we print day 30 of the old month |
 | `national_civil_date` | Indian national (Saka) calendar date | convention (civil) | exact |
+| `national_nirayana_date` | fixed civil calendar starting 14 April (Vaishakha 1): five 31-day months, then 30-day months, the leap day in Phalguna; Shaka year = Gregorian year - 78 from 14 April (`_national_nirayana_date`) | convention (civil) | matches DrikPanchang (`test_calendar_fields_drik.py`) |
 | `drik_ritu` / `drik_ayana` | from the Sun's **tropical** sign; Uttarayana when tropical longitude is in [270, 360) or [0, 90) | astronomical + lookup | |
 | `vedic_ritu` | from the **amanta lunar month**, two months per season: Chaitra + Vaishakha = Vasant, then Grishma, Varsha, Sharad, Hemant, Shishir | convention | matches DrikPanchang |
 | `vedic_ayana` | from the Sun's **sidereal** sign; Uttarayana for Makara..Mithuna | astronomical + lookup | |
 | `kali_ahargana_days` | `round(JD_local_noon - 588465.5)` | astronomical constant | epoch 18 Feb 3102 BCE (proleptic Julian) midnight |
-| `kali_year` | Gregorian year + 3101, plus 1 from March onwards | approximation | **Approximate.** Switches on 1 March, not at the lunar or solar new year |
+| `kali_year` | `shaka_samvat` + 3179 (elapsed Kali years; turns over at Chaitra Shukla Pratipada) | convention | matches DrikPanchang (`test_calendar_fields_drik.py`) |
 | `julian_day`, `modified_julian_day`, `rata_die` | day counts taken from the Julian Day of local noon (`rata_die` epoch JD 1721424.5) | astronomical | |
 | `ayanamsha_lahiri` | `swe.get_ayanamsa_ut` at local noon | astronomical | |
 

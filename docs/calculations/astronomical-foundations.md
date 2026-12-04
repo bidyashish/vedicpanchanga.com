@@ -140,7 +140,7 @@ change, sankranti) is the root of an angle function of time.
 | `transits._refine_zero_speed` | bisection on the sign of the longitudinal speed | 28 iterations | station time to under 1 s |
 | `sade_sati._refine_boundary` | bisection between daily samples | 20 iterations | under 1 s; output is a date |
 | `muhurta._elongation_crossing`, `_sankranti_jd` | Newton steps on the mean rate | 8 / 10 steps or residual < 1e-4 degrees | under 1 minute |
-| `advanced_panchang._nirayana_solar_date` | bisection over the previous 40 days | bracket < 1e-5 day | under 1 s |
+| `advanced_panchang._last_sankranti` | bisection over the previous 40 days | bracket < 1e-6 day | under 0.1 s |
 
 Rounding: `_jd_to_local` rounds to the nearest second, so two boundaries that
 are equal in JD always print the same second. Hora and Gowri segment times are

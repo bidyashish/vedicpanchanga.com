@@ -159,6 +159,14 @@ def _jd_to_local(jd_ut: Optional[float], tz: pytz.BaseTzInfo) -> Optional[dateti
     return dt.astimezone(tz)
 
 
+def _local_midnight_jd(day: date_cls, tz: pytz.BaseTzInfo) -> float:
+    """JD (UT) of 00:00 local time at the start of `day`."""
+    utc = tz.localize(datetime(day.year, day.month, day.day)).astimezone(pytz.utc)
+    return swe.julday(
+        utc.year, utc.month, utc.day, utc.hour + utc.minute / 60 + utc.second / 3600
+    )
+
+
 def _iso(jd_ut: Optional[float], tz: pytz.BaseTzInfo) -> Optional[str]:
     dt = _jd_to_local(jd_ut, tz)
     return dt.isoformat() if dt else None
@@ -303,32 +311,77 @@ def _national_civil_date(greg_date: date_cls):
     }
 
 
-def _nirayana_solar_date(sun_sid: float, jd: float):
-    """Sidereal (Nirayana) solar date. Month begins when Sun enters each sign."""
-    sign_id = int(sun_sid // 30) + 1  # 1-12
-    # Find the JD when Sun entered this sign (sankranti)
-    start_deg = (sign_id - 1) * 30
+def _national_nirayana_date(greg_date: date_cls):
+    """National Nirayana date as DrikPanchang publishes it: a fixed civil
+    calendar that starts on 14 April (Vaishakha 1), with five 31-day months,
+    then 30-day months, and the leap day added to Phalguna. Pinned in
+    tests/test_calendar_fields_drik.py."""
+    start = date_cls(greg_date.year, 4, 14)
+    if greg_date < start:
+        start = date_cls(greg_date.year - 1, 4, 14)
+    days = (greg_date - start).days
+    month_lens = [31] * 5 + [30] * 7
+    if _cal.isleap(start.year + 1):
+        month_lens[10] = 31  # Phalguna holds 29 February
+    m_idx = 0
+    while days >= month_lens[m_idx]:
+        days -= month_lens[m_idx]
+        m_idx += 1
+    return {
+        "month": NIRAYANA_MONTHS[m_idx],
+        "day": days + 1,
+        "shaka_year": start.year - 78,
+    }
+
+
+def _last_sankranti(jd: float) -> tuple[int, float]:
+    """(sign 1-12 the Sun is in at `jd`, JD at which it entered that sign)."""
     flags = swe.FLG_SIDEREAL | swe.FLG_SWIEPH
-    # Sun moves ~1°/day, search back up to 40 days
+    sign_id = int((swe.calc_ut(jd, swe.SUN, flags)[0][0] % 360) // 30) + 1
+    start_deg = (sign_id - 1) * 30
+    # Sun moves ~1 deg/day, search back up to 40 days
     lo, hi = jd - 40, jd
     for _ in range(50):
         mid = (lo + hi) / 2
         s_mid = swe.calc_ut(mid, swe.SUN, flags)[0][0] % 360
-        if s_mid >= start_deg and s_mid < start_deg + 30:
+        if start_deg <= s_mid < start_deg + 30:
             hi = mid
         else:
             lo = mid
-        if hi - lo < 1e-5:
+        if hi - lo < 1e-6:
             break
-    sankranti_jd = hi
-    # Day 1 of the month = day of sankranti
-    days_in = int((jd - sankranti_jd) + 1e-6) + 1
-    # Map Mesha(1) -> Vaishakha as NIRAYANA_MONTHS[0]
-    month_name = NIRAYANA_MONTHS[sign_id - 1]
+    return sign_id, hi
+
+
+def _nirayana_solar_date(greg_date: date_cls, tz: pytz.BaseTzInfo, geopos):
+    """Sidereal (Nirayana) solar month and Pravishte / Gate day.
+
+    Counted in civil days the way DrikPanchang does: the day on which the
+    Sun enters the sign is day 1, whatever the hour. The one exception seen
+    on DrikPanchang is Makara: when that sankranti falls after sunset the
+    month starts the next day, like the Makar Sankranti festival itself.
+    Pinned in tests/test_calendar_fields_drik.py.
+    """
+
+    def month_start(jd: float) -> tuple[int, date_cls, float]:
+        sign_id, sankranti_jd = _last_sankranti(jd)
+        first = _jd_to_local(sankranti_jd, tz).date()
+        if sign_id == 10:
+            sunset_jd = _rise_trans(
+                _local_midnight_jd(first, tz), swe.SUN, geopos, swe.CALC_SET
+            )
+            if sunset_jd is not None and sankranti_jd > sunset_jd:
+                first += timedelta(days=1)
+        return sign_id, first, sankranti_jd
+
+    end_of_day_jd = _local_midnight_jd(greg_date + timedelta(days=1), tz)
+    sign_id, first, sankranti_jd = month_start(end_of_day_jd)
+    if first > greg_date:
+        sign_id, first, sankranti_jd = month_start(sankranti_jd - 1)
     return {
-        "month": month_name,
-        "day": days_in,
-        "sankranti_at_jd": sankranti_jd,
+        # Mesha(1) -> Vaishakha is NIRAYANA_MONTHS[0]
+        "month": NIRAYANA_MONTHS[sign_id - 1],
+        "day": (greg_date - first).days + 1,
     }
 
 
@@ -1232,7 +1285,8 @@ def _compute_detailed_panchang_locked(
     vikram_samvatsara = _vikram_samvatsara(vikram_year)
 
     # Nirayana solar date (Pravishte)
-    niriyana_month = _nirayana_solar_date(sun_sid, ref_jd)
+    niriyana_month = _nirayana_solar_date(greg_date, tz, geopos)
+    national_nirayana = _national_nirayana_date(greg_date)
 
     # Ritu / Ayana
     ritu = _ritu_ayana(sun_sid, sun_trop, amanta_idx)
@@ -1252,7 +1306,9 @@ def _compute_detailed_panchang_locked(
     )
     ayanamsha = swe.get_ayanamsa_ut(noon_jd)
     kali_ahargana = int(round(noon_jd - KALI_START_JD))
-    kali_year = greg_date.year + 3101 + (1 if greg_date.month >= 3 else 0)
+    # Elapsed Kali years, turning over with the lunar Shaka year (Chaitra
+    # Shukla Pratipada), as DrikPanchang shows it: Shaka 1948 = Kali 5127.
+    kali_year = shaka_year + 3179
     julian_day = round(noon_jd - 0.5, 2)  # conventional civil JD at midnight
     modified_jd = int(noon_jd - 2400000.5)
     rata_die = int(noon_jd - RATA_DIE_EPOCH_JD)
@@ -1459,9 +1515,9 @@ def _compute_detailed_panchang_locked(
                 "shaka_year": civil["shaka_year"],
             },
             "national_nirayana_date": {
-                "month": niriyana_month["month"],
-                "day": niriyana_month["day"],
-                "shaka_year": civil["shaka_year"],
+                "month": national_nirayana["month"],
+                "day": national_nirayana["day"],
+                "shaka_year": national_nirayana["shaka_year"],
             },
         },
     }

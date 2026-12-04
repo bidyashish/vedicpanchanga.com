@@ -120,9 +120,9 @@ def test_calendar_fields_example(day):
         2082,
     )
     assert lm["chandramasa_amanta"] == "Bhadrapada"
-    assert lm["pravishte_day"] == 31
+    assert lm["pravishte_day"] == 1
     cal = day["calendars"]
-    assert cal["kali_year"] == 5128
+    assert cal["kali_year"] == 5127
     assert cal["kali_ahargana_days"] == 1872835
     assert cal["modified_julian_day"] == 61300
     assert cal["rata_die"] == 739876

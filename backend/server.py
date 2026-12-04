@@ -7,6 +7,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal, Optional
 
+import swisseph as swe
 from dotenv import load_dotenv
 from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request
 from fastapi.middleware.gzip import GZipMiddleware
@@ -59,7 +60,7 @@ async def root():
 def health():
     """Liveness/readiness probe for monitoring (Prometheus blackbox, uptime checks).
 
-    Lightweight by design - no astronomical math. Returns 200 + status "ok" when
+    Lightweight by design - one Moon position, no other math. Returns 200 + status "ok" when
     the process is up and the Swiss Ephemeris data directory is present. Returns
     503 + status "degraded" if the .se1 files are missing, since calculations
     silently fail without them (see CLAUDE.md). Reached publicly at
@@ -68,10 +69,16 @@ def health():
     """
     ephe_dir = ROOT_DIR / "ephe"
     ephe_ok = ephe_dir.is_dir() and next(ephe_dir.glob("*.se1"), None) is not None
+    # Files being present does not prove they are used: when Swiss Ephemeris
+    # cannot read them it falls back to the built-in Moshier model without an
+    # error (times shift by a second or two). The return flag of one Moon
+    # position says which one actually answered.
+    used = swe.calc_ut(2451545.0, swe.MOON, swe.FLG_SWIEPH)[1]
     body = {
         "status": "ok" if ephe_ok else "degraded",
         "service": "panchanga-backend",
         "ephemeris": ephe_ok,
+        "ephemeris_source": "swiss" if used & swe.FLG_SWIEPH else "moshier",
     }
     if not ephe_ok:
         return JSONResponse(status_code=503, content=body)

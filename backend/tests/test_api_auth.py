@@ -84,6 +84,12 @@ def test_liveness_paths_stay_open(client, auth_on):
     assert client.get("/api/health").status_code in (200, 503)
 
 
+def test_health_reports_the_ephemeris_actually_used(client):
+    # The repo ships the .se1 files, so anything but "swiss" means Swiss
+    # Ephemeris could not read them and fell back to Moshier.
+    assert client.get("/api/health").json()["ephemeris_source"] == "swiss"
+
+
 def test_exempt_origin_needs_no_key(client, auth_on):
     # localhost:3121 is in the default AUTH_EXEMPT_ORIGINS (Vite dev server).
     r = client.get(PROBE, headers={"Origin": "http://localhost:3121"})
