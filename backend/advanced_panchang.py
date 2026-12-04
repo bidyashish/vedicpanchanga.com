@@ -53,7 +53,8 @@ from panchang_constants import (
     SAMVATSARAS,
     SHAKA_MONTHS,
     SIGN_TO_DRIK_RITU,
-    SIGN_TO_VEDIC_RITU,
+    MAX_ELONGATION_RATE,
+    VEDIC_RITUS,
 )
 
 # Varjyam starting ghatika (out of 60) for each of 27 nakshatras (Ashwini=idx 0)
@@ -162,13 +163,22 @@ def _iso(jd_ut: Optional[float], tz: pytz.BaseTzInfo) -> Optional[str]:
     return dt.isoformat() if dt else None
 
 
-def _rise_trans(jd_start: float, body: int, geopos, which: int) -> Optional[float]:
-    # Use Swiss Ephemeris' default: apparent upper-limb rise/set with refraction.
-    # That matches the convention used by drikpanchang and most published panchangs.
-    # Passing BIT_DISC_CENTER would compute geometric centre-of-disc rise/set, which
-    # is ~1 min off (sunrise too late, sunset too early).
+# DrikPanchang times moonrise / moonset by the geometric centre of the disc
+# (no refraction), unlike sunrise / sunset. Verified to the minute on 12 New
+# Delhi days in 2026 (tests/test_drik_delhi_2026.py).
+MOON_RISE_FLAGS = swe.BIT_DISC_CENTER | swe.BIT_NO_REFRACTION
+
+
+def _rise_trans(
+    jd_start: float, body: int, geopos, which: int, flags: int = 0
+) -> Optional[float]:
+    # Default (flags=0) is Swiss Ephemeris' apparent upper-limb rise/set with
+    # refraction. That matches the sunrise / sunset convention used by
+    # drikpanchang and most published panchangs. Passing BIT_DISC_CENTER would
+    # compute centre-of-disc rise/set, which is ~1 min off for the Sun
+    # (sunrise too late, sunset too early).
     try:
-        res, tret = swe.rise_trans(jd_start, body, which, geopos)
+        res, tret = swe.rise_trans(jd_start, body, which | flags, geopos)
         if res == 0:
             return tret[0]
     except Exception:
@@ -324,8 +334,12 @@ def _nirayana_solar_date(sun_sid: float, jd: float):
 # ---- Ritu / Ayana ----
 
 
-def _ritu_ayana(sun_sid: float, sun_trop: float):
-    """Compute Drik (tropical) and Vedic (sidereal) Ritu and Ayana."""
+def _ritu_ayana(sun_sid: float, sun_trop: float, amanta_month: int):
+    """Drik (tropical) and Vedic Ritu and Ayana.
+
+    Vedic Ritu follows the amanta lunar month, two months per season starting
+    with Chaitra + Vaishakha = Vasant (DrikPanchang convention).
+    """
     sid_sign = int(sun_sid // 30) + 1
     trop_sign = int(sun_trop // 30) + 1
 
@@ -337,7 +351,7 @@ def _ritu_ayana(sun_sid: float, sun_trop: float):
 
     return {
         "drik_ritu": SIGN_TO_DRIK_RITU.get(trop_sign, "-"),
-        "vedic_ritu": SIGN_TO_VEDIC_RITU.get(sid_sign, "-"),
+        "vedic_ritu": VEDIC_RITUS[(amanta_month - 1) // 2],
         "drik_ayana": drik_ayana,
         "vedic_ayana": vedic_ayana,
     }
@@ -711,7 +725,26 @@ def _udaya_lagna_in_window(
 # ---- Muhurta Timings ----
 
 
-def _muhurta_timings(sunrise_jd, sunset_jd, next_sunrise_jd, tz, vara_iso=None):
+def _godhuli_start(sunrise_jd: float, sunset_jd: float, geopos, sun_trop: float):
+    """Start of Godhuli, which depends on the season (Sun's tropical sign):
+    Sagittarius..Pisces - when the Sun's lower limb touches the horizon;
+    Aries..Cancer - when the Sun is half set;
+    Leo..Scorpio - at full sunset.
+    Fitted to DrikPanchang (New Delhi, 23 days across every month of 2026).
+    """
+    trop_sign = int(sun_trop // 30) + 1
+    if trop_sign >= 9:
+        flags = swe.BIT_DISC_BOTTOM
+    elif trop_sign <= 4:
+        flags = swe.BIT_DISC_CENTER
+    else:
+        return sunset_jd
+    return _rise_trans(sunrise_jd, swe.SUN, geopos, swe.CALC_SET, flags) or sunset_jd
+
+
+def _muhurta_timings(
+    sunrise_jd, sunset_jd, next_sunrise_jd, tz, vara_iso=None, godhuli_start_jd=None
+):
     """Auspicious muhurtas.
 
     Abhijit is the middle (8th) of the 15 daytime muhurtas. On weekdays whose
@@ -730,8 +763,10 @@ def _muhurta_timings(sunrise_jd, sunset_jd, next_sunrise_jd, tz, vara_iso=None):
     brahma_start = sunrise_jd - 2 * muhurta_night
     brahma_end = sunrise_jd - 1 * muhurta_night
 
-    # Pratah Sandhya: 1h before sunrise to sunrise
-    pratah_start = sunrise_jd - 1.0 / 24
+    # Pratah / Sayahna Sandhya last 3 night-ghatis (a tenth of the night),
+    # ending at sunrise and starting at sunset respectively.
+    sandhya = ratriman / 10
+    pratah_start = sunrise_jd - sandhya
     pratah_end = sunrise_jd
 
     # Abhijit: middle of day, 1 muhurta centered on madhyahna. Suppressed on
@@ -747,14 +782,12 @@ def _muhurta_timings(sunrise_jd, sunset_jd, next_sunrise_jd, tz, vara_iso=None):
     vijay_start = sunrise_jd + 10 * muhurta_day
     vijay_end = sunrise_jd + 11 * muhurta_day
 
-    # Godhuli Muhurta: 24 minutes bridging sunset (approx -12min to +12min)
-    twelve_min_jd = 12.0 / (24 * 60)
-    godhuli_start = sunset_jd - twelve_min_jd
-    godhuli_end = sunset_jd + twelve_min_jd
+    # Godhuli Muhurta: one night-ghati from the seasonal start (_godhuli_start)
+    godhuli_start = godhuli_start_jd or sunset_jd
+    godhuli_end = godhuli_start + ratriman / 30
 
-    # Sayahna Sandhya: sunset to sunset + 1h
     sayahna_start = sunset_jd
-    sayahna_end = sunset_jd + 1.0 / 24
+    sayahna_end = sunset_jd + sandhya
 
     # Nishita Muhurta: 8th night muhurta = sunset + 7*muhurta_night to sunset + 8*muhurta_night
     nishita_start = sunset_jd + 7 * muhurta_night
@@ -889,33 +922,62 @@ def _chandrabalam(moonsigns_iso: List[Dict]) -> Dict:
 # ---- Lunar month (Chaitradi) ----
 
 
-def _chandramasa(tithi_idx: int, sun_sign_id: int) -> Dict:
-    """Approx Amanta & Purnimanta lunar month based on Sun's sign at Amavasya/Purnima."""
-    # Amanta: Lunar month named after sidereal sign Sun is in at Amavasya (new moon)
-    # Purnimanta: Starts 15 days before Amanta month starts; named after the lunar month
-    #             whose Purnima is in it. For a given instant:
-    #   If current tithi is in Shukla (1-15): Amanta = Purnimanta = month named by the sign
-    #     Sun was in around the preceding amavasya (approx current sun sign or sign-1)
-    #   If current tithi is in Krishna (16-30): Amanta uses upcoming amavasya sun sign,
-    #     while Purnimanta still uses the month that contained the preceding Purnima.
-    # Simplified: use Sun's sidereal sign mapping.
-    # Sun in sign X => lunar month NIRAYANA of sign X? Slight offset - standard rule:
-    #   Sun in Pisces (12): Chaitra; Aries (1): Vaishakha; etc.
-    # Standard Chaitradi rule: lunar month is named after the sign whose sankrānti
-    # falls within it. Mesha sankrānti (Sun → Aries, sign 1) falls in lunar Vaishakha,
-    # Vrishabha (sign 2) in Jyeshtha, ... and Mīna (sign 12) in Chaitra.
-    #   sun sign 1  → CHANDRA_MASA[1] = Vaishakha
-    #   sun sign 12 → CHANDRA_MASA[0] = Chaitra
-    lunar_idx = sun_sign_id % 12
-    amanta_name = CHANDRA_MASA[lunar_idx]
-    # Purnimanta month is the next one vs Amanta during Krishna paksha
-    if tithi_idx <= 15:
-        purnimanta_name = amanta_name
+def _new_moon(jd: float, forward: bool) -> float:
+    """The new moon at or before `jd` (forward=False) or after it (True).
+
+    Driven only by the true Moon - Sun elongation: step towards the new moon
+    by the remaining elongation at MAX_ELONGATION_RATE (faster than the Moon
+    ever gains on the Sun, so a step can never overshoot), then bisect once
+    the new moon is within one tithi.
+    """
+    t = jd
+    for _ in range(40):
+        s, m = _sun_moon_sid(t)
+        elong = (m - s) % 360
+        gap = (360 - elong) if forward else elong
+        if gap < 12.0:
+            break
+        t += (gap if forward else -gap) / MAX_ELONGATION_RATE
+    if forward:
+        return _find_angle_time(t, 0.0, "tithi", max_days=2.0)
+    return _segment_start(t, 0.0, "tithi", max_back=2.0)
+
+
+def _amanta_month(jd: float) -> tuple:
+    """(amanta month 1 = Chaitra .. 12 = Phalguna, is_adhika) for the lunar
+    month containing `jd`.
+
+    The month runs new moon to new moon and is named after the solar ingress
+    inside it: Sun entering Mesha makes it Vaishakha, and so on. A month with
+    no ingress is the adhika of the month that follows. Same rule as
+    festivals._build_months, which is pinned to DrikPanchang.
+    """
+    start = _new_moon(jd, forward=False)
+    end = _new_moon(jd, forward=True)
+    sign_start = int(_sun_moon_sid(start + 1e-4)[0] // 30) + 1
+    sign_end = int(_sun_moon_sid(end - 1e-4)[0] // 30) + 1
+    if sign_start == sign_end:
+        return sign_end % 12 + 1, True
+    return sign_end, False
+
+
+def _chandramasa(tithi_idx: int, jd: float) -> Dict:
+    """Amanta and Purnimanta lunar month names at `jd`.
+
+    Purnimanta months end on the full moon, so in Krishna paksha the
+    Purnimanta name runs one month ahead of the Amanta name (an adhika month
+    keeps one name throughout).
+    """
+    amanta, adhika = _amanta_month(jd)
+    if adhika or tithi_idx <= 15:
+        purnimanta = amanta
     else:
-        purnimanta_name = CHANDRA_MASA[(lunar_idx + 1) % 12]
+        purnimanta = amanta % 12 + 1
     return {
-        "amanta": amanta_name,
-        "purnimanta": purnimanta_name,
+        "amanta": CHANDRA_MASA[amanta - 1],
+        "purnimanta": CHANDRA_MASA[purnimanta - 1],
+        "amanta_index": amanta,
+        "adhika": adhika,
     }
 
 
@@ -977,8 +1039,6 @@ def _compute_detailed_panchang_locked(
     next_sunrise_jd = _rise_trans(
         sunset_jd if sunset_jd else jd_start + 0.5, swe.SUN, geopos, swe.CALC_RISE
     )
-    moonrise_jd = _rise_trans(jd_start, swe.MOON, geopos, swe.CALC_RISE)
-    moonset_jd = _rise_trans(jd_start, swe.MOON, geopos, swe.CALC_SET)
 
     dinaman_h = (sunset_jd - sunrise_jd) * 24 if sunrise_jd and sunset_jd else None
     ratriman_h = (
@@ -987,6 +1047,15 @@ def _compute_detailed_panchang_locked(
 
     ref_jd = sunrise_jd if sunrise_jd else jd_start
     end_of_day_jd = next_sunrise_jd if next_sunrise_jd else ref_jd + 1.0
+
+    # Moonrise / moonset belong to the Vedic day (sunrise to next sunrise); a
+    # day the Moon does not rise or set in has none.
+    moonrise_jd = _rise_trans(ref_jd, swe.MOON, geopos, swe.CALC_RISE, MOON_RISE_FLAGS)
+    moonset_jd = _rise_trans(ref_jd, swe.MOON, geopos, swe.CALC_SET, MOON_RISE_FLAGS)
+    if moonrise_jd and moonrise_jd >= end_of_day_jd:
+        moonrise_jd = None
+    if moonset_jd and moonset_jd >= end_of_day_jd:
+        moonset_jd = None
 
     sun_sid, moon_sid = _sun_moon_sid(ref_jd)
     sun_trop = _sun_trop(ref_jd)
@@ -1062,7 +1131,14 @@ def _compute_detailed_panchang_locked(
     gulika = segs[GULIKA_SEGMENT[vara_iso] - 1] if segs else None
     dur_muhurtas = _dur_muhurtam(sunrise_jd, sunset_jd, next_sunrise_jd, vara_iso, tz)
 
-    aus = _muhurta_timings(sunrise_jd, sunset_jd, next_sunrise_jd, tz, vara_iso)
+    godhuli_start_jd = (
+        _godhuli_start(sunrise_jd, sunset_jd, geopos, sun_trop)
+        if sunrise_jd and sunset_jd
+        else None
+    )
+    aus = _muhurta_timings(
+        sunrise_jd, sunset_jd, next_sunrise_jd, tz, vara_iso, godhuli_start_jd
+    )
 
     # Varjyam + Amrit Kalam + Sarvartha/Amrita Siddhi Yoga
     va = _compute_varjyam_amrit(naks_with_bounds, tz, ref_jd, end_of_day_jd)
@@ -1103,18 +1179,25 @@ def _compute_detailed_panchang_locked(
         prev_end_jd = k["ends_at_jd"]
 
     # Samvat / calendars
-    shaka_year = greg_date.year - 78  # rough; overwritten below
     civil = _national_civil_date(greg_date)
-    shaka_year = civil["shaka_year"]
 
-    # Vikram Samvat: generally Gregorian + 56 or 57. Starts Chaitra Shukla Pratipada.
-    # Simpler: derive from date - if date is on/after Chaitra start of year, vikram = greg + 57; else +56
-    chaitra_start = date_cls(
-        greg_date.year, 3, 22 if not _cal.isleap(greg_date.year) else 21
-    )
-    vikram_year = greg_date.year + (57 if greg_date >= chaitra_start else 56)
-    # Gujarati Samvat starts on Kartika Shukla Pratipada (around Oct-Nov); approx
-    gujarati_year = vikram_year - 1
+    # Chandramasa (Purnimanta / Amanta)
+    chandramasa = _chandramasa(current_tithi["index"] if current_tithi else 1, ref_jd)
+    amanta_idx = chandramasa["amanta_index"]
+
+    # Vikram Samvat turns over on Chaitra Shukla Pratipada, which falls in
+    # March or April; in those two months the lunar month decides.
+    if greg_date.month in (3, 4):
+        vikram_new_year_passed = amanta_idx in (1, 2, 3)
+    else:
+        vikram_new_year_passed = greg_date.month > 4
+    vikram_year = greg_date.year + (57 if vikram_new_year_passed else 56)
+    # Gujarati Samvat turns over on Kartika Shukla Pratipada, so it is one
+    # behind Vikram from Chaitra through Ashwina.
+    gujarati_year = vikram_year if amanta_idx >= 8 else vikram_year - 1
+    # The lunar Shaka year turns over with Vikram (the fixed 22 March start
+    # only applies to the national civil calendar below).
+    shaka_year = vikram_year - 135
 
     shaka_samvatsara = _shaka_samvatsara(shaka_year)
     vikram_samvatsara = _vikram_samvatsara(vikram_year)
@@ -1122,13 +1205,8 @@ def _compute_detailed_panchang_locked(
     # Nirayana solar date (Pravishte)
     niriyana_month = _nirayana_solar_date(sun_sid, ref_jd)
 
-    # Chandramasa (Purnimanta / Amanta)
-    chandramasa = _chandramasa(
-        current_tithi["index"] if current_tithi else 1, sun_sign_id
-    )
-
     # Ritu / Ayana
-    ritu = _ritu_ayana(sun_sid, sun_trop)
+    ritu = _ritu_ayana(sun_sid, sun_trop, amanta_idx)
 
     # Other calendars
     KALI_START_JD = 588465.5  # Feb 18, 3102 BCE midnight
@@ -1165,18 +1243,22 @@ def _compute_detailed_panchang_locked(
     # don't have and the speculative formulas disagreed with the reference.
     from panchang_extras import detect_ganda_mula, detect_ravi_yoga
 
-    moon_nak_1 = int(current_nak["index"]) if current_nak else 1
-    sun_nak_1 = sun_nak_idx + 1
+    ganda = detect_ganda_mula(nakshatras, ref_jd, end_of_day_jd)
+    ravi = detect_ravi_yoga(nakshatras, sun_nak_idx + 1, ref_jd, end_of_day_jd)
     extras = {
-        "ganda_mula": detect_ganda_mula(
-            current_nak.get("name", "") if current_nak else "",
-            current_nak.get("ends_at") if current_nak else None,
+        "ganda_mula": (
+            {
+                "nakshatra": ganda["nakshatra"],
+                "start": _iso(ganda["start_jd"], tz),
+                "ends_at": _iso(ganda["end_jd"], tz),
+            }
+            if ganda
+            else None
         ),
-        "ravi_yoga": detect_ravi_yoga(
-            moon_nak_1,
-            sun_nak_1,
-            _iso(sunrise_jd, tz) or "",
-            current_nak.get("ends_at") if current_nak else None,
+        "ravi_yoga": (
+            {"start": _iso(ravi["start_jd"], tz), "end": _iso(ravi["end_jd"], tz)}
+            if ravi
+            else None
         ),
     }
 
@@ -1287,6 +1369,7 @@ def _compute_detailed_panchang_locked(
             "gujarati_samvat": gujarati_year,
             "chandramasa_amanta": chandramasa["amanta"],
             "chandramasa_purnimanta": chandramasa["purnimanta"],
+            "chandramasa_adhika": chandramasa["adhika"],
             "paksha": (
                 "Shukla Paksha"
                 if current_tithi and current_tithi["index"] <= 15

@@ -43,19 +43,19 @@ All paths are under `backend/`. "Tests" are files in `backend/tests/`.
 | --- | --- | --- | --- | --- | --- |
 | Ayanamsa selection, sidereal mode lock | `ayanamsa.sidereal_context`, `AYANAMSA_OPTIONS` | convention | `GET /api/ayanamsa-options` | `test_ayanamsa` | foundations |
 | Julian Day, time zone resolution | `calculator.compute_chart`, `advanced_panchang._jd_to_local` | astronomical | all | `test_vedic_api` | foundations |
-| Sunrise, sunset, moonrise, moonset | `advanced_panchang._rise_trans` | astronomical + convention | `sun_moon` | `test_panchang_detailed` | sunrise |
+| Sunrise, sunset, moonrise, moonset | `advanced_panchang._rise_trans` | astronomical + convention | `sun_moon` | `test_panchang_detailed`, `test_drik_delhi_2026` | sunrise |
 | Tithi, nakshatra, yoga, karana and sequences | `advanced_panchang._tithis_in_window`, `_nakshatras_in_window`, `_yogas_in_window`, `_karanas_in_window`, `_find_angle_time`, `constants.karana_name` | astronomical | `panchang` | `test_panchang_detailed`, `test_docs_examples` | panchanga |
 | Moon sign, Sun sign, padas | `_moonsigns_in_window`, `_nakshatra_padas_in_window` | astronomical | `rashi_nakshatra` | `test_panchang_detailed` | panchanga |
 | Chandrabalam, Tarabalam | `_chandrabalam`, `_tarabalam`, `chandra_house`, `tara_position` | lookup | `chandrabalam`, `tarabalam` | `test_balam` | panchanga |
 | Udaya Lagna | `_udaya_lagna_in_window`, `_ascendant_at` | astronomical | `udaya_lagna` | `test_panchang_detailed` | panchanga |
-| Lunar month, samvat, samvatsara | `_chandramasa`, `_shaka_samvatsara`, `_vikram_samvatsara`, `_national_civil_date`, `_nirayana_solar_date` | approximation | `lunar_month`, `calendars` | `test_panchang_detailed`, `test_docs_examples` | panchanga |
+| Lunar month, samvat, samvatsara | `_amanta_month`, `_chandramasa`, `_shaka_samvatsara`, `_vikram_samvatsara`, `_national_civil_date`, `_nirayana_solar_date` | astronomical + convention | `lunar_month`, `calendars` | `test_drik_delhi_2026`, `test_panchang_detailed`, `test_docs_examples` | panchanga |
 | Ritu, ayana | `_ritu_ayana` | astronomical + lookup | `ritu_ayana` | `test_panchang_detailed` | panchanga |
 | Rahu Kalam, Yamaganda, Gulika | `_eight_segments`, `constants.RAHU_KAAL_SEGMENT` etc. | convention + lookup | `inauspicious_timings` | `test_docs_examples` | periods |
-| Abhijit, Vijaya, Brahma, Nishita, Godhuli, Sandhya | `_muhurta_timings` | convention | `auspicious_timings` | `test_dur_muhurtam`, `test_docs_examples` | periods |
+| Abhijit, Vijaya, Brahma, Nishita, Godhuli, Sandhya | `_muhurta_timings` | convention | `auspicious_timings` | `test_dur_muhurtam`, `test_drik_delhi_2026`, `test_docs_examples` | periods |
 | Dur Muhurtam | `_dur_muhurtam` | lookup | `inauspicious_timings.dur_muhurtam` | `test_dur_muhurtam` | periods |
 | Varjyam, Amrit Kalam | `_compute_varjyam_amrit` | lookup scaled by span | `varjyam`, `amrit_kalam` | `test_varjyam` (DrikPanchang), `test_docs_examples` | periods |
 | Sarvartha / Amrita Siddhi Yoga | `_compute_siddhi_yogas` | lookup | `auspicious_timings` | `test_varjyam` (DrikPanchang, sampled days) | periods |
-| Ganda Mula, Ravi Yoga | `panchang_extras.detect_ganda_mula`, `detect_ravi_yoga` | lookup | `yogas_extra` | `test_panchang_extras` | periods |
+| Ganda Mula, Ravi Yoga | `panchang_extras.detect_ganda_mula`, `detect_ravi_yoga` | lookup | `yogas_extra` | `test_panchang_extras`, `test_drik_delhi_2026` | periods |
 | Hora | `hora.compute_hora` | convention + lookup | `hora` | `test_hora` | periods |
 | Gowri Panchangam | `gowri_panchang.compute_gowri_panchang` | convention + lookup | `gowri_panchang` | `test_gowri_panchang` | periods |
 | Tyajyam (ten types) | `tyajyam.compute_tyajyam` and `compute_*_tyajyam` | lookup + astronomical | `tyajyam` | `test_tyajyam` | periods |
@@ -126,12 +126,12 @@ Approximations:
 
 1. **Exaltation / debilitation** are by sign only; **drishti strength** is a
    display heuristic; **Neecha Bhanga** checks two of the classical conditions.
-2. **Lunar month in the daily panchang** is inferred from the Sun's sign, with
-   no Adhika detection; `festivals.py` has an exact scan that the daily
-   panchang does not use. Vikram, Gujarati and Kali years switch on civil
-   dates rather than on the traditional new year.
+2. **Kali year** in the daily panchang switches on 1 March rather than at the
+   traditional new year. (The lunar month and the Vikram, Shaka and Gujarati
+   years now follow the true new-moon month.)
    [panchanga](calculations/panchanga.md#lunar-month-samvat-and-other-calendar-fields)
-3. **Ganda Mula and Ravi Yoga** are evaluated for the sunrise nakshatra only.
+3. **Ganda Mula and Ravi Yoga** report only the first window of the day, and
+   Ravi Yoga takes the Sun's nakshatra at sunrise.
 4. **Eclipses** in the festival list and Dosha Tyajyam are global, not
    filtered for local visibility.
 5. **Tamil month start** uses "ingress before local midnight"; the Tamil Nadu

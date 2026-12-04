@@ -111,24 +111,25 @@ how the value is derived.
 
 | Field | Rule | Kind | Status |
 | --- | --- | --- | --- |
-| `chandramasa_amanta` | `CHANDRA_MASA[sun_sign mod 12]` using the Sun's sidereal sign at sunrise (Sun in Aries -> Vaishakha ... Pisces -> Chaitra) | approximation | **Approximate.** The true amanta month is named by the sankranti inside the lunar month; near a sankranti this shortcut can be off by one month, and Adhika (intercalary) months are not detected here |
-| `chandramasa_purnimanta` | same as amanta in Shukla paksha, next month in Krishna paksha | convention | inherits the approximation above |
-| `shaka_samvat` | Indian national calendar: Gregorian year - 78 on or after Chaitra 1 (22 March, 21 March in leap years), else - 79 (`_national_civil_date`) | convention (civil) | exact for the civil Saka calendar; the traditional lunar Shaka year starts at Chaitra Shukla Pratipada, which is not what is computed |
-| `vikram_samvat` | Gregorian year + 57 on or after the same civil date, else + 56 | approximation | **Approximate** near the lunar new year |
-| `gujarati_samvat` | Vikram - 1 | approximation | **Approximate.** The Gujarati year changes at Kartika Shukla Pratipada (after Diwali); the code does not model that |
-| `samvatsara_shaka` / `samvatsara_vikram` | `SAMVATSARAS[(shaka + 11) mod 60]` / `SAMVATSARAS[(vikram + 9) mod 60]` | lookup | follows the year approximations above |
+| `chandramasa_amanta` | the lunar month from the new moon before sunrise to the next new moon (`_amanta_month`), named after the Sun's sidereal sign at the closing new moon (Sun in Aries -> Vaishakha ... Pisces -> Chaitra). If the Sun stays in one sign for the whole month it is the Adhika of the following month and `chandramasa_adhika` is `true` | astronomical + convention | matches DrikPanchang (`test_drik_delhi_2026.py`); same rule as `festivals._build_months` |
+| `chandramasa_purnimanta` | same as amanta in Shukla paksha and throughout an Adhika month, next month in Krishna paksha | convention | matches DrikPanchang |
+| `shaka_samvat` | Vikram - 135, so it turns over at Chaitra Shukla Pratipada | convention | matches DrikPanchang. The civil Saka year (22 March start) is reported separately in `national_civil_date` |
+| `vikram_samvat` | Gregorian year + 57 once the amanta month Chaitra has begun, else + 56 (decided by the lunar month in March / April, by the calendar month otherwise) | convention | matches DrikPanchang |
+| `gujarati_samvat` | Vikram for amanta Kartika .. Phalguna, Vikram - 1 for Chaitra .. Ashwin (the year changes at Kartika Shukla Pratipada, after Diwali) | convention | matches DrikPanchang |
+| `samvatsara_shaka` / `samvatsara_vikram` | `SAMVATSARAS[(shaka + 11) mod 60]` / `SAMVATSARAS[(vikram + 9) mod 60]` | lookup | |
 | `nirayana_solar_month`, `pravishte_day` | sidereal Sun sign -> `NIRAYANA_MONTHS`; day = whole days since that sankranti + 1 (`_nirayana_solar_date`) | astronomical + convention | day count is in Julian-day arithmetic from the sunrise instant, not by the regional sunset / midnight rules |
 | `national_civil_date` | Indian national (Saka) calendar date | convention (civil) | exact |
 | `drik_ritu` / `drik_ayana` | from the Sun's **tropical** sign; Uttarayana when tropical longitude is in [270, 360) or [0, 90) | astronomical + lookup | |
-| `vedic_ritu` / `vedic_ayana` | from the Sun's **sidereal** sign; Uttarayana for Makara..Mithuna | astronomical + lookup | |
+| `vedic_ritu` | from the **amanta lunar month**, two months per season: Chaitra + Vaishakha = Vasant, then Grishma, Varsha, Sharad, Hemant, Shishir | convention | matches DrikPanchang |
+| `vedic_ayana` | from the Sun's **sidereal** sign; Uttarayana for Makara..Mithuna | astronomical + lookup | |
 | `kali_ahargana_days` | `round(JD_local_noon - 588465.5)` | astronomical constant | epoch 18 Feb 3102 BCE (proleptic Julian) midnight |
 | `kali_year` | Gregorian year + 3101, plus 1 from March onwards | approximation | **Approximate.** Switches on 1 March, not at the lunar or solar new year |
 | `julian_day`, `modified_julian_day`, `rata_die` | day counts taken from the Julian Day of local noon (`rata_die` epoch JD 1721424.5) | astronomical | |
 | `ayanamsha_lahiri` | `swe.get_ayanamsa_ut` at local noon | astronomical | |
 
-`festivals.py` contains a rigorous lunar-month scan (new moon to new moon, with
-Adhika detection). The daily panchang does not use it yet; see the open
-questions in [`../calculation-reference.md`](../calculation-reference.md).
+The new moons are found from the true Moon - Sun elongation (`_new_moon`); no
+mean lunation length is used. `festivals.py` applies the same month rule over
+a whole year.
 
 ## Disha Shool, Rahu Vasa, Chandra Vasa
 
@@ -137,16 +138,17 @@ questions in [`../calculation-reference.md`](../calculation-reference.md).
 | ISO weekday | Disha Shool | Rahu Vasa |
 | --- | --- | --- |
 | 1 Mon | East | North-West |
-| 2 Tue | North | North |
-| 3 Wed | North | South-East |
+| 2 Tue | North | West |
+| 3 Wed | North | South-West |
 | 4 Thu | South | South |
-| 5 Fri | West | East |
-| 6 Sat | East | West |
-| 7 Sun | West | South-West |
+| 5 Fri | West | South-East |
+| 6 Sat | East | East |
+| 7 Sun | West | North |
 
-Chandra Vasa by Moon sign: East for Leo, Scorpio, Capricorn; South for Taurus,
-Libra, Pisces; West for Aries, Gemini, Virgo, Aquarius; North for Cancer,
-Sagittarius.
+Chandra Vasa by Moon sign (at sunrise): East for the fire signs (Aries, Leo,
+Sagittarius), South for earth (Taurus, Virgo, Capricorn), West for air
+(Gemini, Libra, Aquarius), North for water (Cancer, Scorpio, Pisces). Both
+tables match DrikPanchang (`test_drik_delhi_2026.py`).
 
 ## Worked example
 

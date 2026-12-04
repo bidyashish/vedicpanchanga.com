@@ -50,15 +50,27 @@ shape tests but are not pinned value-by-value against an external almanac.
 | Window | Rule |
 | --- | --- |
 | Brahma Muhurta | `sunrise - 2 * night_muhurta` to `sunrise - 1 * night_muhurta` (14th night muhurta; uses the coming night's length) |
-| Pratah Sandhya | fixed 60 minutes ending at sunrise |
+| Pratah Sandhya | 3 night ghatis (`ratriman / 10`) ending at sunrise |
 | Abhijit | one day muhurta centred on madhyahna (the 8th of 15). **Returned as `null` on Wednesday**, where the 8th muhurta is Dur Muhurtam |
 | Vijay Muhurta | 11th day muhurta: `sunrise + 10 * day_muhurta` to `+ 11 *` |
-| Godhuli Muhurta | fixed 24 minutes: sunset - 12 min to sunset + 12 min |
-| Sayahna Sandhya | fixed 60 minutes starting at sunset |
+| Godhuli Muhurta | 1 night ghati (`ratriman / 30`) from the seasonal start below |
+| Sayahna Sandhya | 3 night ghatis (`ratriman / 10`) starting at sunset |
 | Nishita Muhurta | 8th night muhurta: `sunset + 7 * night_muhurta` to `+ 8 *` |
 
-The fixed-length windows (Pratah / Sayahna Sandhya, Godhuli) are
-approximations of rules that almanacs usually state in ghatikas or muhurtas.
+`ratriman` is the coming night (sunset to next sunrise) for all three.
+
+Godhuli starts at a different phase of sunset depending on the season, taken
+from the Sun's **tropical** sign (`_godhuli_start`):
+
+| Sun's tropical sign | Godhuli starts |
+| --- | --- |
+| Sagittarius .. Pisces | when the Sun's lower limb touches the horizon (`BIT_DISC_BOTTOM`) |
+| Aries .. Cancer | when the Sun is half set (`BIT_DISC_CENTER`) |
+| Leo .. Scorpio | at sunset (upper limb) |
+
+The Sandhya lengths, the Godhuli length and this three-way split are fitted to
+DrikPanchang (New Delhi, 23 days across every month of 2026,
+`test_drik_delhi_2026.py`), within one minute.
 
 ### Dur Muhurtam
 
@@ -168,14 +180,17 @@ start and end. Bhadra's mukha / puccha subdivision and its loka (heaven / earth
 
 **Kind:** lookup. Source: `panchang_extras.py`.
 
-- Ganda Mula: reported when the nakshatra at sunrise is one of Ashwini,
-  Ashlesha, Magha, Jyeshtha, Mula, Revati; ends when that nakshatra ends.
-- Ravi Yoga: `offset = ((moon_nakshatra - sun_nakshatra) mod 27) + 1`; present
-  when `offset` is in `{4, 6, 9, 10, 13, 20}`; window = sunrise to the end of
-  the Moon's nakshatra.
+- Ganda Mula: the Moon is in Ashwini, Ashlesha, Magha, Jyeshtha, Mula or
+  Revati.
+- Ravi Yoga: `offset = ((moon_nakshatra - sun_nakshatra) mod 27) + 1` is in
+  `{4, 6, 9, 10, 13, 20}` (Sun's nakshatra taken at sunrise).
 
-Only the nakshatra running at sunrise is tested; a qualifying nakshatra that
-begins later in the day is not reported until the next day.
+Each is a window inside the panchang day (sunrise to next sunrise): it starts
+when a qualifying nakshatra begins, which may be mid-day, or at sunrise if one
+is already running, and ends when the nakshatra ends or at the next sunrise.
+Consecutive qualifying nakshatras (Ashlesha then Magha) form one window. Only
+the first window of the day is returned. Pinned to DrikPanchang in
+`test_drik_delhi_2026.py`.
 
 ## Hora
 

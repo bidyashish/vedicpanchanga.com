@@ -10,8 +10,9 @@ The same helper is reused by `festivals.py`.
 | Item | Value |
 | --- | --- |
 | Call | `swe.rise_trans(jd_start, body, CALC_RISE or CALC_SET, (lon, lat, 0))` |
-| Disc reference | **Upper limb** (Swiss Ephemeris default; `BIT_DISC_CENTER` is not passed) |
-| Refraction | Applied, standard atmosphere (default pressure and temperature) |
+| Disc reference (Sun) | **Upper limb** (Swiss Ephemeris default; `BIT_DISC_CENTER` is not passed) |
+| Refraction (Sun) | Applied, standard atmosphere (default pressure and temperature) |
+| Moon | **Centre of the disc, no refraction** (`BIT_DISC_CENTER \| BIT_NO_REFRACTION`, `MOON_RISE_FLAGS`). This is the DrikPanchang convention; pinned to the minute in `test_drik_delhi_2026.py` |
 | Observer elevation | 0 m, no horizon dip |
 | Inputs | latitude and longitude in decimal degrees (north / east positive), civil date |
 | Output | ISO 8601 local time, rounded to the second |
@@ -24,10 +25,11 @@ Algorithm:
    daylight at high latitude or with unusual zone offsets), sunset is searched
    again starting from sunrise.
 4. Next sunrise = first rise after sunset.
-5. Moonrise and moonset = first rise / set of the Moon after `jd_start`. They
-   are independent searches, so moonset can be earlier than moonrise, and on
-   some days one of them does not occur before the next local midnight and
-   belongs to the following civil day.
+5. Moonrise and moonset = first rise / set of the Moon after **sunrise**, kept
+   only if it falls before the next sunrise (the panchang day). They are
+   independent searches, so moonset can be earlier than moonrise. Roughly once
+   a lunation the Moon does not rise (or set) inside the panchang day; the
+   field is then `null`.
 
 Derived values:
 
@@ -70,7 +72,7 @@ the code and pinned in `backend/tests/test_docs_examples.py`:
 | Sunrise | 06:06:47 |
 | Sunset | 18:24:17 |
 | Next sunrise | 06:07:16 (18 Sep) |
-| Moonrise / moonset | 11:56:24 / 22:08:01 |
+| Moonrise / moonset | 12:01:09 / 22:03:15 |
 | Dinaman | 12.2916 h (12 h 17 m 30 s) |
 | Ratriman | 11.7166 h |
 | Madhyahna | 12:15:32 |

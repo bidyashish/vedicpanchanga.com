@@ -7,7 +7,7 @@ unverified. Run everything with `make test` (or `cd backend && pytest tests/`).
 
 | Level | Meaning | Where |
 | --- | --- | --- |
-| **External reference** | expected values were taken from DrikPanchang (drikpanchang.com) for a named place and date | `test_panchang_detailed.py` (Kelowna, BC, 2026-04-20), `test_balam.py` (New Delhi, 17-19 Sep 2026), `test_festivals.py` (New Delhi 2026 and 2027, fixture `fixtures/drikpanchang_festivals_delhi.json`), `test_dur_muhurtam.py` (Dur Muhurtam and Abhijit, New Delhi, Feb / Jun / Oct 2026, 2 minute tolerance), `test_muhurta_vetoes.py` (2026 blackout dates), `test_panchang_extras.py` (spot check, 26 Apr 2026), `test_varjyam.py` (Varjyam, Amrit Kalam, Sarvartha / Amrita Siddhi, New Delhi, 35 days of 2026, fixture `fixtures/drikpanchang_varjyam_delhi.json`, 2 minute tolerance) |
+| **External reference** | expected values were taken from DrikPanchang (drikpanchang.com) for a named place and date | `test_panchang_detailed.py` (Kelowna, BC, 2026-04-20), `test_balam.py` (New Delhi, 17-19 Sep 2026), `test_festivals.py` (New Delhi 2026 and 2027, fixture `fixtures/drikpanchang_festivals_delhi.json`), `test_dur_muhurtam.py` (Dur Muhurtam and Abhijit, New Delhi, Feb / Jun / Oct 2026, 2 minute tolerance), `test_muhurta_vetoes.py` (2026 blackout dates), `test_drik_delhi_2026.py` (lunar month, samvat years, Vedic ritu, vasas, moonrise / moonset, Sandhya, Godhuli, Ganda Mula, Ravi Yoga; New Delhi, 23 days of 2026, fixture `fixtures/drikpanchang_days_delhi_2026.json`, 1 to 2 minute tolerance), `test_varjyam.py` (Varjyam, Amrit Kalam, Sarvartha / Amrita Siddhi, New Delhi, 35 days of 2026, fixture `fixtures/drikpanchang_varjyam_delhi.json`, 2 minute tolerance) |
 | **Source table** | a lookup table is compared cell by cell with its published source | `test_tyajyam.py::test_amritadi_table_matches_source` (table from issue #48), `test_tamil_calendar.py` (feature-spec example date) |
 | **Self-consistency / regression** | the rule is applied to hand-picked inputs, or output of the current code is pinned so it cannot change unnoticed | `test_vargas.py`, `test_hora.py`, `test_gowri_panchang.py`, `test_dasha_extras.py`, `test_jaimini.py`, `test_relationships.py`, `test_kalsarpa.py`, `test_transits.py`, `test_docs_examples.py` |
 
@@ -38,7 +38,8 @@ and on self-consistency tests for the rules.
 | Chandrabalam / Tarabalam | `test_balam.py` (17) | external |
 | Dur Muhurtam, Abhijit, Vijaya | `test_dur_muhurtam.py` (6) | external |
 | Varjyam, Amrit Kalam, Siddhi yogas | `test_varjyam.py` (8) | external |
-| Ganda Mula, Ravi Yoga | `test_panchang_extras.py` (7) | external spot check + self-consistency |
+| Ganda Mula, Ravi Yoga | `test_panchang_extras.py` (18), `test_drik_delhi_2026.py` | external |
+| Lunar month, samvat years, Vedic ritu, Rahu / Chandra Vasa, moonrise / moonset, Sandhya, Godhuli | `test_drik_delhi_2026.py` (23 days) | external |
 | Hora | `test_hora.py` (9) | self-consistency |
 | Gowri Panchangam | `test_gowri_panchang.py` (9) | self-consistency |
 | Tyajyam (ten types) | `test_tyajyam.py` (32) | source table + self-consistency |
@@ -127,8 +128,7 @@ See the open questions in
 [`../calculation-reference.md`](../calculation-reference.md#unverified-or-ambiguous-rules).
 In short: the Rahu Kalam / Yamaganda / Gulika weekday tables, the Sarvartha /
 Amrita Siddhi cells that did not occur on the sampled days, the Hora / Gowri
-tables, combustion orbs, the approximate lunar-month and samvat fields of the
-daily panchang, high-latitude behaviour and ambiguous DST birth times have no
+tables, combustion orbs, high-latitude behaviour and ambiguous DST birth times have no
 external reference test.
 
 ## Adding a reference case

@@ -59,8 +59,8 @@ def test_sunrise_sunset_example(day):
     _assert_time(sm["sunrise"], "2026-09-17T06:06:47")
     _assert_time(sm["sunset"], "2026-09-17T18:24:17")
     _assert_time(sm["next_sunrise"], "2026-09-18T06:07:16")
-    _assert_time(sm["moonrise"], "2026-09-17T11:56:24")
-    _assert_time(sm["moonset"], "2026-09-17T22:08:01")
+    _assert_time(sm["moonrise"], "2026-09-17T12:01:09")
+    _assert_time(sm["moonset"], "2026-09-17T22:03:15")
     _assert_time(sm["madhyahna"], "2026-09-17T12:15:32")
     assert sm["dinaman_hours"] == pytest.approx(12.2916, abs=1e-3)
     assert sm["ratriman_hours"] == pytest.approx(11.7166, abs=1e-3)
@@ -148,7 +148,9 @@ def test_muhurta_windows_example(day):
     _assert_span(good["vijay_muhurta"], "2026-09-17T14:18:27", "2026-09-17T15:07:37")
     _assert_span(good["brahma_muhurta"], "2026-09-17T04:33:03", "2026-09-17T05:19:55")
     _assert_span(good["nishita_muhurta"], "2026-09-17T23:52:21", "2026-09-18T00:39:12")
-    _assert_span(good["godhuli_muhurta"], "2026-09-17T18:12:17", "2026-09-17T18:36:17")
+    _assert_span(good["godhuli_muhurta"], "2026-09-17T18:24:17", "2026-09-17T18:47:43")
+    _assert_span(good["pratah_sandhya"], "2026-09-17T04:56:29", "2026-09-17T06:06:47")
+    _assert_span(good["sayahna_sandhya"], "2026-09-17T18:24:17", "2026-09-17T19:34:35")
     dur = day["inauspicious_timings"]["dur_muhurtam"]
     assert [d["muhurta_number"] for d in dur] == [6, 12]
     _assert_span(dur[0], "2026-09-17T10:12:37", "2026-09-17T11:01:47")
@@ -174,7 +176,10 @@ def test_nakshatra_windows_example(day):
     _assert_span(
         day["yogas_extra"]["ravi_yoga"], "2026-09-17T06:06:47", "2026-09-17T19:53:54"
     )
-    assert day["yogas_extra"]["ganda_mula"] is None
+    ganda = day["yogas_extra"]["ganda_mula"]
+    assert ganda["nakshatra"] == "Jyeshtha"
+    _assert_time(ganda["start"], "2026-09-17T19:53:54")
+    _assert_time(ganda["ends_at"], "2026-09-18T06:07:16")
 
 
 def test_hora_and_gowri_example(day):

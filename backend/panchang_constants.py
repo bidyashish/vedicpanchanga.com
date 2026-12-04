@@ -112,24 +112,13 @@ SHAKA_MONTHS = [
     ("Phalguna", 30),
 ]
 
-# Ritu (6 seasons). Sun-sign indexed. 2 signs per ritu.
-# Sidereal (Vedic) Ritu: based on sidereal sign of Sun.
-#   Makara, Kumbha -> Shishir, Meena, Mesha -> Vasant, Vrishabha, Mithuna -> Grishma,
-#   Karka, Simha -> Varsha, Kanya, Tula -> Sharad, Vrishchika, Dhanu -> Hemant
-SIGN_TO_VEDIC_RITU = {
-    10: "Shishir",
-    11: "Shishir",
-    12: "Vasant",
-    1: "Vasant",
-    2: "Grishma",
-    3: "Grishma",
-    4: "Varsha",
-    5: "Varsha",
-    6: "Sharad",
-    7: "Sharad",
-    8: "Hemant",
-    9: "Hemant",
-}
+# Degrees per day. The Moon gains on the Sun by at most ~14.3 deg/day, so a
+# search stepping at this rate can never jump past a new moon.
+MAX_ELONGATION_RATE = 15.0
+
+# Ritu (6 seasons).
+# Vedic Ritu: two amanta lunar months per season, starting Chaitra + Vaishakha.
+VEDIC_RITUS = ["Vasant", "Grishma", "Varsha", "Sharad", "Hemant", "Shishir"]
 # Drik (tropical) Ritu: based on tropical sign of Sun.
 SIGN_TO_DRIK_RITU = {
     10: "Shishir (Winter)",
@@ -157,31 +146,33 @@ DISHA_SHOOL = {
     7: "West",
 }
 
-# Rahu Vasa (direction where Rahu resides), by isoweekday
+# Rahu Vasa (direction where Rahu resides), by isoweekday. Verified against
+# drikpanchang.com (New Delhi, 29 Nov - 5 Dec 2026).
 RAHU_VASA = {
     1: "North-West",
-    2: "North",
-    3: "South-East",
+    2: "West",
+    3: "South-West",
     4: "South",
-    5: "East",
-    6: "West",
-    7: "South-West",
+    5: "South-East",
+    6: "East",
+    7: "North",
 }
 
-# Chandra Vasa (Moon direction), by Rashi (1-12)
+# Chandra Vasa (Moon direction), by Rashi (1-12): fire signs East, earth
+# South, air West, water North. Verified against drikpanchang.com.
 CHANDRA_VASA = {
-    1: "West",  # Mesha
+    1: "East",  # Mesha
     2: "South",  # Vrishabha
     3: "West",  # Mithuna
     4: "North",  # Karka
     5: "East",  # Simha
-    6: "West",  # Kanya
-    7: "South",  # Tula
-    8: "East",  # Vrishchika
-    9: "North",  # Dhanu
-    10: "East",  # Makara
+    6: "South",  # Kanya
+    7: "West",  # Tula
+    8: "North",  # Vrishchika
+    9: "East",  # Dhanu
+    10: "South",  # Makara
     11: "West",  # Kumbha
-    12: "South",  # Meena
+    12: "North",  # Meena
 }
 
 # Dur Muhurtam: muhurta index (1..15) within the day (sunrise to sunset), keyed by

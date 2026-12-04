@@ -1,0 +1,637 @@
+{
+ "_source": "drikpanchang.com day-panchang pages, New Delhi (geoname 1261481), fetched 2026-12-04. Times are local HH:MM as published.",
+ "days": {
+  "2026-01-15": {
+   "amanta": "Pausha",
+   "purnimanta": "Magha",
+   "vikram_samvat": 2082,
+   "shaka_samvat": 1947,
+   "gujarati_samvat": 2082,
+   "vedic_ritu": "Hemant",
+   "rahu_vasa": "South",
+   "chandra_vasa": "North",
+   "moonrise": "05:26",
+   "moonset": "14:29",
+   "pratah_sandhya": [
+    "05:54",
+    "07:15"
+   ],
+   "godhuli_muhurta": [
+    "17:44",
+    "18:11"
+   ],
+   "sayahna_sandhya": [
+    "17:46",
+    "19:07"
+   ],
+   "ganda_mula": "whole_day",
+   "ravi_yoga": null
+  },
+  "2026-02-15": {
+   "amanta": "Magha",
+   "purnimanta": "Phalguna",
+   "vikram_samvat": 2082,
+   "shaka_samvat": 1947,
+   "gujarati_samvat": 2082,
+   "vedic_ritu": "Shishir",
+   "rahu_vasa": "North",
+   "chandra_vasa": "South",
+   "moonrise": "06:20",
+   "moonset": "16:03",
+   "pratah_sandhya": [
+    "05:43",
+    "07:00"
+   ],
+   "godhuli_muhurta": [
+    "18:09",
+    "18:34"
+   ],
+   "sayahna_sandhya": [
+    "18:11",
+    "19:28"
+   ],
+   "ganda_mula": null,
+   "ravi_yoga": null
+  },
+  "2026-03-20": {
+   "amanta": "Chaitra",
+   "purnimanta": "Chaitra",
+   "vikram_samvat": 2083,
+   "shaka_samvat": 1948,
+   "gujarati_samvat": 2082,
+   "vedic_ritu": "Vasant",
+   "rahu_vasa": "South-East",
+   "chandra_vasa": "North",
+   "moonrise": "07:00",
+   "moonset": "19:59",
+   "pratah_sandhya": [
+    "05:14",
+    "06:25"
+   ],
+   "godhuli_muhurta": [
+    "18:30",
+    "18:54"
+   ],
+   "sayahna_sandhya": [
+    "18:32",
+    "19:43"
+   ],
+   "ganda_mula": "whole_day",
+   "ravi_yoga": null
+  },
+  "2026-04-15": {
+   "amanta": "Chaitra",
+   "purnimanta": "Vaishakha",
+   "vikram_samvat": 2083,
+   "shaka_samvat": 1948,
+   "gujarati_samvat": 2082,
+   "vedic_ritu": "Vasant",
+   "rahu_vasa": "South-West",
+   "chandra_vasa": "West",
+   "moonrise": "04:56",
+   "moonset": "16:35",
+   "pratah_sandhya": [
+    "04:49",
+    "05:56"
+   ],
+   "godhuli_muhurta": [
+    "18:46",
+    "19:08"
+   ],
+   "sayahna_sandhya": [
+    "18:47",
+    "19:54"
+   ],
+   "ganda_mula": null,
+   "ravi_yoga": null
+  },
+  "2026-05-15": {
+   "amanta": "Vaishakha",
+   "purnimanta": "Jyeshtha",
+   "vikram_samvat": 2083,
+   "shaka_samvat": 1948,
+   "gujarati_samvat": 2082,
+   "vedic_ritu": "Vasant",
+   "rahu_vasa": "South-East",
+   "chandra_vasa": "East",
+   "moonrise": "04:41",
+   "moonset": "17:31",
+   "pratah_sandhya": [
+    "04:28",
+    "05:30"
+   ],
+   "godhuli_muhurta": [
+    "19:03",
+    "19:24"
+   ],
+   "sayahna_sandhya": [
+    "19:05",
+    "20:07"
+   ],
+   "ganda_mula": [
+    "05:30",
+    "20:14"
+   ],
+   "ravi_yoga": null
+  },
+  "2026-06-21": {
+   "amanta": "Jyeshtha",
+   "purnimanta": "Jyeshtha",
+   "vikram_samvat": 2083,
+   "shaka_samvat": 1948,
+   "gujarati_samvat": 2082,
+   "vedic_ritu": "Grishma",
+   "rahu_vasa": "North",
+   "chandra_vasa": "East",
+   "moonrise": "11:53",
+   "moonset": "00:05",
+   "pratah_sandhya": [
+    "04:24",
+    "05:24"
+   ],
+   "godhuli_muhurta": [
+    "19:21",
+    "19:41"
+   ],
+   "sayahna_sandhya": [
+    "19:22",
+    "20:22"
+   ],
+   "ganda_mula": null,
+   "ravi_yoga": null
+  },
+  "2026-07-15": {
+   "amanta": "Ashadha",
+   "purnimanta": "Ashadha",
+   "vikram_samvat": 2083,
+   "shaka_samvat": 1948,
+   "gujarati_samvat": 2082,
+   "vedic_ritu": "Grishma",
+   "rahu_vasa": "South-West",
+   "chandra_vasa": "North",
+   "moonrise": "06:20",
+   "moonset": "20:19",
+   "pratah_sandhya": [
+    "04:32",
+    "05:33"
+   ],
+   "godhuli_muhurta": [
+    "19:20",
+    "19:40"
+   ],
+   "sayahna_sandhya": [
+    "19:21",
+    "20:22"
+   ],
+   "ganda_mula": [
+    "21:46",
+    "05:34"
+   ],
+   "ravi_yoga": null
+  },
+  "2026-08-15": {
+   "amanta": "Shravana",
+   "purnimanta": "Shravana",
+   "vikram_samvat": 2083,
+   "shaka_samvat": 1948,
+   "gujarati_samvat": 2082,
+   "vedic_ritu": "Varsha",
+   "rahu_vasa": "East",
+   "chandra_vasa": "East",
+   "moonrise": "08:23",
+   "moonset": "20:32",
+   "pratah_sandhya": [
+    "04:45",
+    "05:50"
+   ],
+   "godhuli_muhurta": [
+    "19:01",
+    "19:22"
+   ],
+   "sayahna_sandhya": [
+    "19:01",
+    "20:06"
+   ],
+   "ganda_mula": null,
+   "ravi_yoga": [
+    "05:50",
+    "03:25"
+   ]
+  },
+  "2026-09-17": {
+   "amanta": "Bhadrapada",
+   "purnimanta": "Bhadrapada",
+   "vikram_samvat": 2083,
+   "shaka_samvat": 1948,
+   "gujarati_samvat": 2082,
+   "vedic_ritu": "Varsha",
+   "rahu_vasa": "South",
+   "chandra_vasa": "North",
+   "moonrise": "12:01",
+   "moonset": "22:03",
+   "pratah_sandhya": [
+    "04:57",
+    "06:07"
+   ],
+   "godhuli_muhurta": [
+    "18:24",
+    "18:47"
+   ],
+   "sayahna_sandhya": [
+    "18:24",
+    "19:34"
+   ],
+   "ganda_mula": [
+    "19:53",
+    "06:07"
+   ],
+   "ravi_yoga": [
+    "06:07",
+    "19:53"
+   ]
+  },
+  "2026-09-20": {
+   "amanta": "Bhadrapada",
+   "purnimanta": "Bhadrapada",
+   "vikram_samvat": 2083,
+   "shaka_samvat": 1948,
+   "gujarati_samvat": 2082,
+   "vedic_ritu": "Varsha",
+   "rahu_vasa": "North",
+   "chandra_vasa": "East",
+   "moonrise": "14:34",
+   "moonset": "00:42",
+   "pratah_sandhya": [
+    "04:58",
+    "06:08"
+   ],
+   "godhuli_muhurta": [
+    "18:20",
+    "18:44"
+   ],
+   "sayahna_sandhya": [
+    "18:20",
+    "19:31"
+   ],
+   "ganda_mula": null,
+   "ravi_yoga": "whole_day"
+  },
+  "2026-09-30": {
+   "amanta": "Bhadrapada",
+   "purnimanta": "Ashwin",
+   "vikram_samvat": 2083,
+   "shaka_samvat": 1948,
+   "gujarati_samvat": 2082,
+   "vedic_ritu": "Varsha",
+   "rahu_vasa": "South-West",
+   "chandra_vasa": "East",
+   "moonrise": "20:30",
+   "moonset": "09:48",
+   "pratah_sandhya": [
+    "05:01",
+    "06:13"
+   ],
+   "godhuli_muhurta": [
+    "18:08",
+    "18:33"
+   ],
+   "sayahna_sandhya": [
+    "18:08",
+    "19:21"
+   ],
+   "ganda_mula": null,
+   "ravi_yoga": null
+  },
+  "2026-10-08": {
+   "amanta": "Bhadrapada",
+   "purnimanta": "Ashwin",
+   "vikram_samvat": 2083,
+   "shaka_samvat": 1948,
+   "gujarati_samvat": 2082,
+   "vedic_ritu": "Varsha",
+   "rahu_vasa": "South",
+   "chandra_vasa": "East",
+   "moonrise": "04:54",
+   "moonset": "16:29",
+   "pratah_sandhya": [
+    "05:04",
+    "06:18"
+   ],
+   "godhuli_muhurta": [
+    "17:59",
+    "18:24"
+   ],
+   "sayahna_sandhya": [
+    "17:59",
+    "19:13"
+   ],
+   "ganda_mula": null,
+   "ravi_yoga": null
+  },
+  "2026-10-15": {
+   "amanta": "Ashwin",
+   "purnimanta": "Ashwin",
+   "vikram_samvat": 2083,
+   "shaka_samvat": 1948,
+   "gujarati_samvat": 2082,
+   "vedic_ritu": "Sharad",
+   "rahu_vasa": "South",
+   "chandra_vasa": "North",
+   "moonrise": "10:46",
+   "moonset": "20:44",
+   "pratah_sandhya": [
+    "05:07",
+    "06:22"
+   ],
+   "godhuli_muhurta": [
+    "17:52",
+    "18:17"
+   ],
+   "sayahna_sandhya": [
+    "17:52",
+    "19:07"
+   ],
+   "ganda_mula": "whole_day",
+   "ravi_yoga": null
+  },
+  "2026-11-15": {
+   "amanta": "Kartika",
+   "purnimanta": "Kartika",
+   "vikram_samvat": 2083,
+   "shaka_samvat": 1948,
+   "gujarati_samvat": 2083,
+   "vedic_ritu": "Sharad",
+   "rahu_vasa": "North",
+   "chandra_vasa": "South",
+   "moonrise": "11:45",
+   "moonset": "22:14",
+   "pratah_sandhya": [
+    "05:24",
+    "06:44"
+   ],
+   "godhuli_muhurta": [
+    "17:28",
+    "17:54"
+   ],
+   "sayahna_sandhya": [
+    "17:28",
+    "18:47"
+   ],
+   "ganda_mula": null,
+   "ravi_yoga": [
+    "06:44",
+    "23:28"
+   ]
+  },
+  "2026-11-29": {
+   "amanta": "Kartika",
+   "purnimanta": "Margashirsha",
+   "vikram_samvat": 2083,
+   "shaka_samvat": 1948,
+   "gujarati_samvat": 2083,
+   "vedic_ritu": "Sharad",
+   "rahu_vasa": "North",
+   "chandra_vasa": "North",
+   "moonrise": "22:37",
+   "moonset": "11:21",
+   "pratah_sandhya": [
+    "05:34",
+    "06:55"
+   ],
+   "godhuli_muhurta": [
+    "17:21",
+    "17:48"
+   ],
+   "sayahna_sandhya": [
+    "17:24",
+    "18:45"
+   ],
+   "ganda_mula": [
+    "10:59",
+    "06:55"
+   ],
+   "ravi_yoga": [
+    "10:59",
+    "06:55"
+   ]
+  },
+  "2026-11-30": {
+   "amanta": "Kartika",
+   "purnimanta": "Margashirsha",
+   "vikram_samvat": 2083,
+   "shaka_samvat": 1948,
+   "gujarati_samvat": 2083,
+   "vedic_ritu": "Sharad",
+   "rahu_vasa": "North-West",
+   "chandra_vasa": "North",
+   "moonrise": "23:41",
+   "moonset": "12:00",
+   "pratah_sandhya": [
+    "05:34",
+    "06:55"
+   ],
+   "godhuli_muhurta": [
+    "17:21",
+    "17:48"
+   ],
+   "sayahna_sandhya": [
+    "17:24",
+    "18:45"
+   ],
+   "ganda_mula": "whole_day",
+   "ravi_yoga": [
+    "06:55",
+    "09:42"
+   ]
+  },
+  "2026-12-01": {
+   "amanta": "Kartika",
+   "purnimanta": "Margashirsha",
+   "vikram_samvat": 2083,
+   "shaka_samvat": 1948,
+   "gujarati_samvat": 2083,
+   "vedic_ritu": "Sharad",
+   "rahu_vasa": "West",
+   "chandra_vasa": "East",
+   "moonrise": "00:42",
+   "moonset": "12:33",
+   "pratah_sandhya": [
+    "05:35",
+    "06:56"
+   ],
+   "godhuli_muhurta": [
+    "17:21",
+    "17:48"
+   ],
+   "sayahna_sandhya": [
+    "17:24",
+    "18:45"
+   ],
+   "ganda_mula": [
+    "06:56",
+    "09:00"
+   ],
+   "ravi_yoga": null
+  },
+  "2026-12-02": {
+   "amanta": "Kartika",
+   "purnimanta": "Margashirsha",
+   "vikram_samvat": 2083,
+   "shaka_samvat": 1948,
+   "gujarati_samvat": 2083,
+   "vedic_ritu": "Sharad",
+   "rahu_vasa": "South-West",
+   "chandra_vasa": "East",
+   "moonrise": "01:40",
+   "moonset": "13:04",
+   "pratah_sandhya": [
+    "05:36",
+    "06:57"
+   ],
+   "godhuli_muhurta": [
+    "17:21",
+    "17:48"
+   ],
+   "sayahna_sandhya": [
+    "17:24",
+    "18:45"
+   ],
+   "ganda_mula": null,
+   "ravi_yoga": null
+  },
+  "2026-12-03": {
+   "amanta": "Kartika",
+   "purnimanta": "Margashirsha",
+   "vikram_samvat": 2083,
+   "shaka_samvat": 1948,
+   "gujarati_samvat": 2083,
+   "vedic_ritu": "Sharad",
+   "rahu_vasa": "South",
+   "chandra_vasa": "South",
+   "moonrise": "02:38",
+   "moonset": "13:34",
+   "pratah_sandhya": [
+    "05:36",
+    "06:58"
+   ],
+   "godhuli_muhurta": [
+    "17:21",
+    "17:49"
+   ],
+   "sayahna_sandhya": [
+    "17:24",
+    "18:45"
+   ],
+   "ganda_mula": null,
+   "ravi_yoga": null
+  },
+  "2026-12-04": {
+   "amanta": "Kartika",
+   "purnimanta": "Margashirsha",
+   "vikram_samvat": 2083,
+   "shaka_samvat": 1948,
+   "gujarati_samvat": 2083,
+   "vedic_ritu": "Sharad",
+   "rahu_vasa": "South-East",
+   "chandra_vasa": "South",
+   "moonrise": "03:35",
+   "moonset": "14:04",
+   "pratah_sandhya": [
+    "05:37",
+    "06:59"
+   ],
+   "godhuli_muhurta": [
+    "17:21",
+    "17:49"
+   ],
+   "sayahna_sandhya": [
+    "17:24",
+    "18:45"
+   ],
+   "ganda_mula": null,
+   "ravi_yoga": null
+  },
+  "2026-12-05": {
+   "amanta": "Kartika",
+   "purnimanta": "Margashirsha",
+   "vikram_samvat": 2083,
+   "shaka_samvat": 1948,
+   "gujarati_samvat": 2083,
+   "vedic_ritu": "Sharad",
+   "rahu_vasa": "East",
+   "chandra_vasa": "West",
+   "moonrise": "04:33",
+   "moonset": "14:36",
+   "pratah_sandhya": [
+    "05:38",
+    "06:59"
+   ],
+   "godhuli_muhurta": [
+    "17:21",
+    "17:49"
+   ],
+   "sayahna_sandhya": [
+    "17:24",
+    "18:46"
+   ],
+   "ganda_mula": null,
+   "ravi_yoga": null
+  },
+  "2026-12-15": {
+   "amanta": "Margashirsha",
+   "purnimanta": "Margashirsha",
+   "vikram_samvat": 2083,
+   "shaka_samvat": 1948,
+   "gujarati_samvat": 2083,
+   "vedic_ritu": "Hemant",
+   "rahu_vasa": "West",
+   "chandra_vasa": "West",
+   "moonrise": "11:23",
+   "moonset": "22:53",
+   "pratah_sandhya": [
+    "05:44",
+    "07:06"
+   ],
+   "godhuli_muhurta": [
+    "17:24",
+    "17:51"
+   ],
+   "sayahna_sandhya": [
+    "17:26",
+    "18:48"
+   ],
+   "ganda_mula": null,
+   "ravi_yoga": [
+    "07:06",
+    "11:52"
+   ]
+  },
+  "2026-12-25": {
+   "amanta": "Margashirsha",
+   "purnimanta": "Pausha",
+   "vikram_samvat": 2083,
+   "shaka_samvat": 1948,
+   "gujarati_samvat": 2083,
+   "vedic_ritu": "Hemant",
+   "rahu_vasa": "South-East",
+   "chandra_vasa": "West",
+   "moonrise": "19:06",
+   "moonset": "08:22",
+   "pratah_sandhya": [
+    "05:49",
+    "07:11"
+   ],
+   "godhuli_muhurta": [
+    "17:28",
+    "17:56"
+   ],
+   "sayahna_sandhya": [
+    "17:31",
+    "18:53"
+   ],
+   "ganda_mula": null,
+   "ravi_yoga": null
+  }
+ },
+ "_notes": "ganda_mula / ravi_yoga 'whole_day' = published as 'Whole Day' (sunrise to next sunrise). Month spelling normalised to panchang_constants.CHANDRA_MASA (Drik: Ashwina)."
+}

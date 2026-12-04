@@ -406,8 +406,9 @@ export interface PanchangData {
     sunrise: string;
     sunset: string;
     next_sunrise?: string;
-    moonrise?: string;
-    moonset?: string;
+    /** null on a day the Moon does not rise / set between sunrise and next sunrise. */
+    moonrise?: string | null;
+    moonset?: string | null;
     dinaman_hours?: number;
     ratriman_hours?: number;
     madhyahna: string;
@@ -428,6 +429,8 @@ export interface PanchangData {
     gujarati_samvat: number | string;
     chandramasa_purnimanta: string;
     chandramasa_amanta: string;
+    /** true while the amanta month is an Adhika (intercalary) month. */
+    chandramasa_adhika?: boolean;
     nirayana_solar_month: string;
     pravishte_day: string | number;
     paksha: string;
@@ -486,7 +489,7 @@ export interface PanchangData {
   };
   shool_vasa: { disha_shool: string; rahu_vasa: string; chandra_vasa: string };
   yogas_extra?: {
-    ganda_mula?: { nakshatra: string; ends_at: string } | null;
+    ganda_mula?: { nakshatra: string; start: string; ends_at: string } | null;
     ravi_yoga?: { start: string; end: string } | null;
   };
   tyajyam?: {

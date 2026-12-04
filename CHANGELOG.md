@@ -24,6 +24,12 @@ All notable changes to this project are documented here. The format follows
 - **Nakshatra start time across 0 degrees Aries** (#106): on a day whose sunrise fell in Ashwini (sometimes Bharani) the nakshatra was taken to start 1.5 days before sunrise, which moved that day's Varjyam, Amrit Kalam, Nakshatra Tyajyam and Siddhi-yoga start by hours.
 - **Temporal friendship for planets in the same sign** (#106) is now temporary enemy (classical rule: only houses 2, 3, 4, 10, 11, 12 are temporary friends). The composite friendship of conjunct planets drops one step accordingly in the Kundali tables and the PDF.
 - **Ephemeris path** (#106) is pinned in `ayanamsa.py`, so the panchang, festival and muhurta modules use the Swiss Ephemeris files whatever the import order (previously scripts and some tests fell back to Moshier, 1 to 3 seconds off). Production output is unchanged.
+- **Lunar month, samvat years and Vedic Ritu on the daily panchang now match DrikPanchang.** The Amanta / Purnimanta month is the true new-moon-to-new-moon month (it was inferred from the Sun's sign and was a month ahead for roughly half of every lunation), Adhika months are flagged, the Vikram and Shaka years turn over at Chaitra Shukla Pratipada, the Gujarati year at Kartika Shukla Pratipada, and Vedic Ritu follows the lunar month.
+- **Rahu Vasa and Chandra Vasa tables** corrected (Rahu Vasa was wrong on five weekdays, Chandra Vasa on seven signs).
+- **Ganda Mula and Ravi Yoga** now start when the qualifying nakshatra begins, even mid-day, and stop at the next sunrise. Before, only the nakshatra running at sunrise was checked, so a window starting later in the day was missed. `yogas_extra.ganda_mula` gains a `start` field.
+- **Moonrise and moonset** use DrikPanchang's convention (centre of the disc, no refraction, about 4 minutes from the old values) and belong to the sunrise-to-sunrise day; a day without one returns `null` and shows "-".
+- **Pratah / Sayahna Sandhya and Godhuli** follow the night length (3 night ghatis and 1 night ghati) instead of a fixed 60 and 24 minutes, with Godhuli's seasonal start.
+- All of the above are pinned to 23 DrikPanchang day pages for New Delhi, at least one per month of 2026 (`tests/test_drik_delhi_2026.py`).
 
 ### Changed
 

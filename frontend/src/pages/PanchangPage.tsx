@@ -682,7 +682,9 @@ export function PanchangPage({ defaultLocation }: { defaultLocation: LocationCho
                   },
                   {
                     label: t("lunar_chandramasa_amanta"),
-                    value: a.lunarMonth(data.lunar_month.chandramasa_amanta),
+                    value: data.lunar_month.chandramasa_adhika
+                      ? `${a.lunarMonth(data.lunar_month.chandramasa_amanta)} · ${t("festivals_adhika")}`
+                      : a.lunarMonth(data.lunar_month.chandramasa_amanta),
                   },
                   {
                     label: t("lunar_nirayana_solar"),

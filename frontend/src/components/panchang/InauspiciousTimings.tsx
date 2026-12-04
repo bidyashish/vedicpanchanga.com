@@ -87,7 +87,7 @@ export function InauspiciousTimings({
             testId="band-ganda-mula"
             title={t("muhurta_ganda_mula")}
             window={{
-              start: data.sun_moon.sunrise,
+              start: data.yogas_extra.ganda_mula.start,
               end: data.yogas_extra.ganda_mula.ends_at,
             }}
             color="var(--danger)"
