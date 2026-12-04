@@ -6,6 +6,12 @@
 # Usage:
 #   bash infra/auto-update-cron.sh              # normal update (cron or manual)
 #   sudo bash infra/auto-update-cron.sh --install  # install crontab entry
+#
+# The cron user (the one who ran --install, not root) needs: the git deploy
+# key, node on cron's PATH (add a `PATH=...` line to that crontab when node
+# comes from nvm; --install keeps it), and permission to run
+# `systemctl restart panchanga-backend` / `systemctl reload nginx` without a
+# password (a polkit rule or run as root). See infra/README.md.
 
 set -euo pipefail
 
@@ -19,11 +25,18 @@ if [ "${1:-}" = "--install" ]; then
     sudo touch "$LOG_FILE"
     RUN_USER="${SUDO_USER:-$(whoami)}"
     sudo chown "$RUN_USER" "$LOG_FILE"
-    (crontab -l 2>/dev/null | grep -v "auto-update-cron.sh"; \
-     echo "0 */6 * * * $SCRIPT_PATH >> $LOG_FILE 2>&1") | crontab -
-    echo "Cron installed (every 6 h). Log: $LOG_FILE"
+    # Into RUN_USER's crontab (under sudo a bare `crontab` is root's, which
+    # has neither the deploy key nor the user's node). `/bin/bash` so the line
+    # works whether or not the script is executable. Minute 31 at 0/6/12/18
+    # on a UTC server clock is 00:01, 06:01, 12:01, 18:01 India time, so the
+    # home page panchang is rebuilt right after the date changes there.
+    CRONTAB=(crontab)
+    [ "$(whoami)" != "$RUN_USER" ] && CRONTAB=(crontab -u "$RUN_USER")
+    ("${CRONTAB[@]}" -l 2>/dev/null | grep -v "auto-update-cron.sh" || true; \
+     echo "31 0,6,12,18 * * * /bin/bash $SCRIPT_PATH >> $LOG_FILE 2>&1") | "${CRONTAB[@]}" -
+    echo "Cron installed for $RUN_USER (every 6 h). Log: $LOG_FILE"
     echo "Current crontab:"
-    crontab -l
+    "${CRONTAB[@]}" -l
     exit 0
 fi
 
@@ -92,10 +105,12 @@ fi
 # ── rebuild frontend ───────────────────────────────────────────────────────
 log "Updating frontend..."
 cd "$APP_DIR/frontend"
-if npm install >> "$LOG_FILE" 2>&1; then
+# npm ci, not npm install: it never rewrites package-lock.json, so the next
+# `git pull` cannot stall on a locally modified lock file.
+if npm ci >> "$LOG_FILE" 2>&1; then
     log "Frontend dependencies installed"
 else
-    log "ERROR: npm install failed"; exit 1
+    log "ERROR: npm ci failed"; exit 1
 fi
 if npm run build >> "$LOG_FILE" 2>&1; then
     log "Frontend build successful (dist/ updated)"

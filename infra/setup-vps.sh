@@ -180,7 +180,7 @@ VITE_BACKEND_URL=""
 EOF
 
 # Run install/build as the service user so ~/.npm and node_modules aren't root-owned
-sudo -u "$RUN_USER" -H bash -c "cd '$APP_DIR/frontend' && npm install && npm run build"
+sudo -u "$RUN_USER" -H bash -c "cd '$APP_DIR/frontend' && npm ci && npm run build"
 
 # ── nginx ────────────────────────────────────────────────────────────────────
 echo

@@ -152,6 +152,25 @@ sudo bash infra/auto-update-cron.sh --install  # install 6-hour crontab
 The script acquires a lock file, compares local vs remote HEAD, and exits
 early when there's nothing to do. Logs to `/var/log/panchanga-auto-update.log`.
 
+`--install` writes the entry into the crontab of the user who ran `sudo`
+(not root's) and runs at minute 31 of 0 / 6 / 12 / 18 h, which on a UTC
+server clock is just after midnight, 06:00, 12:00 and 18:00 India time (the
+home page panchang is rebuilt when its date goes stale). That user needs:
+
+* the git deploy key for `git pull`;
+* node on cron's `PATH` - with nvm, add a `PATH=/home/<user>/.nvm/versions/node/<version>/bin:/usr/bin:/bin`
+  line at the top of the crontab (`--install` keeps it; update it when node
+  is upgraded);
+* the right to run `systemctl restart panchanga-backend` and
+  `systemctl reload nginx` without a password, for example a polkit rule in
+  `/etc/polkit-1/rules.d/`. Without it a backend commit is pulled but the
+  service keeps running the old code.
+
+Every commit pushed to `main` goes live within 6 hours with no review step.
+The script installs packages with `npm ci`, which never rewrites
+`package-lock.json`; a locally modified tracked file would make `git pull`
+fail and stall deploys (the log shows it).
+
 ## `grafana/` - reproducible observability stack
 
 ```bash
