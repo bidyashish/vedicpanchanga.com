@@ -102,7 +102,7 @@ const MONETIZED_VIEWS = new Set<View>([
 
 const SITE = "https://vedicpanchanga.com";
 
-const VIEW_PATH: Record<View, string> = {
+export const VIEW_PATH: Record<View, string> = {
   panchang: "/",
   kundali: "/kundali",
   muhurta: "/muhurta",
@@ -122,7 +122,7 @@ const VIEW_PATH: Record<View, string> = {
   "learn-vargas": "/learn/vargas",
 };
 
-const SEO_BY_VIEW: Record<
+export const SEO_BY_VIEW: Record<
   View,
   { title: string; description: string; canonical: string; keywords?: string; noindex?: boolean }
 > = {

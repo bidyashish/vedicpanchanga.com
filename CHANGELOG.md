@@ -9,6 +9,7 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- **Per-route static HTML for search engines.** `npm run build` now prerenders every public route to `dist/<route>.html` with its own title, description, canonical URL, social tags and page content (the `/learn/*` articles in full). Before, every URL returned the same empty shell carrying the home page's title and canonical link. Needs the one-line nginx change in `infra/setup-vps.sh` (`try_files $uri $uri.html $uri/ /index.html`).
 - **Kharmas on the daily panchang.** While the Sun is in Dhanu or Meena the Inauspicious section shows a Kharmas (Malmas) band with the two sankranti times; the API returns it as `kharmas`.
 - **Two fixed ad positions** (`AdSlot`): mid-page on the panchang and above the footer, each active only when `VITE_ADSENSE_SLOT_IN_CONTENT` / `VITE_ADSENSE_SLOT_FOOTER` is set. Never shown to Premium users.
 - **Calculation reference** (#106). `docs/calculation-reference.md` and eight pages under `docs/calculations/` document every Panchanga and chart calculation: source function, inputs and units, formula, algorithm, constants and lookup tables, output, edge cases, and whether each rule is astronomical, a convention or a lookup. Includes worked examples (New Delhi 2026-09-17 panchang, 1990-01-01 birth chart), a map of which tests are pinned to DrikPanchang versus self-consistency, and a list of 20 unverified or ambiguous rules. No calculation was changed.

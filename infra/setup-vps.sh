@@ -380,7 +380,7 @@ server {
         if (\$serve_markdown) {
             rewrite ^ /index.md last;
         }
-        try_files \$uri \$uri/ /index.html;
+        try_files \$uri \$uri.html \$uri/ /index.html;
     }
 
     location = /index.md {
@@ -507,7 +507,7 @@ server {
         if (\$serve_markdown) {
             rewrite ^ /index.md last;
         }
-        try_files \$uri \$uri/ /index.html;
+        try_files \$uri \$uri.html \$uri/ /index.html;
     }
 
     location = /index.md {

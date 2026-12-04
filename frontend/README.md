@@ -22,16 +22,16 @@ cp .env.example .env       # sets VITE_BACKEND_URL=http://localhost:8001
 npm run dev                # http://localhost:3121
 ```
 
-| Command                | What                                                                   |
-| ---------------------- | ---------------------------------------------------------------------- |
-| `npm run dev`          | Vite dev server with HMR (port 3121)                                   |
-| `npm run build`        | `tsc --noEmit` then `vite build` into `dist/`                          |
-| `npm run preview`      | Serve the built bundle                                                 |
-| `npm run lint`         | [oxlint](https://github.com/oxc-project/oxc)                           |
-| `npm run format`       | oxfmt, write                                                           |
-| `npm run format:check` | oxfmt `--check`, exits non-zero on a diff (CI)                         |
-| `npm run i18n:check`   | Locale key parity + native-script guard (`scripts/check-i18n.mjs`, CI) |
-| `npx tsc --noEmit`     | Type-check only (also part of `npm run build`)                         |
+| Command                | What                                                                                                          |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `npm run dev`          | Vite dev server with HMR (port 3121)                                                                          |
+| `npm run build`        | `tsc --noEmit`, `vite build` into `dist/`, then `scripts/prerender.mjs` writes one static HTML file per route |
+| `npm run preview`      | Serve the built bundle                                                                                        |
+| `npm run lint`         | [oxlint](https://github.com/oxc-project/oxc)                                                                  |
+| `npm run format`       | oxfmt, write                                                                                                  |
+| `npm run format:check` | oxfmt `--check`, exits non-zero on a diff (CI)                                                                |
+| `npm run i18n:check`   | Locale key parity + native-script guard (`scripts/check-i18n.mjs`, CI)                                        |
+| `npx tsc --noEmit`     | Type-check only (also part of `npm run build`)                                                                |
 
 `make check-frontend` at the repo root runs tsc, lint, format:check and
 i18n:check exactly as CI does. There is no test runner wired up yet; add
