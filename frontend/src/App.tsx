@@ -5,7 +5,8 @@ import { Footer } from "@/components/shell/Footer";
 import { MandalaLoader } from "@/components/common/MandalaLoader";
 import { applySeo } from "@/lib/seo";
 import { fetchGeoIP } from "@/lib/api";
-import { loadAdSense } from "@/lib/adsense";
+import { AD_SLOT_FOOTER, loadAdSense } from "@/lib/adsense";
+import { AdSlot } from "@/components/common/AdSlot";
 import { loadGtag } from "@/lib/gtag";
 import { useAuth } from "@/auth";
 import { AuthModal } from "@/components/account/AuthModal";
@@ -438,6 +439,9 @@ export default function App() {
           {view === "learn-rashi" && <MoonSignVsSunSign />}
           {view === "learn-vargas" && <DivisionalCharts />}
         </Suspense>
+        {MONETIZED_VIEWS.has(view) && (
+          <AdSlot key={view} slot={AD_SLOT_FOOTER} testId="ad-footer" />
+        )}
       </main>
 
       <Footer />

@@ -841,3 +841,14 @@ html:is(
   :is(.eyebrow, .eyebrow-accent, .eyebrow-lg) {
   font-size: 13px;
 }
+
+/* In-page ad units: no label and no gap until the unit is filled. */
+.ad-slot-label {
+  display: none;
+}
+.ad-slot:has(ins[data-ad-status="filled"]) .ad-slot-label {
+  display: block;
+}
+.ad-slot:has(ins[data-ad-status="unfilled"]) {
+  display: none;
+}

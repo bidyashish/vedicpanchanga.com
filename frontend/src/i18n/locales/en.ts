@@ -501,6 +501,10 @@ const en: Record<string, string> = {
   muhurta_varjyam_desc: "Moon's nak poison point",
   muhurta_ganda_mula: "Ganda Mula",
   muhurta_ganda_mula_desc: "avoid new starts",
+  muhurta_kharmas: "Kharmas (Malmas)",
+  muhurta_kharmas_sun_in: "Sun in",
+  muhurta_kharmas_desc: "no weddings or housewarmings",
+  ad_label: "Advertisement",
   muhurta_moon_in: "Moon in",
 
   tyajyam_title: "Tyajyam (Avoidance Periods)",

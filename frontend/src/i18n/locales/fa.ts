@@ -498,6 +498,10 @@ const fa: Record<string, string> = {
   muhurta_varjyam_desc: "نقطه زهرآلود نکشتره ماه",
   muhurta_ganda_mula: "گنده موله",
   muhurta_ganda_mula_desc: "از آغازهای نو پرهیز کنید",
+  muhurta_kharmas: "خرماس (ملماس)",
+  muhurta_kharmas_sun_in: "خورشید در",
+  muhurta_kharmas_desc: "بدون عروسی و خانه‌نویی",
+  ad_label: "تبلیغ",
   muhurta_moon_in: "ماه در",
 
   tyajyam_title: "تیاجیام (دوره‌های پرهیز)",

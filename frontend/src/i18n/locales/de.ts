@@ -502,6 +502,10 @@ const de: Record<string, string> = {
   muhurta_varjyam_desc: "Giftpunkt im Mond-Nakshatra",
   muhurta_ganda_mula: "Ganda Mula",
   muhurta_ganda_mula_desc: "Neue Anfänge vermeiden",
+  muhurta_kharmas: "Kharmas (Malmas)",
+  muhurta_kharmas_sun_in: "Sonne in",
+  muhurta_kharmas_desc: "keine Hochzeiten oder Hauseinweihungen",
+  ad_label: "Anzeige",
   muhurta_moon_in: "Mond in",
 
   tyajyam_title: "Tyajyam (Meidungszeiten)",

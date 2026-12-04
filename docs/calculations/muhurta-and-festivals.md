@@ -63,7 +63,7 @@ part of each purpose definition.
 | --- | --- | --- |
 | `combust` | Jupiter within 11 degrees of the Sun, or Venus within 8 degrees (retrograde) / 6 degrees (direct), tested on the day and 3 days either side (Vriddha / Balya tara) | astronomical + convention |
 | `chaturmas` | between Devshayani Ekadashi (Ashadha Shukla 11) and Devutthana Ekadashi (Kartika Shukla 11), found by `_chaturmas_span` | astronomical + convention |
-| `kharmas` | Sun in sidereal Dhanu or Meena | astronomical + convention |
+| `kharmas` | Sun in sidereal Dhanu or Meena at any time between sunrise and the next sunrise, so the two sankranti days are blocked too (the panchang's `kharmas` field) | astronomical + convention |
 | `adhika` | the day lies in an intercalary lunar month (`_is_adhika_day`: no sankranti between the bounding new moons) | astronomical + convention |
 
 Note on the Venus orb: the 6 degree direct orb is deliberately tighter than

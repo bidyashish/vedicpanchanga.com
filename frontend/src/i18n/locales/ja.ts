@@ -499,6 +499,10 @@ const ja: Record<string, string> = {
   muhurta_varjyam_desc: "月のナクシャトラの毒点",
   muhurta_ganda_mula: "ガンダ・ムーラ星宿",
   muhurta_ganda_mula_desc: "新規開始を避ける",
+  muhurta_kharmas: "カルマース（マルマース）",
+  muhurta_kharmas_sun_in: "太陽の位置",
+  muhurta_kharmas_desc: "結婚式や新居入りは避ける",
+  ad_label: "広告",
   muhurta_moon_in: "月の位置",
 
   tyajyam_title: "回避時間帯",

@@ -501,6 +501,10 @@ const pt: Record<string, string> = {
   muhurta_varjyam_desc: "Ponto venenoso no nakshatra da Lua",
   muhurta_ganda_mula: "Ganda Mula",
   muhurta_ganda_mula_desc: "Evita novos começos",
+  muhurta_kharmas: "Kharmas (Malmas)",
+  muhurta_kharmas_sun_in: "Sol em",
+  muhurta_kharmas_desc: "sem casamentos nem inaugurações de casa",
+  ad_label: "Publicidade",
   muhurta_moon_in: "Lua em",
 
   tyajyam_title: "Tyajyam (Periodos a evitar)",

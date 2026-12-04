@@ -488,6 +488,15 @@ export interface PanchangData {
     }[];
   };
   shool_vasa: { disha_shool: string; rahu_vasa: string; chandra_vasa: string };
+  /** Sun in Dhanu / Meena. `start` / `end` are the bounding sankrantis;
+   *  `partial` marks the day the Sun enters or leaves the sign. */
+  kharmas?: {
+    sun_sign: string;
+    sun_sign_index: number;
+    start: string;
+    end: string;
+    partial: boolean;
+  } | null;
   yogas_extra?: {
     ganda_mula?: { nakshatra: string; start: string; ends_at: string } | null;
     ravi_yoga?: { start: string; end: string } | null;

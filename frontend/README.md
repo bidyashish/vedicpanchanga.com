@@ -110,7 +110,7 @@ src/
 │   └── planetGuide.ts      planet guide copy shown in PlanetDetailModal
 ├── lib/
 │   ├── api.ts              typed fetch for every backend endpoint + Nominatim geocoding
-│   ├── adsense.ts          Auto Ads loader (lazy, route-aware)
+│   ├── adsense.ts          AdSense loader (lazy, route-aware) + slot ids
 │   ├── auspiciousHeatmap.ts day-strip scoring behind AuspiciousHeatmap
 │   ├── festivalThemes.ts   glyph + gradient per festival id for the hero cards
 │   ├── format.ts           date / time / dms formatters, nowTimeInTz
@@ -148,11 +148,16 @@ Path alias `@/*` maps to `src/*` in both `vite.config.ts` and
 
 ## AdSense
 
-Auto Ads only. The loader in `src/lib/adsense.ts` is lazy-injected after
-mount on monetised routes (not `/privacy`, `/terms` or `/account`), and only
-once `useAuth()` has resolved the session and the user is **not** Premium.
-`index.html` only carries the `<meta name="google-adsense-account">` tag. Do
-not add manual `<ins>` slots or per-slot env vars.
+The loader in `src/lib/adsense.ts` is lazy-injected after mount on monetised
+routes (not `/privacy`, `/terms` or `/account`), and only once `useAuth()` has
+resolved the session and the user is **not** Premium. `index.html` only
+carries the `<meta name="google-adsense-account">` tag.
+
+Two fixed display units (`components/common/AdSlot.tsx`) exist: one in the
+middle of the panchang page (`VITE_ADSENSE_SLOT_IN_CONTENT`) and one above the
+footer of every monetised page (`VITE_ADSENSE_SLOT_FOOTER`). A unit renders
+only when its slot id is set. Keep it to these two; overlay formats
+(vignettes, anchors) are switched off in the AdSense dashboard, not in code.
 
 ## Accounts
 

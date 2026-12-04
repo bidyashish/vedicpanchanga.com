@@ -1,18 +1,25 @@
-// Google AdSense - Auto ads only.
+// Google AdSense.
 //
-// This file only injects the loader script. Which formats appear, where they
-// go and how often they fire is NOT controlled from code: Google reads the
-// per-site Auto ads settings from the AdSense dashboard (Ads > By site >
-// vedicpanchanga.com > Edit). Keep that configuration low-intrusion. Do not add
-// manual <ins class="adsbygoogle"> slots, page-level `adsbygoogle.push()`
-// configs, or CSS that hides served ads - hidden ads count as invalid
-// impressions and put the account at risk.
+// Two fixed in-page display units (`components/common/AdSlot.tsx`): one in
+// the middle of the panchang page and one above the footer of every monetized
+// page. Each renders only when its slot id is set (`VITE_ADSENSE_SLOT_*`), so
+// with no ids configured the site shows whatever Auto ads the AdSense
+// dashboard has enabled and nothing else.
+//
+// Overlay formats (vignettes, anchors) cannot be switched off from code:
+// turn them off in the AdSense dashboard (Ads > By site > vedicpanchanga.com
+// > Edit > Overlay formats). Do not add CSS that hides served ads - hidden
+// ads count as invalid impressions and put the account at risk. Hiding an
+// *unfilled* unit (see index.css) is the documented exception.
 //
 // The script is injected lazily (3 s after mount, on an idle callback) from
 // App.tsx and only on monetized routes, so first paint and LCP are never
 // blocked by the ad request.
-const ADSENSE_SRC =
-  "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5806576477282997";
+export const ADSENSE_CLIENT = "ca-pub-5806576477282997";
+export const AD_SLOT_IN_CONTENT = import.meta.env.VITE_ADSENSE_SLOT_IN_CONTENT || undefined;
+export const AD_SLOT_FOOTER = import.meta.env.VITE_ADSENSE_SLOT_FOOTER || undefined;
+
+const ADSENSE_SRC = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`;
 
 let injected = false;
 

@@ -500,6 +500,10 @@ const ru: Record<string, string> = {
   muhurta_varjyam_desc: "Ядовитая точка лунной накшатры",
   muhurta_ganda_mula: "Ганда Мула",
   muhurta_ganda_mula_desc: "Избегайте новых начинаний",
+  muhurta_kharmas: "Кхармас (Малмас)",
+  muhurta_kharmas_sun_in: "Солнце в знаке",
+  muhurta_kharmas_desc: "свадьбы и новоселья не проводятся",
+  ad_label: "Реклама",
   muhurta_moon_in: "Луна в",
 
   tyajyam_title: "Тьяджьям (периоды избегания)",

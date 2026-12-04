@@ -498,6 +498,10 @@ const he: Record<string, string> = {
   muhurta_varjyam_desc: "נקודת רעל בנקשטרה של הירח",
   muhurta_ganda_mula: "גנדה מולה",
   muhurta_ganda_mula_desc: "הימנע מהתחלות חדשות",
+  muhurta_kharmas: "קהרמאס (מלמאס)",
+  muhurta_kharmas_sun_in: "השמש ב",
+  muhurta_kharmas_desc: "ללא חתונות וחנוכות בית",
+  ad_label: "פרסומת",
   muhurta_moon_in: "ירח ב",
 
   tyajyam_title: "טיאג'יאם (תקופות להימנעות)",

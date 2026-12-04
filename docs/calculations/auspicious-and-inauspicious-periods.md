@@ -168,11 +168,22 @@ instead of Anuradha and lacked Shravana. Not every weekday / nakshatra cell has
 been observed; cells outside the sampled days still rest on the classical
 list.
 
+## Kharmas (Malmas)
+
+**Kind:** astronomical + convention. While the sidereal Sun is in Dhanu or
+Meena the response carries `kharmas = {sun_sign, sun_sign_index, start, end,
+partial}`, where `start` / `end` are the two sankrantis bounding the month and
+`partial` is true on a day the Sun enters or leaves the sign between sunrise
+and the next sunrise. Otherwise `kharmas` is null. Example (New Delhi): on
+2026-12-16 the Sun enters Dhanu at 10:25:03, so `partial` is true; the month
+ends at 21:10:26 on 2027-01-14.
+
 ## Bhadra (Vishti)
 
 **Kind:** astronomical span of a lookup-named karana. Every Vishti karana in
-`karana_sequence` is listed under `inauspicious_timings.bhadra` with its true
-start and end. Bhadra's mukha / puccha subdivision and its loka (heaven / earth
+`karana_sequence` is listed under `inauspicious_timings.bhadra`, clipped at the
+next sunrise as on DrikPanchang (the remainder appears on the next day;
+`karana_sequence` keeps the true end). Bhadra's mukha / puccha subdivision and its loka (heaven / earth
 / underworld by Moon sign) are not computed in the daily panchang
 (`festivals.py` uses a proportional puccha split for Holika Dahan only).
 

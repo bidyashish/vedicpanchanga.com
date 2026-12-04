@@ -236,3 +236,6 @@ RASHI_NAMES = [
     "Kumbha",
     "Meena",
 ]
+
+# Kharmas / Malmas: Sun in Dhanu (9) or Meena (12) - no shubha samskaras.
+KHARMAS_SUN_SIGNS = {9, 12}

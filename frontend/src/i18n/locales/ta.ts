@@ -498,6 +498,10 @@ const ta: Record<string, string> = {
   muhurta_varjyam_desc: "சந்திர நட்சத்திரத்தின் விஷ புள்ளி",
   muhurta_ganda_mula: "கண்ட மூலம்",
   muhurta_ganda_mula_desc: "புதிய தொடக்கங்களைத் தவிர்க்கவும்",
+  muhurta_kharmas: "கர்மாஸ் (மலமாதம்)",
+  muhurta_kharmas_sun_in: "சூரியன்",
+  muhurta_kharmas_desc: "திருமணம், கிரகப்பிரவேசம் தவிர்க்கவும்",
+  ad_label: "விளம்பரம்",
   muhurta_moon_in: "சந்திரன்",
 
   tyajyam_title: "தியாஜ்யம் (தவிர்க்க வேண்டிய நேரம்)",

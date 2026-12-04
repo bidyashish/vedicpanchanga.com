@@ -3,7 +3,9 @@
 Anchors are 2026 events cross-checked against DrikPanchang (New Delhi):
 - Guru Asta (Jupiter combust): dates blocked from Jul 12, 2026
 - Chaturmas: Devshayani Ekadashi Jul 24, 2026 to Devuthani Ekadashi Nov 20, 2026
-- Kharmas: Sun in Dhanu from Dec 16, 2026; Sun in Meena Mar 15 - Apr 13, 2026
+- Kharmas: Sun in Dhanu from Dec 16, 2026; Sun in Meena Mar 15 - Apr 13, 2026.
+  The sankranti days themselves are blocked ("Day partially overlaps with
+  Prohibited Solar month"): Dec 16, 2026, Jan 14, 2027 and Mar 15, 2027
 - Adhika Jyeshtha: May 17 - Jun 14, 2026
 - Shukra Asta around the Jan 6, 2026 superior conjunction: marriage dates
   resume Feb 5, 2026
@@ -63,6 +65,37 @@ def test_kharmas_vetoes_late_december():
     kharmas = _day_result(res, "2026-12-20")
     assert kharmas["vetoed"]
     assert any("Kharmas" in c for c in kharmas["cautions"])
+
+
+def test_kharmas_vetoes_the_sankranti_days():
+    """The Sun enters Dhanu at 10:25 on Dec 16, 2026 (after sunrise) and
+    leaves it at 21:10 on Jan 14, 2027: both days overlap Kharmas."""
+    res = find_muhurtas("marriage", "2026-12-15", "2026-12-16", **DELHI)
+    assert not _day_result(res, "2026-12-15")["vetoed"]
+    entry = _day_result(res, "2026-12-16")
+    assert entry["vetoed"]
+    assert any("partially overlaps" in c for c in entry["cautions"])
+
+    res = find_muhurtas("marriage", "2027-01-14", "2027-01-15", **DELHI)
+    assert _day_result(res, "2027-01-14")["vetoed"]
+    assert not _day_result(res, "2027-01-15")["vetoed"]
+
+    res = find_muhurtas("marriage", "2027-03-14", "2027-03-15", **DELHI)
+    assert not _day_result(res, "2027-03-14")["vetoed"]
+    assert _day_result(res, "2027-03-15")["vetoed"]
+
+
+def test_panchang_kharmas_field():
+    from advanced_panchang import compute_detailed_panchang
+
+    assert compute_detailed_panchang("2026-12-15", **DELHI)["kharmas"] is None
+    k = compute_detailed_panchang("2026-12-16", **DELHI)["kharmas"]
+    assert (k["sun_sign"], k["partial"]) == ("Dhanu", True)
+    assert k["start"].startswith("2026-12-16T10:25")
+    assert k["end"].startswith("2027-01-14T21:10")
+    assert (
+        compute_detailed_panchang("2026-12-25", **DELHI)["kharmas"]["partial"] is False
+    )
 
 
 def test_adhika_jyeshtha_2026():

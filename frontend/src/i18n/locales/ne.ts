@@ -497,6 +497,10 @@ const ne: Record<string, string> = {
   muhurta_varjyam_desc: "चन्द्र नक्षत्रको विष-बिन्दु",
   muhurta_ganda_mula: "गण्ड मूल",
   muhurta_ganda_mula_desc: "नयाँ आरम्भ त्याग्नुहोस्",
+  muhurta_kharmas: "खरमास (मलमास)",
+  muhurta_kharmas_sun_in: "सूर्य",
+  muhurta_kharmas_desc: "विवाह र गृह प्रवेश वर्जित",
+  ad_label: "विज्ञापन",
   muhurta_moon_in: "चन्द्र",
 
   tyajyam_title: "त्याज्यम् (वर्जनीय काल)",

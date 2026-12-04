@@ -11,6 +11,8 @@ import { BalamSegments } from "@/components/panchang/BalamSegments";
 import { GowriPanchangam } from "@/components/panchang/GowriPanchangam";
 import { HoraPanchangam } from "@/components/panchang/HoraPanchangam";
 import { CalendarsSection } from "@/components/panchang/CalendarsSection";
+import { AdSlot } from "@/components/common/AdSlot";
+import { AD_SLOT_IN_CONTENT } from "@/lib/adsense";
 import { InauspiciousTimings } from "@/components/panchang/InauspiciousTimings";
 import { KeyValueGrid } from "@/components/panchang/KeyValueGrid";
 import { NallaNeram } from "@/components/panchang/NallaNeram";
@@ -486,6 +488,8 @@ export function PanchangPage({ defaultLocation }: { defaultLocation: LocationCho
             <AuspiciousTimings data={data} tz={tz} refDate={refDate} />
 
             <InauspiciousTimings data={data} tz={tz} refDate={refDate} />
+
+            <AdSlot slot={AD_SLOT_IN_CONTENT} testId="ad-in-content" />
 
             <Section title={t("section_rashi_nakshatra")} testId="section-rashi-nak">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">

@@ -4,7 +4,7 @@ import type { PanchangData } from "@/types/api";
 import { Section } from "./Section";
 import { TimeBand } from "./TimeBand";
 
-/** Inauspicious windows of the day: Rahu kalam through Ganda Mula. */
+/** Inauspicious windows of the day: Rahu kalam through Kharmas. */
 export function InauspiciousTimings({
   data,
   tz,
@@ -92,6 +92,17 @@ export function InauspiciousTimings({
             }}
             color="var(--danger)"
             desc={`${t("muhurta_moon_in")} ${a.nakshatra(data.yogas_extra.ganda_mula.nakshatra)} · ${t("muhurta_ganda_mula_desc")}`}
+            tz={tz}
+            refDate={refDate}
+          />
+        )}
+        {data.kharmas && (
+          <TimeBand
+            testId="band-kharmas"
+            title={t("muhurta_kharmas")}
+            window={data.kharmas}
+            color="var(--danger)"
+            desc={`${t("muhurta_kharmas_sun_in")} ${a.sign(data.kharmas.sun_sign)} · ${t("muhurta_kharmas_desc")}`}
             tz={tz}
             refDate={refDate}
           />

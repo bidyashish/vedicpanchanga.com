@@ -94,8 +94,7 @@ _TARA_BALA_PAD_DAYS = 3.0
 # correspond to a tighter orb than the classical 10 deg used for display
 # in the Dosha Tyajyam panel.
 _MUHURTA_SHUKRA_ORB_DIRECT = 6.0
-# Kharmas / Malmas: Sun in Dhanu (9) or Meena (12) - no shubha samskaras.
-_KHARMAS_SUN_SIGNS = {9, 12}
+# Kharmas / Malmas comes from the panchang's `kharmas` field.
 
 _SYNODIC_MONTH = 29.530589  # days
 _MEAN_ELONGATION_RATE = 360.0 / _SYNODIC_MONTH  # Moon-Sun, degrees/day
@@ -241,10 +240,17 @@ def _veto_reasons(panch: Dict[str, Any], purpose_cfg: Dict[str, Any]) -> List[st
         for label in _combust_labels(round(jd)):
             reasons.append(f"{label} - event prohibited")
     if "kharmas" in vetoes:
-        sun_sign = panch["rashi_nakshatra"]["sunsign"]["index"]
-        if sun_sign in _KHARMAS_SUN_SIGNS:
+        # Sankranti days count too: a day the Sun enters or leaves Dhanu /
+        # Meena after sunrise still overlaps the prohibited month.
+        kharmas = panch.get("kharmas")
+        if kharmas and kharmas["partial"]:
             reasons.append(
-                f"Kharmas (Sun in {RASHI_NAMES[sun_sign - 1]}) - prohibited solar month"
+                f"Kharmas (Sun in {kharmas['sun_sign']}) - day partially overlaps"
+                " the prohibited solar month"
+            )
+        elif kharmas:
+            reasons.append(
+                f"Kharmas (Sun in {kharmas['sun_sign']}) - prohibited solar month"
             )
     if "chaturmas" in vetoes:
         # Chaturmas never straddles a Gregorian year boundary (Jul-Nov).

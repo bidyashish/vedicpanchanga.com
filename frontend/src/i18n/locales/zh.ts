@@ -498,6 +498,10 @@ const zh: Record<string, string> = {
   muhurta_varjyam_desc: "月之星宿毒点",
   muhurta_ganda_mula: "甘达穆拉星宿",
   muhurta_ganda_mula_desc: "避免新启",
+  muhurta_kharmas: "卡尔马斯月（禁忌月）",
+  muhurta_kharmas_sun_in: "太阳位于",
+  muhurta_kharmas_desc: "不宜婚嫁与乔迁",
+  ad_label: "广告",
   muhurta_moon_in: "月在",
 
   tyajyam_title: "避忌时段",

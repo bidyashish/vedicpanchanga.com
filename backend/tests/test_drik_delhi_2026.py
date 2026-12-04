@@ -4,7 +4,8 @@ The fixture holds 23 day-panchang pages (at least one per month) read from
 drikpanchang.com for New Delhi (geoname 1261481). It pins the fields that
 used to be approximations: the lunar month, the three samvat years, Vedic
 ritu, Rahu / Chandra Vasa, moonrise / moonset, the Sandhya and Godhuli
-windows, and the Ganda Mula / Ravi Yoga windows.
+windows, the Ganda Mula / Ravi Yoga windows, and Bhadra (clipped at the
+next sunrise).
 
 DrikPanchang publishes whole minutes and its sunrise runs a few tens of
 seconds later than ours, so times are compared to within one minute.
@@ -115,6 +116,18 @@ def test_ravi_yoga(case):
     _assert_nakshatra_window(
         ours, drik["ravi_yoga"], w.get("start"), w.get("end"), "ravi yoga"
     )
+
+
+def test_bhadra(case):
+    drik, ours = case
+    bhadra = ours["inauspicious_timings"]["bhadra"]
+    if drik["bhadra"] is None:
+        assert bhadra == []
+        return
+    assert len(bhadra) == 1
+    # Karana boundaries carry the same ~70 s offset as nakshatra ones.
+    _assert_clock(bhadra[0]["start"], drik["bhadra"][0], "bhadra start", tolerance=2)
+    _assert_clock(bhadra[0]["end"], drik["bhadra"][1], "bhadra end", tolerance=2)
 
 
 def test_adhika_month_is_flagged():

@@ -498,6 +498,10 @@ const ar: Record<string, string> = {
   muhurta_varjyam_desc: "نقطة سامة في ناكشاترا القمر",
   muhurta_ganda_mula: "غاندا مولا",
   muhurta_ganda_mula_desc: "تجنّب البدايات الجديدة",
+  muhurta_kharmas: "خرماس (ملماس)",
+  muhurta_kharmas_sun_in: "الشمس في",
+  muhurta_kharmas_desc: "لا أعراس ولا دخول بيت جديد",
+  ad_label: "إعلان",
   muhurta_moon_in: "القمر في",
 
   tyajyam_title: "تياجيام (فترات التجنب)",

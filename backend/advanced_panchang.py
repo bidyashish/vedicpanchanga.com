@@ -47,6 +47,7 @@ from panchang_constants import (
     DUR_MUHURTA_NIGHT,
     GOOD_CHANDRA_HOUSES,
     GOOD_TARA_POSITIONS,
+    KHARMAS_SUN_SIGNS,
     NIRAYANA_MONTHS,
     RAHU_VASA,
     RASHI_NAMES,
@@ -332,6 +333,30 @@ def _nirayana_solar_date(sun_sid: float, jd: float):
 
 
 # ---- Ritu / Ayana ----
+
+
+def _kharmas(sunrise_jd: float, end_of_day_jd: float, tz) -> Optional[Dict[str, Any]]:
+    """Kharmas (Sun in Dhanu or Meena) touching this panchang day, else None.
+
+    `start` / `end` are the two sankrantis bounding the month. `partial` is
+    True on the day the Sun enters or leaves the sign between sunrise and the
+    next sunrise - muhurta treats such a day as prohibited too.
+    """
+    signs = [int(_sun_moon_sid(jd)[0] // 30) + 1 for jd in (sunrise_jd, end_of_day_jd)]
+    in_kharmas = [sign in KHARMAS_SUN_SIGNS for sign in signs]
+    if not any(in_kharmas):
+        return None
+    sign, at_jd = (signs[0], sunrise_jd) if in_kharmas[0] else (signs[1], end_of_day_jd)
+    # A sign lasts 29-32 days, so the ingress lies inside the 32 days before.
+    start_jd = _find_angle_time(at_jd - 32, (sign - 1) * 30.0, "sun", max_days=32)
+    end_jd = _find_angle_time(at_jd, (sign % 12) * 30.0, "sun", max_days=32)
+    return {
+        "sun_sign": RASHI_NAMES[sign - 1],
+        "sun_sign_index": sign,
+        "start": _iso(start_jd, tz),
+        "end": _iso(end_jd, tz),
+        "partial": not all(in_kharmas),
+    }
 
 
 def _ritu_ayana(sun_sid: float, sun_trop: float, amanta_month: int):
@@ -1165,18 +1190,22 @@ def _compute_detailed_panchang_locked(
         sunrise_jd, next_sunrise_jd, _iso, tz
     )
 
-    # Bhadra (any Vishti karana period in window) - compute start/end
+    # Bhadra (any Vishti karana period in window), clipped to the panchang
+    # day: a Bhadra still running at the next sunrise belongs to that day's
+    # list too. karana_sequence keeps the true end.
     bhadra = []
     prev_end_jd = ref_jd
     for k in karanas:
-        if karana_name(k["half_index"]) == "Vishti":
+        if karana_name(k["half_index"]) == "Vishti" and prev_end_jd < end_of_day_jd:
             bhadra.append(
                 {
                     "start": _iso(prev_end_jd, tz),
-                    "end": _iso(k["ends_at_jd"], tz),
+                    "end": _iso(min(k["ends_at_jd"], end_of_day_jd), tz),
                 }
             )
         prev_end_jd = k["ends_at_jd"]
+
+    kharmas = _kharmas(ref_jd, end_of_day_jd, tz)
 
     # Samvat / calendars
     civil = _national_civil_date(greg_date)
@@ -1411,6 +1440,7 @@ def _compute_detailed_panchang_locked(
             "ganda_mula": extras["ganda_mula"],
             "ravi_yoga": extras["ravi_yoga"],
         },
+        "kharmas": kharmas,
         "gowri_panchang": gowri,
         "hora": hora,
         "tyajyam": tyajyam,

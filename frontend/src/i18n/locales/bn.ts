@@ -497,6 +497,10 @@ const bn: Record<string, string> = {
   muhurta_varjyam_desc: "চন্দ্র-নক্ষত্রের বিষ-বিন্দু",
   muhurta_ganda_mula: "গণ্ড মূল",
   muhurta_ganda_mula_desc: "নতুন আরম্ভ এড়িয়ে চলুন",
+  muhurta_kharmas: "খরমাস (মলমাস)",
+  muhurta_kharmas_sun_in: "সূর্য",
+  muhurta_kharmas_desc: "বিবাহ ও গৃহপ্রবেশ বর্জনীয়",
+  ad_label: "বিজ্ঞাপন",
   muhurta_moon_in: "চন্দ্র",
 
   tyajyam_title: "ত্যাজ্যম (বর্জনীয় সময়)",
