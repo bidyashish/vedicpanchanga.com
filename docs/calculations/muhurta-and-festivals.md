@@ -89,6 +89,34 @@ rejects a 16-minute span of Rohini before Atiganda.
 Tests: `tests/test_marriage_drik.py` (fixture
 `tests/fixtures/drikpanchang_marriage_delhi_2026_2027.json`).
 
+### Strict window for Griha Pravesh
+
+Griha Pravesh uses the same function with different rules, fitted to
+DrikPanchang's Griha Pravesh list (New Delhi 2026-2027: all 730 days agree,
+every published start / end time within 3 minutes). **Kind:** convention
+fitted to an external source.
+
+1. The day is blocked outright (see Vetoes) when the amanta lunar month at
+   sunrise is not Magha, Phalguna, Vaishakha, Jyeshtha, Kartika or
+   Margashirsha, on a Sunday or Tuesday, in an Adhika month, or while Jupiter
+   or Venus is combust.
+2. Keep the eight house-entry stars: Rohini, Mrigashira, Uttara Phalguni,
+   Chitra, Anuradha, Uttara Ashadha, Uttara Bhadrapada, Revati.
+3. Keep only the part inside an accepted tithi: Shukla 2, 3, 5, 7, 10, 11, 13
+   and Krishna 1, 2, 3, 5, 7, 10, 11. Shukla Pratipada, both Dwadashis and
+   Krishna Trayodashi are rejected. Only the first two tithis of the panchang
+   day count (empirical, like the nakshatra depth).
+4. The first span that is left is the window. Yogas and karanas (Bhadra
+   included) do not cut it.
+
+Drik does not apply Kharmas or Chaturmas to house entry: it lists days while
+the Sun is in Dhanu or Meena (18 Dec 2026, 15 Mar - 1 Apr 2027) and in Kartika
+before Devutthana Ekadashi (11 Nov 2026). We follow it, and days inside
+Kharmas carry a caution so a reader who avoids that month can skip them.
+
+Tests: `tests/test_griha_pravesh_drik.py` (fixture
+`tests/fixtures/drikpanchang_griha_pravesh_delhi_2026_2027.json`).
+
 ### Vetoes
 
 A veto forces the score to 0 and sets `vetoed: true`. Which vetoes apply is
@@ -100,6 +128,8 @@ part of each purpose definition.
 | `chaturmas` | from the start of the Devshayani Ekadashi tithi (Ashadha Shukla 11) to the start of the Devutthana Ekadashi tithi (Kartika Shukla 11), found by `_chaturmas_span`; a day (sunrise to next sunrise) that overlaps the period at all is blocked | astronomical + convention |
 | `kharmas` | Sun in sidereal Dhanu or Meena at any time between sunrise and the next sunrise, so the two sankranti days are blocked too (the panchang's `kharmas` field) | astronomical + convention |
 | `adhika` | sunrise or the next sunrise lies in an intercalary lunar month (`_is_adhika_at`: no sankranti between the bounding new moons), so the days the month begins and ends in are blocked too | astronomical + convention |
+| `lunar_month` | the amanta lunar month at sunrise is not in the purpose's `good_lunar_months` (Griha Pravesh only) | convention |
+| `weekday` | the weekday is in the purpose's `avoid_weekdays` (Griha Pravesh only; elsewhere those weekdays only lower the score) | convention |
 
 Note on the Venus orb: the 6.3 degree direct orb is deliberately tighter than
 the classical 10 degrees (which the Dosha Tyajyam panel in `tyajyam.py` uses);
@@ -115,7 +145,8 @@ good / bad nakshatras, good / bad weekdays and its veto list. Rikta tithis
 (4, 9, 14 of both pakshas) and Amavasya are bad for every purpose except
 marriage (see the strict window above). The other tables
 follow the Muhurta Chintamani lists as published by mainstream panchangas; they
-are not pinned to one external source cell by cell; only marriage is.
+are not pinned to one external source cell by cell; only marriage and
+griha_pravesh are.
 
 Out of scope (not computed): lagna shuddhi (choosing the rising sign and
 navamsa for the event), Panchaka, Vedha / Latta / Ekargala and the other
@@ -124,7 +155,8 @@ exceptions. The finder is a first filter on panchang shuddhi, not a complete
 muhurta.
 
 Tests: `tests/test_muhurta.py`, `tests/test_muhurta_vetoes.py`,
-`tests/test_muhurta_api.py`, `tests/test_marriage_drik.py`.
+`tests/test_muhurta_api.py`, `tests/test_marriage_drik.py`,
+`tests/test_griha_pravesh_drik.py`.
 
 ### Worked example
 

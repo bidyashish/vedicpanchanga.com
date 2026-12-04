@@ -86,7 +86,9 @@ _MIN_WINDOW_MINUTES = 30
 
 # ---- Veto rules (hard blackouts, applied before scoring) ----
 # Purposes opt in via a "vetoes" set with any of: "combust", "chaturmas",
-# "kharmas", "adhika". A triggered veto forces the day's score to 0. These
+# "kharmas", "adhika", "lunar_month" (needs `good_lunar_months`) and
+# "weekday" (turns `avoid_weekdays` into a blackout). A triggered veto
+# forces the day's score to 0. These
 # are the blackout rules mainstream panchangas (DrikPanchang et al.) apply
 # before any day-quality scoring.
 
@@ -248,6 +250,13 @@ def _veto_reasons(panch: Dict[str, Any], purpose_cfg: Dict[str, Any]) -> List[st
     reasons: List[str] = []
     if not vetoes:
         return reasons
+    if "weekday" in vetoes and panch["vara"]["index"] in purpose_cfg["avoid_weekdays"]:
+        reasons.append(f"{panch['vara']['sanskrit']} is a prohibited weekday")
+    if "lunar_month" in vetoes:
+        # Amanta month at sunrise, the same reading DrikPanchang uses.
+        month = panch["lunar_month"]["chandramasa_amanta"]
+        if month not in purpose_cfg["good_lunar_months"]:
+            reasons.append(f"Lunar month {month} is not auspicious for this event")
     jd = _sunrise_jd(panch)
     if jd is None:
         return reasons
@@ -296,10 +305,13 @@ def _veto_reasons(panch: Dict[str, Any], purpose_cfg: Dict[str, Any]) -> List[st
     return reasons
 
 
-# ---- Strict window rule (Vivaha) ----
-# Fitted to DrikPanchang's Vivaha list for New Delhi 2026-2027: all 155
-# published days and their start / end times are reproduced (see
-# tests/test_marriage_drik.py). Tithi and weekday do not gate a day there.
+# ---- Strict window rule (Vivaha, Griha Pravesh) ----
+# Fitted to DrikPanchang's lists for New Delhi 2026-2027.
+# Vivaha: all 155 published days and their start / end times are reproduced
+# (tests/test_marriage_drik.py); tithi and weekday do not gate a day there.
+# Griha Pravesh: all 82 published days and times are reproduced
+# (tests/test_griha_pravesh_drik.py); the window is the auspicious nakshatra
+# overlapped with an auspicious tithi, with no yoga / karana cuts.
 
 # Nine inauspicious nitya yogas, prohibited for their whole span.
 _VIVAHA_BAD_YOGAS = {
@@ -320,10 +332,22 @@ assert _VIVAHA_BAD_YOGAS <= set(YOGAS)
 _VIVAHA_BAD_KARANAS = {"Vishti", "Shakuni", "Chatushpada", "Naga", "Kimstughna"}
 # Gandanta quarters: first pada of Magha and Mula, last pada of Revati.
 _VIVAHA_EXCLUDED_PADAS = {"Magha": 1, "Mula": 1, "Revati": 4}
-# Drik only looks at the first two nakshatras and the first two yogas of
-# the panchang day: a third nakshatra never opens a window (19 Apr 2026) and
-# a third yoga never closes one (24 Feb 2026, 22 Feb 2027). Empirical.
+# Drik only looks at the first two nakshatras, yogas and tithis of the
+# panchang day: a third nakshatra never opens a window (19 Apr 2026), a
+# third yoga never closes one (24 Feb 2026, 22 Feb 2027) and a third tithi
+# never extends one (Griha Pravesh, 15 Nov 2027). Empirical.
 _WINDOW_SEQ_DEPTH = 2
+# Griha Pravesh months (amanta) and tithis on DrikPanchang. Shukla Pratipada,
+# both Dwadashis and Krishna Trayodashi are rejected there.
+_GRIHA_PRAVESH_MONTHS = {
+    "Magha",
+    "Phalguna",
+    "Vaishakha",
+    "Jyeshtha",
+    "Kartika",
+    "Margashirsha",
+}
+_GRIHA_PRAVESH_TITHIS = {2, 3, 5, 7, 10, 11, 13} | {16, 17, 18, 20, 22, 25, 26}
 # A day with no surviving window is capped below any listing threshold.
 _NO_WINDOW_SCORE_CAP = 40
 
@@ -346,6 +370,11 @@ def _cut_spans(pieces: List[_Span], spans: List[_Span]) -> List[_Span]:
     return pieces
 
 
+def _complement(spans: List[_Span], start: dt_cls, end: dt_cls) -> List[_Span]:
+    """The parts of [start, end] that no interval in `spans` covers."""
+    return _cut_spans([(start, end)], spans)
+
+
 def _entry_span(entry: Dict[str, Any]) -> _Span:
     return dt_cls.fromisoformat(entry["starts_at"]), dt_cls.fromisoformat(
         entry["ends_at"]
@@ -357,7 +386,8 @@ def _strict_window(
 ) -> Tuple[Optional[_Span], Optional[str]]:
     """First span of the panchang day (sunrise to next sunrise) inside an
     auspicious nakshatra and clear of the purpose's excluded padas,
-    prohibited yogas and prohibited karanas.
+    prohibited yogas and prohibited karanas; when the rules name `tithis`,
+    also inside one of those tithis.
 
     Returns (window, None), or (None, reason) when nothing survives.
     """
@@ -378,7 +408,7 @@ def _strict_window(
             continue
         start, end = _entry_span(nak)
         pada = (end - start) / 4
-        excluded = rules["excluded_padas"].get(nak["name"])
+        excluded = rules.get("excluded_padas", {}).get(nak["name"])
         if excluded == 1:
             start += pada
         elif excluded == 4:
@@ -398,7 +428,7 @@ def _strict_window(
         [
             _entry_span(y)
             for y in in_day("yoga_sequence")[:_WINDOW_SEQ_DEPTH]
-            if y["name"] in rules["bad_yogas"]
+            if y["name"] in rules.get("bad_yogas", ())
         ],
     )
     if not pieces:
@@ -408,11 +438,26 @@ def _strict_window(
         [
             _entry_span(k)
             for k in in_day("karana_sequence")
-            if k["name"] in rules["bad_karanas"]
+            if k["name"] in rules.get("bad_karanas", ())
         ],
     )
     if not pieces:
         return None, "Bhadra or a fixed karana covers the auspicious nakshatra"
+    if "tithis" in rules:
+        pieces = _cut_spans(
+            pieces,
+            _complement(
+                [
+                    _entry_span(t)
+                    for t in in_day("tithi_sequence")[:_WINDOW_SEQ_DEPTH]
+                    if t["index"] in rules["tithis"]
+                ],
+                day_start,
+                day_end,
+            ),
+        )
+        if not pieces:
+            return None, "A prohibited tithi covers the auspicious nakshatra"
     return pieces[0], None
 
 
@@ -483,27 +528,29 @@ PURPOSES: Dict[str, Dict[str, Any]] = {
     },
     "griha_pravesh": {
         "label": "Griha Pravesha (Housewarming)",
-        "good_tithis": _both_pakshas(2, 3, 5, 7, 10, 11, 12, 13),
-        # Sthira (fixed) stars for permanence + the standard mridu/kshipra picks.
-        # Purva Bhadrapada is an Ugra star - NOT good for house entry.
+        "good_tithis": _GRIHA_PRAVESH_TITHIS,
+        # The eight house-entry stars DrikPanchang accepts: the fixed
+        # (sthira) and gentle (mridu) ones.
         "good_nakshatras": _naks(
             "Rohini",
             "Mrigashira",
-            "Pushya",
             "Uttara Phalguni",
-            "Hasta",
             "Chitra",
             "Anuradha",
             "Uttara Ashadha",
-            "Shravana",
-            "Shatabhisha",
             "Uttara Bhadrapada",
             "Revati",
         ),
         "good_weekdays": {MON, WED, THU, FRI},
         "avoid_weekdays": {TUE, SUN},
         "bad_tithis": RIKTA_TITHIS | {PURNIMA, AMAVASYA},
-        "vetoes": {"combust", "chaturmas", "kharmas", "adhika"},
+        "good_lunar_months": _GRIHA_PRAVESH_MONTHS,
+        # DrikPanchang gates house entry by lunar month, not by Kharmas or
+        # Chaturmas: it lists days in Dhanu / Meena solar months and in
+        # Kartika before Devuthani Ekadashi. Kharmas stays a caution.
+        "vetoes": {"combust", "adhika", "lunar_month", "weekday"},
+        "cautions": {"kharmas"},
+        "window_rules": {"tithis": _GRIHA_PRAVESH_TITHIS},
     },
     "bhoomi_pujan": {
         "label": "Bhoomi Pujan (Foundation / Griharambha)",
@@ -931,9 +978,16 @@ def score_day(
         score += _W_GOOD_VARA
         reasons.append(f"{vara_name} (weekday) favourable")
 
+    kharmas = panch.get("kharmas")
+    if kharmas and "kharmas" in purpose_cfg.get("cautions", set()):
+        reasons_bad.append(
+            f"Kharmas (Sun in {kharmas['sun_sign']}) - some traditions avoid it"
+        )
+
     # Bhadra (Vishti karana): trim the window around Vishti spans when
-    # possible; penalize the day when no usable portion remains.
-    if win_start and win_end:
+    # possible; penalize the day when no usable portion remains. A strict
+    # window already carries the purpose's own karana rule.
+    if win_start and win_end and not purpose_cfg.get("window_rules"):
         bhadra = _bhadra_spans(panch)
         if bhadra:
             ws = dt_cls.fromisoformat(win_start)
