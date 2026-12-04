@@ -49,6 +49,21 @@ LOCAL=$(git rev-parse HEAD)
 REMOTE=$(git rev-parse origin/main)
 
 if [ "$LOCAL" = "$REMOTE" ]; then
+    # The home page carries today's panchang, written into the HTML at build
+    # time (frontend/scripts/prerender.mjs). Rebuild the frontend when that
+    # snapshot is from an earlier day (India time); nothing else changes.
+    TODAY=$(TZ=Asia/Kolkata date +%F)
+    SNAPSHOT=$(cat "$APP_DIR/frontend/dist/prerender-date.txt" 2>/dev/null || true)
+    if [ "$SNAPSHOT" != "$TODAY" ]; then
+        log "Home page panchang is from '${SNAPSHOT:-none}', rebuilding frontend for $TODAY"
+        cd "$APP_DIR/frontend"
+        if npm run build >> "$LOG_FILE" 2>&1; then
+            log "Frontend rebuilt"
+        else
+            log "ERROR: Frontend rebuild failed"; exit 1
+        fi
+        exit 0
+    fi
     log "No updates available, exiting"
     exit 0
 fi

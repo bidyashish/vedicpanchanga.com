@@ -2,11 +2,12 @@
 // Renders the app shell + page for one route to static HTML so crawlers that
 // do not run JavaScript still get real content and the right <head>.
 import { prerender } from "react-dom/static";
-import App, { SEO_BY_VIEW, VIEW_PATH } from "@/App";
+import App, { DEFAULT_LOCATION, SEO_BY_VIEW, VIEW_PATH } from "@/App";
 import { AuthProvider } from "@/auth";
 import { I18nProvider } from "@/i18n";
+import { PANCHANG_SNAPSHOT_ID, setPanchangSnapshot } from "@/lib/prerenderData";
 
-export { SEO_BY_VIEW, VIEW_PATH };
+export { DEFAULT_LOCATION, PANCHANG_SNAPSHOT_ID, SEO_BY_VIEW, setPanchangSnapshot, VIEW_PATH };
 
 export async function renderApp(): Promise<string> {
   const { prelude } = await prerender(

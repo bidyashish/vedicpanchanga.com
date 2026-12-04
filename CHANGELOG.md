@@ -9,6 +9,7 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- **Today's panchang in the home page HTML.** The build asks the backend for today's panchang for the default city (Ujjain) and writes the whole page into `index.html` under a proper `<h1>` (about 2,700 words instead of an empty shell), so search engines see real content. The same data is embedded in the page, so the panchang appears at once instead of after the first request. The 6-hourly update job rebuilds the page when the date changes.
 - **Per-route static HTML for search engines.** `npm run build` now prerenders every public route to `dist/<route>.html` with its own title, description, canonical URL, social tags and page content (the `/learn/*` articles in full). Before, every URL returned the same empty shell carrying the home page's title and canonical link. Needs the one-line nginx change in `infra/setup-vps.sh` (`try_files $uri $uri.html $uri/ /index.html`).
 - **Kharmas on the daily panchang.** While the Sun is in Dhanu or Meena the Inauspicious section shows a Kharmas (Malmas) band with the two sankranti times; the API returns it as `kharmas`.
 - **Two fixed ad positions** (`AdSlot`): mid-page on the panchang and above the footer, each active only when `VITE_ADSENSE_SLOT_IN_CONTENT` / `VITE_ADSENSE_SLOT_FOOTER` is set. Never shown to Premium users.

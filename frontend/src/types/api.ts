@@ -401,7 +401,7 @@ export interface NallaNeramWindow {
 
 export interface PanchangData {
   date: string;
-  location: { timezone: string };
+  location: { latitude: number; longitude: number; timezone: string };
   sun_moon: {
     sunrise: string;
     sunset: string;

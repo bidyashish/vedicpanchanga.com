@@ -257,7 +257,7 @@ export const SEO_BY_VIEW: Record<
   },
 };
 
-const DEFAULT_LOCATION: LocationChoice = {
+export const DEFAULT_LOCATION: LocationChoice = {
   place_name: "Ujjain, Madhya Pradesh, India",
   latitude: 23.1765,
   longitude: 75.7885,

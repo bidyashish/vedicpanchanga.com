@@ -7,6 +7,13 @@
 // (infra/setup-vps.sh). Flat files, not <route>/index.html: a directory would
 // make nginx 301 `/kundali` to `/kundali/`, away from the canonical URL.
 // Unknown paths fall back to dist/index.html (the panchang page) as before.
+//
+// Home page: when the backend answers at PRERENDER_BACKEND_URL (default
+// http://127.0.0.1:8001, i.e. the running service on the server), today's
+// panchang for the default city is rendered into index.html and embedded as a
+// JSON data block (see src/lib/prerenderData.ts). dist/prerender-date.txt
+// records that date; infra/auto-update-cron.sh rebuilds when it goes stale.
+// Without a backend the home page is prerendered as an empty shell.
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -30,9 +37,43 @@ await build({
   logLevel: "warn",
   build: { ssr: "src/entry-prerender.tsx", outDir: ssrOut, emptyOutDir: true },
 });
-const { renderApp, SEO_BY_VIEW, VIEW_PATH } = await import(
-  pathToFileURL(path.join(ssrOut, "entry-prerender.js")).href
-);
+const {
+  renderApp,
+  DEFAULT_LOCATION,
+  PANCHANG_SNAPSHOT_ID,
+  SEO_BY_VIEW,
+  setPanchangSnapshot,
+  VIEW_PATH,
+} = await import(pathToFileURL(path.join(ssrOut, "entry-prerender.js")).href);
+
+/** Today's panchang for the default city, or null when no backend answers. */
+async function fetchPanchangSnapshot() {
+  const base = process.env.PRERENDER_BACKEND_URL ?? "http://127.0.0.1:8001";
+  const timezone = DEFAULT_LOCATION.timezone;
+  // en-CA formats as YYYY-MM-DD; "today" is the default city's date.
+  const date = new Intl.DateTimeFormat("en-CA", { timeZone: timezone }).format(new Date());
+  const qs = new URLSearchParams({
+    latitude: String(DEFAULT_LOCATION.latitude),
+    longitude: String(DEFAULT_LOCATION.longitude),
+    date,
+    detailed: "true",
+    timezone,
+  });
+  try {
+    const res = await fetch(`${base}/api/get-panchang?${qs}`, {
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  } catch (e) {
+    console.warn(
+      `prerender: no panchang snapshot (${base}: ${e.message}); home page stays a shell`,
+    );
+    return null;
+  }
+}
+const snapshot = await fetchPanchangSnapshot();
+setPanchangSnapshot(snapshot);
 
 const esc = (s) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -72,11 +113,23 @@ for (const [view, routePath] of Object.entries(VIEW_PATH)) {
     location.pathname = routePath;
     const body = await renderApp();
     html = html.replace(ROOT, () => `<div id="root">${body}</div>`);
+    if (routePath === "/" && snapshot) {
+      // "<" is escaped so the JSON can never close the script element.
+      const json = JSON.stringify(snapshot).replace(/</g, "\\u003c");
+      html = html.replace(
+        "</body>",
+        () =>
+          `<script type="application/json" id="${PANCHANG_SNAPSHOT_ID}">${json}</script></body>`,
+      );
+    }
   }
   const file = path.join(dist, routePath === "/" ? "index.html" : `${routePath}.html`);
   await mkdir(path.dirname(file), { recursive: true });
   await writeFile(file, html);
   count += 1;
 }
+if (snapshot) await writeFile(path.join(dist, "prerender-date.txt"), `${snapshot.date}\n`);
 await rm(ssrOut, { recursive: true, force: true });
-console.log(`prerendered ${count} routes`);
+console.log(
+  `prerendered ${count} routes` + (snapshot ? `, home page panchang for ${snapshot.date}` : ""),
+);

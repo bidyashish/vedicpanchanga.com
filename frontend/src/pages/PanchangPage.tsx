@@ -34,6 +34,7 @@ import { SegmentedControl } from "@/components/ui/segmented-control";
 import { Switch } from "@/components/ui/switch";
 import { useAstro } from "@/i18n/astro";
 import { calculateChart, fetchPanchang, reverseGeocode } from "@/lib/api";
+import { panchangSnapshot } from "@/lib/prerenderData";
 import {
   formatTime,
   formatTimeWithDate,
@@ -76,7 +77,19 @@ export function PanchangPage({ defaultLocation }: { defaultLocation: LocationCho
     };
   }, []);
 
-  const [date, setDate] = useState(() => initialParams.date ?? todayISO());
+  // Build-time snapshot for the default city (see lib/prerenderData): used
+  // for the prerendered home page and as the first paint in the browser when
+  // the visit has no date / place of its own. The mount fetch still runs.
+  const seed = useMemo(
+    () =>
+      initialParams.date || initialParams.hasLocation
+        ? null
+        : panchangSnapshot(todayISO(), defaultLocation.latitude, defaultLocation.longitude),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [],
+  );
+
+  const [date, setDate] = useState(() => initialParams.date ?? seed?.date ?? todayISO());
   const [loc, setLoc] = useState<LocationChoice>(() =>
     initialParams.hasLocation
       ? {
@@ -87,7 +100,7 @@ export function PanchangPage({ defaultLocation }: { defaultLocation: LocationCho
         }
       : defaultLocation,
   );
-  const [data, setData] = useState<PanchangData | null>(null);
+  const [data, setData] = useState<PanchangData | null>(seed);
   const [chart, setChart] = useState<ChartData | null>(null);
   const [detailPlanetAbbr, setDetailPlanetAbbr] = useState<string | null>(null);
 
@@ -446,17 +459,17 @@ export function PanchangPage({ defaultLocation }: { defaultLocation: LocationCho
           <>
             <div className="card p-3 sm:p-4 lg:p-5">
               <div className="flex items-baseline justify-between gap-3 flex-wrap">
-                <div>
-                  <p className="eyebrow-accent">{t("panchang_title")}</p>
-                  <h2 className="heading-page mt-0.5" data-testid="panchang-title">
+                <h1>
+                  <span className="eyebrow-accent block">{t("panchang_title")}</span>
+                  <span className="heading-page mt-0.5 block" data-testid="panchang-title">
                     {formatLongDate(data.date)}
                     {liveMode && liveTime && (
                       <span data-testid="panchang-live-time" className="ms-3">
                         · {a.num(liveTime)}
                       </span>
                     )}
-                  </h2>
-                </div>
+                  </span>
+                </h1>
                 <div className="flex items-baseline gap-3 flex-wrap justify-end">
                   <p className="text-mini text-ink-soft text-end">
                     {loc.place_name}
