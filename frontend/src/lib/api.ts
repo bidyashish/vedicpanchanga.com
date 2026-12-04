@@ -67,6 +67,11 @@ export const login = (email: string, password: string) =>
   authed<{ user: AuthUser }>("/auth/login", json({ email, password }));
 export const loginWithGoogle = (credential: string) =>
   authed<{ user: AuthUser }>("/auth/google", json({ credential }));
+export const loginWithApple = (identityToken: string, name?: string) =>
+  authed<{ user: AuthUser }>(
+    "/auth/apple",
+    json({ identity_token: identityToken, name: name || undefined }),
+  );
 export const logout = () => authed<{ user: null }>("/auth/logout", { method: "POST" });
 export const forgotPassword = (email: string) =>
   authed<{ ok: true }>("/auth/forgot-password", json({ email }));

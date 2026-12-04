@@ -70,7 +70,7 @@ struct AccountScreen: View {
             Text(i18n.t("acct_signed_in_as"))
         } footer: {
             let since = VPDate.format(user.createdAt, "d MMM y", .current, i18n.locale)
-            let provider = user.provider == "google" ? i18n.t("acct_provider_google") : user.provider == "email" ? i18n.t("acct_provider_email") : ""
+            let provider = ["google", "apple", "email"].contains(user.provider) ? i18n.t("acct_provider_\(user.provider)") : ""
             Text([provider, i18n.t("acct_member_since", since)].filter { !$0.isEmpty }.joined(separator: " · "))
         }
     }

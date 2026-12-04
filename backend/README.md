@@ -38,6 +38,7 @@ Interactive Swagger UI: <http://localhost:8001/docs>.
 | `.env.local` | `DATABASE_PATH` | SQLite file. Default `backend/data/app.db` (WAL mode, created on first use). |
 | `.env.local` | `PUBLIC_URL` | Origin used in reset emails and Stripe redirects. Default `https://vedicpanchanga.com`. |
 | `.env.local` | `GOOGLE_CLIENT_ID` | OAuth 2.0 Web client id. Unset = no Google button. |
+| `.env.local` | `APPLE_SERVICES_ID` | Sign in with Apple Services ID for the website (domain + Return URL `https://vedicpanchanga.com/account` registered at Apple). Unset = no Apple button on the web. |
 | `.env.local` | `RESEND_API_KEY`, `MAIL_FROM` | Password-reset mail through [Resend](https://resend.com/docs/send-with-python). `MAIL_FROM` must be on a domain verified in Resend. Unset `RESEND_API_KEY` = reset endpoint returns 503 and the UI hides "Forgot password". |
 | `.env.local` | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_MONTHLY`, `STRIPE_PRICE_YEARLY` | Premium subscription. All four needed for the upgrade UI. |
 | `.env.local` | `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` (D1 Edit), `D1_DATABASE_ID` | Cloudflare D1 replica that `python -m accounts.backup sync` pushes to every 15 minutes from `panchanga-backup.timer`. Unset = the job exits without doing anything. |
@@ -99,7 +100,7 @@ and `/api/health` are always open; everything else honours `API_KEYS`.
 | POST | `/api/billing/checkout` | Stripe Checkout URL for `{"plan": "monthly" | "yearly"}` |
 | POST | `/api/billing/portal` | Stripe customer-portal URL (cancel, change card) |
 | POST | `/api/billing/webhook` | Stripe events, signature-verified, idempotent via `billing_events`; exempt from `API_KEYS` |
-| POST | `/api/auth/apple` | iOS app: Sign in with Apple `{"identity_token", "name"}`; `503 apple_disabled` without `APPLE_BUNDLE_ID` |
+| POST | `/api/auth/apple` | Sign in with Apple `{"identity_token", "name"}` from the iOS app (audience `APPLE_BUNDLE_ID`) or the website (audience `APPLE_SERVICES_ID`); `503 apple_disabled` when neither is set |
 | POST | `/api/billing/apple/transaction` | iOS app: StoreKit transaction JWS `{"signed_transaction"}` for the signed-in user; chain-verified to Apple Root CA G3; `409 apple_subscription_in_use` / `already_premium` |
 | POST | `/api/billing/apple/notifications` | App Store Server Notifications V2 `{"signedPayload"}`; same verification, idempotent via `billing_events`; exempt from `API_KEYS` |
 

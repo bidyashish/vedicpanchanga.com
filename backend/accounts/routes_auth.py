@@ -10,7 +10,7 @@ backend never has to know the user's language.
     POST   /auth/signup            email + password + optional name
     POST   /auth/login             email + password
     POST   /auth/google            Google ID token (``credential``)
-    POST   /auth/apple             Sign in with Apple identity token (iOS app)
+    POST   /auth/apple             Sign in with Apple identity token (iOS app, web)
     POST   /auth/logout
     POST   /auth/forgot-password   always 200 to avoid account enumeration
     POST   /auth/reset-password    token + new password
@@ -117,8 +117,10 @@ def auth_config() -> dict[str, Any]:
         "email_password": enabled,
         "password_reset": enabled and mailer.is_configured(),
         "billing": enabled and billing.is_configured(),
-        # iOS app only: Sign in with Apple and App Store subscriptions.
-        "apple": enabled and apple_auth.enabled(),
+        # Sign in with Apple: `apple` for the iOS app (bundle id configured),
+        # `apple_client_id` (the Services ID, public like Google's) for the web.
+        "apple": enabled and apple_auth.bundle_id() is not None,
+        "apple_client_id": apple_auth.services_id() if enabled else None,
         "apple_billing": enabled and apple_billing.is_configured(),
         "plans": billing.public_plans() if enabled else [],
         "free_chart_limit": users.FREE_CHART_LIMIT,
@@ -209,7 +211,7 @@ def auth_google(
     return _signed_in(response, request, user)
 
 
-# ── Apple (iOS app) ──────────────────────────────────────────────────────
+# ── Apple (iOS app + web) ────────────────────────────────────────────────────
 
 
 @router.post("/apple")

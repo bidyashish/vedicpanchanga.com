@@ -1,4 +1,3 @@
-import AuthenticationServices
 import SwiftUI
 
 /// Sign in / sign up sheet: Apple, Google and email + password, whichever the
@@ -7,8 +6,6 @@ struct AuthSheet: View {
     @Environment(I18n.self) private var i18n
     @Environment(AccountStore.self) private var account
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.webAuthenticationSession) private var webSession
-    @Environment(\.colorScheme) private var scheme
 
     /// Why the sheet opened ("auth_reason_save"), shown above the form.
     var reasonKey: String?
@@ -34,7 +31,9 @@ struct AuthSheet: View {
                     .listRowBackground(Color.clear)
                     .listRowInsets(EdgeInsets())
                 }
-                if mode != .forgot { providers }
+                if mode != .forgot && ProviderButtons.available(config) {
+                    Section { ProviderButtons(busy: $busy, errorKey: $errorKey) }
+                }
                 if config?.emailPassword ?? false { emailForm }
                 if let errorKey {
                     Section { Text(i18n.t(errorKey)).foregroundStyle(Color.vpDanger).font(.subheadline) }
@@ -61,37 +60,6 @@ struct AuthSheet: View {
         let site = AppConfig.siteURL.absoluteString
         let text = i18n.t("auth_terms_notice", "[\(i18n.t("footer_terms"))](\(site)/terms)", "[\(i18n.t("footer_privacy"))](\(site)/privacy)")
         return (try? AttributedString(markdown: text)) ?? AttributedString(text)
-    }
-
-    @ViewBuilder
-    private var providers: some View {
-        let apple = config?.apple ?? false
-        let google = config?.googleClientId != nil && GoogleSignIn.available
-        if apple || google {
-            Section {
-                if apple {
-                    SignInWithAppleButton(.continue) { request in
-                        request.requestedScopes = [.fullName, .email]
-                    } onCompletion: { result in
-                        handleApple(result)
-                    }
-                    .signInWithAppleButtonStyle(scheme == .dark ? .white : .black)
-                    .frame(height: 48)
-                    .listRowInsets(EdgeInsets())
-                }
-                if google {
-                    Button {
-                        run(fallback: "auth_error_google") {
-                            let token = try await GoogleSignIn.idToken(using: webSession)
-                            try await account.loginGoogle(idToken: token)
-                        }
-                    } label: {
-                        Label(i18n.t("app_google"), systemImage: "g.circle.fill")
-                            .fontWeight(.medium).frame(maxWidth: .infinity, minHeight: 32)
-                    }
-                }
-            }
-        }
     }
 
     @ViewBuilder
@@ -145,21 +113,6 @@ struct AuthSheet: View {
                 try await APIClient.shared.forgotPassword(email: mail)
                 resetSent = true
             }
-        }
-    }
-
-    private func handleApple(_ result: Result<ASAuthorization, Error>) {
-        guard case .success(let authorization) = result,
-              let credential = authorization.credential as? ASAuthorizationAppleIDCredential,
-              let token = credential.identityToken.flatMap({ String(data: $0, encoding: .utf8) }) else {
-            if case .failure(let error) = result, (error as? ASAuthorizationError)?.code == .canceled { return }
-            errorKey = "auth_error_generic"
-            return
-        }
-        // Apple only sends the name the first time this Apple ID signs in.
-        let full = credential.fullName.map { PersonNameComponentsFormatter().string(from: $0) } ?? ""
-        run(fallback: "auth_error_generic") {
-            try await account.loginApple(identityToken: token, name: full.isEmpty ? nil : full)
         }
     }
 

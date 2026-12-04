@@ -38,6 +38,8 @@ same spirit as ``auth.py``'s ``API_KEYS``:
 ``APPLE_BUNDLE_ID``     iOS app bundle id. Turns on Sign in with Apple and App
                         Store subscriptions (+ optional
                         ``APPLE_IAP_PRODUCT_IDS``). Unset = both off.
+``APPLE_SERVICES_ID``   Sign in with Apple on the website (the Services ID).
+                        Unset = no Apple button on the web.
 ``RESEND_API_KEY``      + optional ``MAIL_FROM``. Password-reset mail via
                         Resend. Unset = reset endpoint returns 503.
 ``STRIPE_SECRET_KEY``   + ``STRIPE_WEBHOOK_SECRET`` + ``STRIPE_PRICE_MONTHLY``

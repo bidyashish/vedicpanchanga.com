@@ -44,7 +44,12 @@ def apple_env(monkeypatch, db_file):
     monkeypatch.setenv("SESSION_SECRET", "test-session-secret-not-for-prod")
     monkeypatch.setenv("DATABASE_PATH", str(db_file))
     monkeypatch.setenv("APPLE_BUNDLE_ID", BUNDLE)
-    for var in ("API_KEYS", "APPLE_IAP_PRODUCT_IDS", "GOOGLE_CLIENT_IDS"):
+    for var in (
+        "API_KEYS",
+        "APPLE_IAP_PRODUCT_IDS",
+        "APPLE_SERVICES_ID",
+        "GOOGLE_CLIENT_IDS",
+    ):
         monkeypatch.delenv(var, raising=False)
     db.reset_schema_cache()
     ratelimit.reset()
@@ -94,6 +99,25 @@ def test_config_reports_apple_flags(client, monkeypatch):
     assert cfg["apple"] is False and cfg["apple_billing"] is False
     r = client.post("/api/auth/apple", json={"identity_token": "x"})
     assert r.status_code == 503 and r.json()["detail"] == "apple_disabled"
+
+
+def test_web_services_id_is_a_separate_audience(client, apple_keys, monkeypatch):
+    web_token = _identity_token("apple-web", "web@example.com", aud="com.example.web")
+    r = client.post("/api/auth/apple", json={"identity_token": web_token})
+    assert r.status_code == 401  # Services ID not configured yet
+
+    monkeypatch.setenv("APPLE_SERVICES_ID", "com.example.web")
+    cfg = client.get("/api/auth/config").json()
+    assert cfg["apple_client_id"] == "com.example.web" and cfg["apple"] is True
+    r = client.post("/api/auth/apple", json={"identity_token": web_token})
+    assert r.status_code == 200 and r.json()["user"]["provider"] == "apple"
+
+    # Web only (no iOS bundle id): sign-in works, App Store billing stays off.
+    monkeypatch.delenv("APPLE_BUNDLE_ID")
+    cfg = client.get("/api/auth/config").json()
+    assert cfg["apple"] is False and cfg["apple_billing"] is False
+    again = TestClient(app).post("/api/auth/apple", json={"identity_token": web_token})
+    assert again.status_code == 200
 
 
 def test_apple_creates_then_reuses_user(client, apple_keys):

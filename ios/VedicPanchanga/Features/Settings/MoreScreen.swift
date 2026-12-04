@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The fifth tab: the remaining tools, the Learn articles, account and settings.
+/// The fifth tab: account first, then the remaining tools, the Learn articles and settings.
 struct MoreScreen: View {
     @Environment(I18n.self) private var i18n
     @Environment(AccountStore.self) private var account
@@ -24,6 +24,7 @@ struct MoreScreen: View {
 
     var body: some View {
         List {
+            if account.enabled { AccountCard() }
             Section {
                 link(.muhurta, "nav_muhurta", "clock.badge.checkmark", .vpSuccess)
                 link(.transits, "nav_transits", "point.topleft.down.to.point.bottomright.curvepath", .vpViolet)
@@ -33,22 +34,6 @@ struct MoreScreen: View {
                 ForEach(Articles.all) { article in
                     NavigationLink(value: Route.article(article.slug)) {
                         Label(i18n.t(article.title), systemImage: "book.closed")
-                    }
-                }
-            }
-            if account.enabled {
-                Section {
-                    NavigationLink(value: Route.account) {
-                        Label {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(i18n.t("nav_account"))
-                                if let user = account.user {
-                                    Text(user.email).font(.caption).foregroundStyle(.secondary)
-                                }
-                            }
-                        } icon: {
-                            Image(systemName: account.user == nil ? "person.crop.circle" : "person.crop.circle.fill")
-                        }
                     }
                 }
             }

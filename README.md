@@ -231,7 +231,7 @@ All endpoints are mounted under `/api` (not `/api/v1`). In production the browse
 | GET / POST / PUT / DELETE | `/api/charts`, `/api/charts/{id}` | Saved birth details for the signed-in user (10 free, 200 Premium) |
 | POST | `/api/billing/checkout`, `/api/billing/portal` | Stripe Checkout session for a plan; Stripe customer portal link |
 | POST | `/api/billing/webhook` | Stripe webhook (signature-verified); the only writer of Premium status for web purchases |
-| POST | `/api/auth/apple` | Sign in with Apple identity token (iOS app); needs `APPLE_BUNDLE_ID` |
+| POST | `/api/auth/apple` | Sign in with Apple identity token; needs `APPLE_BUNDLE_ID` (iOS app) and / or `APPLE_SERVICES_ID` (website) |
 | POST | `/api/billing/apple/transaction`, `/api/billing/apple/notifications` | App Store subscription from the iOS app and Apple's server notifications; both verified against Apple's root certificate |
 
 Field shapes live in `frontend/src/types/api.ts`. Interactive Swagger UI in dev: <http://localhost:8001/docs>.

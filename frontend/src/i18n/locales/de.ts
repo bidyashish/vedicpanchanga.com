@@ -1085,6 +1085,9 @@ const de: Record<string, string> = {
     "Zu viele Versuche. Bitte warte ein paar Minuten und versuche es erneut.",
   auth_error_google:
     "Anmeldung mit Google fehlgeschlagen. Versuche es erneut oder nutze deine E-Mail.",
+  auth_continue_apple: "Weiter mit Apple",
+  auth_error_apple:
+    "Die Anmeldung mit Apple ist fehlgeschlagen. Versuche es erneut oder nutze deine E-Mail.",
   auth_error_disabled: "Konten sind auf dieser Seite derzeit nicht verfügbar.",
   auth_error_not_signed_in: "Deine Sitzung ist abgelaufen. Bitte melde dich erneut an.",
   auth_error_reset_token: "Dieser Link ist ungültig oder abgelaufen. Fordere einen neuen an.",
@@ -1093,6 +1096,7 @@ const de: Record<string, string> = {
   acct_subtitle: "Profil, Tarif, gespeicherte Horoskope und Sicherheit.",
   acct_signed_in_as: "Angemeldet als",
   acct_provider_google: "Angemeldet mit Google",
+  acct_provider_apple: "Angemeldet mit Apple",
   acct_provider_email: "Angemeldet mit E-Mail",
   acct_member_since: "Mitglied seit {0}",
   acct_plan: "Tarif",

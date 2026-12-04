@@ -576,7 +576,7 @@ export interface AuthUser {
   email: string;
   name: string | null;
   picture: string | null;
-  provider: "google" | "email";
+  provider: "google" | "apple" | "email";
   has_password: boolean;
   created_at: string;
   plan: "free" | "premium";
@@ -595,6 +595,8 @@ export interface BillingPlan {
 export interface AuthConfig {
   enabled: boolean;
   google_client_id: string | null;
+  /** Sign in with Apple Services ID; absent / null = no Apple button. */
+  apple_client_id?: string | null;
   email_password: boolean;
   password_reset: boolean;
   billing: boolean;

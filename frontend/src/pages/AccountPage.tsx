@@ -256,7 +256,14 @@ export function AccountPage() {
               {user.email}
             </div>
             <div className="text-mini text-ink-soft">
-              {user.provider === "google" ? t("acct_provider_google") : t("acct_provider_email")} ·{" "}
+              {t(
+                user.provider === "google"
+                  ? "acct_provider_google"
+                  : user.provider === "apple"
+                    ? "acct_provider_apple"
+                    : "acct_provider_email",
+              )}{" "}
+              ·{" "}
               {t("acct_member_since").replace("{0}", formatShortDate(user.created_at.slice(0, 10)))}
             </div>
           </div>

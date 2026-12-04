@@ -57,7 +57,9 @@ GOOGLE_CLIENT_IDS=<the iOS OAuth client id>
 
 `APPLE_BUNDLE_ID` turns on `POST /api/auth/apple` and
 `POST /api/billing/apple/*`; `GET /api/auth/config` then reports `apple: true`
-and `apple_billing: true` and the app shows the matching buttons.
+and `apple_billing: true` and the app shows the matching buttons. The
+website's Apple button is separate (`APPLE_SERVICES_ID`, see
+`backend/.env.example`).
 
 ## App Store Connect checklist
 

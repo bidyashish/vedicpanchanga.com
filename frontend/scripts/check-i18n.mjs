@@ -34,6 +34,7 @@ const ALLOW = [
   "vedicpanchanga.com",
   "AdSense",
   "Google",
+  "Apple",
   "PDF",
   "Swiss Ephemeris",
   "Lahiri",

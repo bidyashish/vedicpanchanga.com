@@ -72,7 +72,7 @@ _root_cert: Optional[x509.Certificate] = None
 
 
 def is_configured() -> bool:
-    return apple_auth.enabled()
+    return apple_auth.bundle_id() is not None
 
 
 def product_ids() -> set[str]:

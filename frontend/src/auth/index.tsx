@@ -23,6 +23,7 @@ import {
   fetchAuthConfig,
   fetchMe,
   login as apiLogin,
+  loginWithApple as apiLoginWithApple,
   loginWithGoogle as apiLoginWithGoogle,
   logout as apiLogout,
   signup as apiSignup,
@@ -57,6 +58,7 @@ interface AuthContextValue {
   signIn: (email: string, password: string) => Promise<AuthUser>;
   signUp: (email: string, password: string, name?: string) => Promise<AuthUser>;
   signInWithGoogle: (credential: string) => Promise<AuthUser>;
+  signInWithApple: (identityToken: string, name?: string) => Promise<AuthUser>;
   signOut: () => Promise<void>;
   deleteAccount: () => Promise<void>;
   /** Re-read /auth/me (after a Stripe redirect, password change, ...). */
@@ -128,6 +130,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(u);
     return u;
   }, []);
+  const signInWithApple = useCallback(async (identityToken: string, name?: string) => {
+    const { user: u } = await apiLoginWithApple(identityToken, name);
+    setUser(u);
+    return u;
+  }, []);
   const signOut = useCallback(async () => {
     try {
       await apiLogout();
@@ -155,6 +162,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       signIn,
       signUp,
       signInWithGoogle,
+      signInWithApple,
       signOut,
       deleteAccount,
       refresh,
@@ -170,6 +178,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       signIn,
       signUp,
       signInWithGoogle,
+      signInWithApple,
       signOut,
       deleteAccount,
       refresh,
@@ -195,6 +204,8 @@ const ERROR_KEYS: Record<string, string> = {
   rate_limited: "auth_error_rate_limited",
   google_token_invalid: "auth_error_google",
   google_disabled: "auth_error_google",
+  apple_token_invalid: "auth_error_apple",
+  apple_disabled: "auth_error_apple",
   accounts_disabled: "auth_error_disabled",
   not_signed_in: "auth_error_not_signed_in",
   reset_token_invalid: "auth_error_reset_token",

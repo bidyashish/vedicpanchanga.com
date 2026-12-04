@@ -4,11 +4,12 @@ import { useI18n } from "@/i18n";
 import { authErrorKey, useAuth, type AuthModalMode } from "@/auth";
 import { forgotPassword } from "@/lib/api";
 import { renderGoogleButton } from "@/lib/googleIdentity";
+import { AppleSignInCancelled, signInWithApplePopup } from "@/lib/appleIdentity";
 
 type Mode = AuthModalMode | "forgot";
 
 // One global sign-in / sign-up dialog, opened from anywhere via
-// useAuth().openAuthModal(). Google button on top (when configured), email +
+// useAuth().openAuthModal(). Apple and Google buttons on top (when configured), email +
 // password underneath. Errors arrive as backend codes and are localized here.
 export function AuthModal() {
   const { t, lang, href } = useI18n();
@@ -65,6 +66,27 @@ export function AuthModal() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [modal.open, clientId, lang, mode]);
 
+  const appleId = config.apple_client_id;
+  const continueWithApple = async () => {
+    if (busy || !appleId) return;
+    setErrorKey(null);
+    try {
+      // The popup must open straight from the click, so `busy` is only set
+      // once Apple has answered.
+      const cred = await signInWithApplePopup(appleId);
+      setBusy(true);
+      await auth.signInWithApple(cred.identityToken, cred.name);
+      closeAuthModal();
+    } catch (e) {
+      if (e instanceof AppleSignInCancelled) return;
+      // A backend rejection carries a `code`; anything else is Apple's script.
+      const fromApi = Boolean((e as { code?: string } | null)?.code);
+      setErrorKey(fromApi ? authErrorKey(e) : "auth_error_apple");
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     if (busy) return;
@@ -109,9 +131,27 @@ export function AuthModal() {
           <p className="text-meta text-ink-soft mb-3">{t("auth_modal_blurb")}</p>
         )}
 
-        {clientId && mode !== "forgot" && (
+        {(clientId || appleId) && mode !== "forgot" && (
           <>
-            <div ref={googleRef} className="flex justify-center min-h-[44px]" />
+            <div className="flex flex-col items-center gap-2">
+              {appleId && (
+                <button
+                  type="button"
+                  onClick={continueWithApple}
+                  disabled={busy}
+                  data-testid="auth-apple"
+                  className="flex h-10 w-full max-w-[360px] items-center justify-center gap-2 rounded-sm bg-black text-meta font-medium text-white hover:bg-neutral-800 disabled:opacity-60 dark:bg-white dark:text-black dark:hover:bg-neutral-200"
+                >
+                  <svg viewBox="0 0 17 20" aria-hidden="true" className="h-4 w-4 fill-current">
+                    <path d="M13.94 10.63c-.02-2.1 1.72-3.11 1.8-3.16-.98-1.43-2.5-1.63-3.05-1.65-1.3-.13-2.53.76-3.19.76-.66 0-1.67-.74-2.75-.72-1.41.02-2.72.82-3.45 2.08-1.47 2.55-.38 6.32 1.06 8.39.7 1.01 1.53 2.15 2.63 2.11 1.06-.04 1.46-.68 2.73-.68 1.28 0 1.64.68 2.75.66 1.14-.02 1.86-1.03 2.55-2.05.8-1.17 1.13-2.31 1.15-2.37-.03-.01-2.21-.85-2.23-3.37ZM11.84 4.46c.58-.71.98-1.69.87-2.67-.84.03-1.86.56-2.46 1.26-.54.62-1.01 1.62-.88 2.58.94.07 1.89-.48 2.47-1.17Z" />
+                  </svg>
+                  {t("auth_continue_apple")}
+                </button>
+              )}
+              {clientId && (
+                <div ref={googleRef} className="flex w-full justify-center min-h-[44px]" />
+              )}
+            </div>
             <div className="flex items-center gap-3 my-4 text-mini text-ink-soft">
               <span className="flex-1 h-px bg-parchment-200" />
               {t("auth_or")}
