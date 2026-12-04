@@ -1176,6 +1176,35 @@ const en: Record<string, string> = {
   calendar_mk_shivaratri: "Monthly Shivaratri",
   calendar_mk_sankatahara_chaturthi: "Sankatahara Chaturthi",
   calendar_mk_shashti: "Shashti fast",
+  landing_marriage_title: "Marriage Muhurat {0}: Shubh Vivah Dates and Timings",
+  landing_marriage_intro:
+    "Every auspicious Hindu wedding date in {0}, with the muhurat start and end time, nakshatra and tithi. Kharmas, Chaturmas, Adhika Maas and the days when Jupiter or Venus is combust are left out.",
+  landing_griha_title: "Griha Pravesh Muhurat {0}: Housewarming Dates and Timings",
+  landing_griha_intro:
+    "Every auspicious Griha Pravesh (housewarming) date in {0}, with the muhurat start and end time, nakshatra and tithi. Only the accepted lunar months, weekdays, nakshatras and tithis are counted.",
+  landing_ekadashi_title: "Ekadashi {0}: Dates, Tithi Timings and Parana Time",
+  landing_ekadashi_intro:
+    "All Ekadashi fasting days in {0}, with the tithi start and end and the Parana (fast-breaking) window on the next morning.",
+  landing_ekadashi_name: "Ekadashi",
+  landing_festival_title: "{0} {1}: Date and Puja Timings",
+  landing_festival_intro: "{0} in {1} falls on {2}.",
+  landing_festival_years: "{0} in other years",
+  landing_city_note:
+    "Times are for {0}, in local time. Dates are much the same across India; the timings shift with the city.",
+  landing_city_delhi: "New Delhi, India",
+  landing_count: "{0} auspicious days in {1}",
+  landing_no_dates: "No auspicious dates this month.",
+  landing_kharmas_note:
+    "These days fall in Kharmas (Sun in Dhanu or Meena). Some families avoid entering a new home in this month.",
+  landing_find_city: "Find muhurat for your city",
+  landing_other_years: "Other years",
+  landing_all_festivals: "Full festival calendar",
+  landing_day_panchang: "Full panchang for this day",
+  landing_not_found: "No dates found for this year.",
+  landing_popular: "Popular",
+  landing_link_marriage: "Marriage Muhurat {0}",
+  landing_link_griha: "Griha Pravesh Muhurat {0}",
+  landing_link_ekadashi: "Ekadashi {0}",
 };
 
 export default en;

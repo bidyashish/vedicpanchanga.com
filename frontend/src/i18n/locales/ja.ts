@@ -1153,6 +1153,35 @@ const ja: Record<string, string> = {
   calendar_mk_shivaratri: "月例シヴァラートリ",
   calendar_mk_sankatahara_chaturthi: "サンカタハラ・チャトゥルティー",
   calendar_mk_shashti: "シャシュティーの断食",
+  landing_marriage_title: "{0}年の結婚ムフールタ：吉祥な婚礼の日取りと時間",
+  landing_marriage_intro:
+    "{0}年のヒンドゥー婚礼に適した吉日をすべて掲載。ムフールタの開始・終了時刻、ナクシャトラ、ティティ付き。カルマース、チャートゥルマース、閏月、木星・金星が伏している日は除外しています。",
+  landing_griha_title: "{0}年のグリハ・プラヴェーシャ（新居入り）ムフールタ：吉日と時間",
+  landing_griha_intro:
+    "{0}年の新居入りに適した吉日をすべて掲載。ムフールタの開始・終了時刻、ナクシャトラ、ティティ付き。認められた太陰月・曜日・ナクシャトラ・ティティのみを数えています。",
+  landing_ekadashi_title: "{0}年のエーカーダシー：日付、ティティの時刻、パーラナの時間",
+  landing_ekadashi_intro:
+    "{0}年のエーカーダシー断食日をすべて掲載。ティティの開始・終了時刻と翌朝のパーラナ（断食明け）の時間帯付き。",
+  landing_ekadashi_name: "エーカーダシー",
+  landing_festival_title: "{1}年の{0}：日付とプージャーの時間",
+  landing_festival_intro: "{1}年の{0}は{2}です。",
+  landing_festival_years: "他の年の{0}",
+  landing_city_note:
+    "時刻は{0}の現地時間です。日付はインド各地でほぼ同じですが、時刻は都市によって変わります。",
+  landing_city_delhi: "インド・ニューデリー",
+  landing_count: "{1}年の吉日は{0}日",
+  landing_no_dates: "今月は吉日がありません。",
+  landing_kharmas_note:
+    "これらの日はカルマース（太陽が射手座または魚座にある期間）に当たります。この月の新居入りを避ける家庭もあります。",
+  landing_find_city: "お住まいの都市のムフールタを調べる",
+  landing_other_years: "他の年",
+  landing_all_festivals: "祭礼カレンダー全体",
+  landing_day_panchang: "この日のパンチャーンガ全体",
+  landing_not_found: "この年の日付は見つかりませんでした。",
+  landing_popular: "人気",
+  landing_link_marriage: "{0}年の結婚ムフールタ",
+  landing_link_griha: "{0}年の新居入りムフールタ",
+  landing_link_ekadashi: "{0}年のエーカーダシー",
 };
 
 export default ja;

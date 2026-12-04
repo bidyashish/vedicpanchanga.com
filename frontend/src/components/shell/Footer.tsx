@@ -1,11 +1,30 @@
 import { useI18n } from "@/i18n";
 import { CONTACT_EMAIL } from "@/lib/contact";
+import { landingPath, type LandingRoute } from "@/lib/landing";
 
 const GITHUB_URL = "https://github.com/bidyashish/vedicpanchanga.com";
 const INSTAGRAM_URL = "https://www.instagram.com/vedicpanchanga/";
 
 export function Footer() {
   const { t } = useI18n();
+  // Search landing pages for this year and the next (see lib/landing.ts).
+  const thisYear = new Date().getFullYear();
+  const popular: Array<{ route: LandingRoute; label: string }> = [thisYear, thisYear + 1].flatMap(
+    (year) => [
+      {
+        route: { kind: "muhurat", purpose: "marriage", year } as LandingRoute,
+        label: t("landing_link_marriage").replace("{0}", String(year)),
+      },
+      {
+        route: { kind: "muhurat", purpose: "griha_pravesh", year } as LandingRoute,
+        label: t("landing_link_griha").replace("{0}", String(year)),
+      },
+      {
+        route: { kind: "ekadashi", year } as LandingRoute,
+        label: t("landing_link_ekadashi").replace("{0}", String(year)),
+      },
+    ],
+  );
   return (
     <footer className="mt-12 pt-6 pb-8 border-t border-parchment-200">
       <div className="max-w-screen-3xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -47,6 +66,21 @@ export function Footer() {
           <a href="/learn/vargas" className="hover:text-saffron-dark hover:underline">
             {t("learn_vargas_title")}
           </a>
+        </nav>
+        <nav
+          aria-label={t("landing_popular")}
+          className="mt-2 text-center text-mini text-ink-soft flex flex-wrap justify-center items-center gap-x-3 gap-y-1"
+        >
+          <span className="font-semibold text-ink">{t("landing_popular")}:</span>
+          {popular.map(({ route, label }) => (
+            <a
+              key={landingPath(route)}
+              href={landingPath(route)}
+              className="hover:text-saffron-dark hover:underline"
+            >
+              {label}
+            </a>
+          ))}
         </nav>
         <p className="mt-2 text-center text-mini text-ink-soft flex flex-wrap justify-center items-center gap-x-3 gap-y-1">
           <a href="/privacy" className="hover:text-saffron-dark hover:underline">

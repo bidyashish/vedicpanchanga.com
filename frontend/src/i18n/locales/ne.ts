@@ -1139,6 +1139,35 @@ const ne: Record<string, string> = {
   calendar_mk_shivaratri: "मासिक शिवरात्रि",
   calendar_mk_sankatahara_chaturthi: "संकष्टी चतुर्थी",
   calendar_mk_shashti: "षष्ठी व्रत",
+  landing_marriage_title: "विवाह मुहूर्त {0}: शुभ विवाहका मिति र समय",
+  landing_marriage_intro:
+    "{0} का सबै शुभ विवाह मितिहरू, मुहूर्त सुरु र अन्त्य हुने समय, नक्षत्र र तिथिसहित। खरमास, चातुर्मास, अधिक मास र गुरु वा शुक्र अस्त भएका दिन समावेश छैनन्।",
+  landing_griha_title: "गृह प्रवेश मुहूर्त {0}: शुभ मिति र समय",
+  landing_griha_intro:
+    "{0} का सबै शुभ गृह प्रवेश मितिहरू, मुहूर्त सुरु र अन्त्य हुने समय, नक्षत्र र तिथिसहित। मान्य चन्द्र मास, बार, नक्षत्र र तिथि मात्र गनिएका छन्।",
+  landing_ekadashi_title: "एकादशी {0}: मिति, तिथिको समय र पारण समय",
+  landing_ekadashi_intro:
+    "{0} का सबै एकादशी व्रत, तिथि सुरु र अन्त्य हुने समय तथा भोलिपल्ट बिहानको पारण समयसहित।",
+  landing_ekadashi_name: "एकादशी",
+  landing_festival_title: "{0} {1}: मिति र पूजाको समय",
+  landing_festival_intro: "{1} मा {0} {2} मा पर्छ।",
+  landing_festival_years: "अन्य वर्षमा {0}",
+  landing_city_note:
+    "समय {0} को स्थानीय समयअनुसार हो। भारतभर मिति लगभग उस्तै हुन्छ; समय भने सहरअनुसार फरक पर्छ।",
+  landing_city_delhi: "नयाँ दिल्ली, भारत",
+  landing_count: "{1} मा {0} शुभ दिन",
+  landing_no_dates: "यस महिनामा कुनै शुभ मिति छैन।",
+  landing_kharmas_note:
+    "यी दिन खरमास (सूर्य धनु वा मीन राशिमा) मा पर्छन्। केही परिवार यस मासमा गृह प्रवेश गर्दैनन्।",
+  landing_find_city: "आफ्नो सहरको मुहूर्त हेर्नुहोस्",
+  landing_other_years: "अन्य वर्ष",
+  landing_all_festivals: "पूरा चाडपर्व पात्रो",
+  landing_day_panchang: "यस दिनको पूरा पञ्चाङ्ग",
+  landing_not_found: "यस वर्षका लागि कुनै मिति भेटिएन।",
+  landing_popular: "लोकप्रिय",
+  landing_link_marriage: "विवाह मुहूर्त {0}",
+  landing_link_griha: "गृह प्रवेश मुहूर्त {0}",
+  landing_link_ekadashi: "एकादशी {0}",
 };
 
 export default ne;

@@ -8,6 +8,7 @@ import { fetchGeoIP } from "@/lib/api";
 import { AD_SLOT_FOOTER, loadAdSense } from "@/lib/adsense";
 import { AdSlot } from "@/components/common/AdSlot";
 import { loadGtag } from "@/lib/gtag";
+import { landingPath, landingSeo, parseLandingPath } from "@/lib/landing";
 import { useAuth } from "@/auth";
 import { AuthModal } from "@/components/account/AuthModal";
 import type { LocationChoice } from "@/types/api";
@@ -39,6 +40,9 @@ const PrivacyPage = lazy(() =>
 const TermsPage = lazy(() => import("@/pages/TermsPage").then((m) => ({ default: m.TermsPage })));
 const AccountPage = lazy(() =>
   import("@/pages/AccountPage").then((m) => ({ default: m.AccountPage })),
+);
+const LandingPage = lazy(() =>
+  import("@/pages/LandingPage").then((m) => ({ default: m.LandingPage })),
 );
 const WhatIsKundali = lazy(() =>
   import("@/pages/articles/WhatIsKundali").then((m) => ({ default: m.WhatIsKundali })),
@@ -83,7 +87,12 @@ export type View =
   | "learn-rashi"
   | "learn-vargas";
 
-const MONETIZED_VIEWS = new Set<View>([
+// The search landing pages (lib/landing.ts) are one extra view whose path
+// carries its own parameters, so it has no entry in VIEW_PATH / SEO_BY_VIEW.
+type AppView = View | "landing";
+
+const MONETIZED_VIEWS = new Set<AppView>([
+  "landing",
   "panchang",
   "kundali",
   "muhurta",
@@ -264,7 +273,7 @@ export const DEFAULT_LOCATION: LocationChoice = {
   timezone: "Asia/Kolkata",
 };
 
-function viewFromPath(): View {
+function viewFromPath(): AppView {
   const path = window.location.pathname.replace(/\/+$/, "") || "/";
   switch (path) {
     case "/kundali":
@@ -304,7 +313,7 @@ function viewFromPath(): View {
     case "/":
       return "panchang";
     default:
-      return "panchang";
+      return parseLandingPath(path) ? "landing" : "panchang";
   }
 }
 
@@ -329,13 +338,17 @@ function PageSkeleton() {
 }
 
 export default function App() {
-  const [view, setView] = useState<View>(() => migrateHashOnce() ?? viewFromPath());
+  const [view, setView] = useState<AppView>(() => migrateHashOnce() ?? viewFromPath());
+  // A landing page is always entered by a full page load or back / forward,
+  // so the path is already right whenever the view is "landing".
+  const landing = view === "landing" ? parseLandingPath(window.location.pathname) : null;
   const [sharedLocation, setSharedLocation] = useState<LocationChoice>(DEFAULT_LOCATION);
   const { status: authStatus, isPremium } = useAuth();
 
   // Push the new path whenever the view changes from in-app navigation.
   // Drop query params so the URL stays clean; share links are built on demand.
   useEffect(() => {
+    if (view === "landing") return;
     const desiredPath = VIEW_PATH[view];
     if (window.location.pathname === desiredPath) return;
     window.history.pushState(null, "", desiredPath);
@@ -366,7 +379,10 @@ export default function App() {
 
   // Keep <title>, <meta>, canonical link in sync with the current route.
   useEffect(() => {
-    applySeo(SEO_BY_VIEW[view]);
+    if (view !== "landing") applySeo(SEO_BY_VIEW[view]);
+    else if (landing) applySeo(landingSeo(landing));
+    // `landing` is derived from the path, which only changes with the view.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [view]);
 
   // Auto ads: only on monetized routes, only once the session is known, and
@@ -412,7 +428,10 @@ export default function App() {
   return (
     <div className="parchment-bg min-h-screen flex flex-col">
       <NotificationBanner />
-      <TopBar view={view} setView={setView} />
+      <TopBar
+        view={view !== "landing" ? view : landing?.kind === "muhurat" ? "muhurta" : "festivals"}
+        setView={setView}
+      />
 
       <main
         id="main-content"
@@ -431,6 +450,7 @@ export default function App() {
           {view === "privacy" && <PrivacyPage />}
           {view === "terms" && <TermsPage />}
           {view === "account" && <AccountPage />}
+          {landing && <LandingPage key={landingPath(landing)} route={landing} />}
           {view === "learn-kundali" && <WhatIsKundali />}
           {view === "learn-planets" && <NinePlanets />}
           {view === "learn-panchang" && <UnderstandingPanchang />}

@@ -1169,6 +1169,36 @@ const fr: Record<string, string> = {
   calendar_mk_shivaratri: "Shivaratri mensuelle",
   calendar_mk_sankatahara_chaturthi: "Sankatahara Chaturthi",
   calendar_mk_shashti: "Jeûne de Shashti",
+  landing_marriage_title: "Muhurta de mariage {0} : dates et horaires propices",
+  landing_marriage_intro:
+    "Toutes les dates propices pour un mariage hindou en {0}, avec l'heure de début et de fin du muhurta, le nakshatra et le tithi. Kharmas, Chaturmas, Adhika Maas et les jours où Jupiter ou Vénus est combuste sont exclus.",
+  landing_griha_title:
+    "Muhurta de Griha Pravesh {0} : dates et horaires pour la pendaison de crémaillère",
+  landing_griha_intro:
+    "Toutes les dates propices de Griha Pravesh (entrée dans la nouvelle maison) en {0}, avec l'heure de début et de fin du muhurta, le nakshatra et le tithi. Seuls les mois lunaires, jours de la semaine, nakshatras et tithis admis sont comptés.",
+  landing_ekadashi_title: "Ekadashi {0} : dates, horaires du tithi et heure du Parana",
+  landing_ekadashi_intro:
+    "Tous les jours de jeûne d'Ekadashi en {0}, avec le début et la fin du tithi et la fenêtre de Parana (rupture du jeûne) le lendemain matin.",
+  landing_ekadashi_name: "Ekadashi",
+  landing_festival_title: "{0} {1} : date et horaires de la puja",
+  landing_festival_intro: "{0} en {1} tombe le {2}.",
+  landing_festival_years: "{0} les autres années",
+  landing_city_note:
+    "Les horaires sont ceux de {0}, en heure locale. Les dates sont presque les mêmes dans toute l'Inde ; les horaires changent selon la ville.",
+  landing_city_delhi: "New Delhi, Inde",
+  landing_count: "{0} jours propices en {1}",
+  landing_no_dates: "Aucune date propice ce mois-ci.",
+  landing_kharmas_note:
+    "Ces jours tombent pendant Kharmas (le Soleil en Dhanu ou Meena). Certaines familles évitent d'entrer dans une nouvelle maison durant ce mois.",
+  landing_find_city: "Trouver le muhurta pour votre ville",
+  landing_other_years: "Autres années",
+  landing_all_festivals: "Calendrier complet des fêtes",
+  landing_day_panchang: "Panchang complet de ce jour",
+  landing_not_found: "Aucune date trouvée pour cette année.",
+  landing_popular: "Populaires",
+  landing_link_marriage: "Muhurta de mariage {0}",
+  landing_link_griha: "Muhurta de Griha Pravesh {0}",
+  landing_link_ekadashi: "Ekadashi {0}",
 };
 
 export default fr;

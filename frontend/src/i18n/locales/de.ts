@@ -1166,6 +1166,35 @@ const de: Record<string, string> = {
   calendar_mk_shivaratri: "Monatliches Shivaratri",
   calendar_mk_sankatahara_chaturthi: "Sankatahara Chaturthi",
   calendar_mk_shashti: "Shashti-Fasten",
+  landing_marriage_title: "Hochzeits-Muhurta {0}: Glückverheißende Termine und Zeiten",
+  landing_marriage_intro:
+    "Alle glückverheißenden Termine für eine hinduistische Hochzeit im Jahr {0}, mit Beginn und Ende des Muhurta, Nakshatra und Tithi. Kharmas, Chaturmas, Adhika Maas und die Tage, an denen Jupiter oder Venus verbrannt ist, sind ausgenommen.",
+  landing_griha_title: "Griha-Pravesh-Muhurta {0}: Termine und Zeiten für den Einzug",
+  landing_griha_intro:
+    "Alle glückverheißenden Termine für Griha Pravesh (Einzug ins neue Haus) im Jahr {0}, mit Beginn und Ende des Muhurta, Nakshatra und Tithi. Gezählt werden nur die anerkannten Mondmonate, Wochentage, Nakshatras und Tithis.",
+  landing_ekadashi_title: "Ekadashi {0}: Termine, Tithi-Zeiten und Parana-Zeit",
+  landing_ekadashi_intro:
+    "Alle Ekadashi-Fastentage im Jahr {0}, mit Beginn und Ende der Tithi und dem Parana-Fenster (Fastenbrechen) am nächsten Morgen.",
+  landing_ekadashi_name: "Ekadashi",
+  landing_festival_title: "{0} {1}: Datum und Puja-Zeiten",
+  landing_festival_intro: "{0} fällt {1} auf {2}.",
+  landing_festival_years: "{0} in anderen Jahren",
+  landing_city_note:
+    "Die Zeiten gelten für {0}, in Ortszeit. Die Termine sind in ganz Indien fast gleich; die Uhrzeiten ändern sich je nach Stadt.",
+  landing_city_delhi: "Neu-Delhi, Indien",
+  landing_count: "{0} glückverheißende Tage im Jahr {1}",
+  landing_no_dates: "In diesem Monat gibt es keine glückverheißenden Termine.",
+  landing_kharmas_note:
+    "Diese Tage fallen in Kharmas (Sonne in Dhanu oder Meena). Manche Familien meiden in diesem Monat den Einzug in ein neues Haus.",
+  landing_find_city: "Muhurta für deine Stadt finden",
+  landing_other_years: "Andere Jahre",
+  landing_all_festivals: "Vollständiger Festkalender",
+  landing_day_panchang: "Vollständiges Panchang für diesen Tag",
+  landing_not_found: "Für dieses Jahr wurden keine Termine gefunden.",
+  landing_popular: "Beliebt",
+  landing_link_marriage: "Hochzeits-Muhurta {0}",
+  landing_link_griha: "Griha-Pravesh-Muhurta {0}",
+  landing_link_ekadashi: "Ekadashi {0}",
 };
 
 export default de;

@@ -1160,6 +1160,35 @@ const es: Record<string, string> = {
   calendar_mk_shivaratri: "Shivaratri mensual",
   calendar_mk_sankatahara_chaturthi: "Sankatahara Chaturthi",
   calendar_mk_shashti: "Ayuno de Shashti",
+  landing_marriage_title: "Muhurta de matrimonio {0}: fechas y horarios auspiciosos para la boda",
+  landing_marriage_intro:
+    "Todas las fechas auspiciosas para una boda hindú en {0}, con la hora de inicio y fin del muhurta, el nakshatra y el tithi. Se excluyen Kharmas, Chaturmas, Adhika Maas y los días en que Júpiter o Venus están combustos.",
+  landing_griha_title: "Muhurta de Griha Pravesh {0}: fechas y horarios para estrenar casa",
+  landing_griha_intro:
+    "Todas las fechas auspiciosas de Griha Pravesh (entrada a la casa nueva) en {0}, con la hora de inicio y fin del muhurta, el nakshatra y el tithi. Solo cuentan los meses lunares, días de la semana, nakshatras y tithis aceptados.",
+  landing_ekadashi_title: "Ekadashi {0}: fechas, horarios del tithi y hora de Parana",
+  landing_ekadashi_intro:
+    "Todos los días de ayuno de Ekadashi en {0}, con el inicio y el fin del tithi y la ventana de Parana (fin del ayuno) de la mañana siguiente.",
+  landing_ekadashi_name: "Ekadashi",
+  landing_festival_title: "{0} {1}: fecha y horarios de la puja",
+  landing_festival_intro: "{0} en {1} cae el {2}.",
+  landing_festival_years: "{0} en otros años",
+  landing_city_note:
+    "Los horarios son para {0}, en hora local. Las fechas son casi las mismas en toda la India; los horarios cambian según la ciudad.",
+  landing_city_delhi: "Nueva Delhi, India",
+  landing_count: "{0} días auspiciosos en {1}",
+  landing_no_dates: "No hay fechas auspiciosas este mes.",
+  landing_kharmas_note:
+    "Estos días caen en Kharmas (el Sol en Dhanu o Meena). Algunas familias evitan entrar a una casa nueva durante este mes.",
+  landing_find_city: "Busca el muhurta para tu ciudad",
+  landing_other_years: "Otros años",
+  landing_all_festivals: "Calendario completo de festivales",
+  landing_day_panchang: "Panchang completo de este día",
+  landing_not_found: "No se encontraron fechas para este año.",
+  landing_popular: "Populares",
+  landing_link_marriage: "Muhurta de matrimonio {0}",
+  landing_link_griha: "Muhurta de Griha Pravesh {0}",
+  landing_link_ekadashi: "Ekadashi {0}",
 };
 
 export default es;

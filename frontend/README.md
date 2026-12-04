@@ -62,6 +62,13 @@ needs a rebuild. Restarting the dev server is not enough.
 | `/account`                                                        | Profile, plan, saved charts (noindex, no ads)  |
 | `/privacy`, `/terms`                                              | Legal pages (no ads)                           |
 
+Search landing pages (`lib/landing.ts`, `pages/LandingPage.tsx`) sit outside
+the nav: `/marriage-muhurat-<year>`, `/griha-pravesh-muhurat-<year>`,
+`/ekadashi-<year>` and `/festivals/<festival-id>-<year>` (one per major
+festival). They are computed for New Delhi. The build prerenders this year
+and the next with the data embedded and appends them to `dist/sitemap.xml`;
+any other year loads through the API in the browser.
+
 Refreshing on any path works: the Vite dev server falls back to
 `index.html` and nginx has `try_files $uri $uri/ /index.html;`. Old hash
 URLs (`/#panchang`) are migrated to clean paths on first load by

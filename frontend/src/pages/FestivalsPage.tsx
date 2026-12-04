@@ -6,6 +6,7 @@ import { MandalaLoader } from "@/components/common/MandalaLoader";
 import { Switch } from "@/components/ui/switch";
 import { fetchFestivals } from "@/lib/api";
 import { festivalTheme } from "@/lib/festivalThemes";
+import { landingPath, parseLandingPath } from "@/lib/landing";
 import { formatShortDate, formatTimeWithDate, localeFor, todayISOInTz } from "@/lib/format";
 import type { FestivalEvent, FestivalPeriod, FestivalsResponse, LocationChoice } from "@/types/api";
 
@@ -477,6 +478,13 @@ function HeroCard({
   compact?: boolean;
 }) {
   const theme = festivalTheme(event.id);
+  // The festival's own page (lib/landing.ts); generic ids have none.
+  const pagePath = landingPath({
+    kind: "festival",
+    id: event.id,
+    year: Number(event.date.slice(0, 4)),
+  });
+  const pageHref = parseLandingPath(pagePath) ? pagePath : null;
   return (
     <article
       data-testid={`festival-hero-${event.id}`}
@@ -505,7 +513,13 @@ function HeroCard({
           <h4
             className={`font-serif font-semibold leading-tight mt-1 ${compact ? "text-lead" : "text-title"}`}
           >
-            {title}
+            {pageHref ? (
+              <a href={pageHref} className="hover:underline">
+                {title}
+              </a>
+            ) : (
+              title
+            )}
           </h4>
           <p className="text-mini opacity-90">{rule}</p>
           {rows.length > 0 && (

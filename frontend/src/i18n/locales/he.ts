@@ -1139,6 +1139,35 @@ const he: Record<string, string> = {
   calendar_mk_shivaratri: "שיווראטרי חודשי",
   calendar_mk_sankatahara_chaturthi: "סנקטהרה צ'טורתי",
   calendar_mk_shashti: "צום שאשטהי",
+  landing_marriage_title: "מוהורתה לנישואין {0}: תאריכים ושעות מבורכים לחתונה",
+  landing_marriage_intro:
+    "כל התאריכים המבורכים לחתונה הינדית בשנת {0}, עם שעת ההתחלה והסיום של המוהורתה, הנקשטרה והטיטהי. ימי קהרמאס, צ'אטורמאס, החודש המעובר והימים שבהם צדק או נוגה שרופים הושמטו.",
+  landing_griha_title: "מוהורתה לכניסה לבית חדש {0}: תאריכים ושעות מבורכים",
+  landing_griha_intro:
+    "כל התאריכים המבורכים לכניסה לבית חדש (גריהה פרווש) בשנת {0}, עם שעת ההתחלה והסיום של המוהורתה, הנקשטרה והטיטהי. נספרים רק החודשים הירחיים, ימי השבוע, הנקשטרות והטיטהים המקובלים.",
+  landing_ekadashi_title: "אקאדשי {0}: תאריכים, שעות הטיטהי ושעת הפאראנה",
+  landing_ekadashi_intro:
+    "כל ימי צום האקאדשי בשנת {0}, עם תחילת הטיטהי וסיומה ושעת הפאראנה (שבירת הצום) בבוקר שלמחרת.",
+  landing_ekadashi_name: "אקאדשי",
+  landing_festival_title: "{0} {1}: תאריך ושעות הפוג'ה",
+  landing_festival_intro: "{0} בשנת {1} חל ב-{2}.",
+  landing_festival_years: "{0} בשנים אחרות",
+  landing_city_note:
+    "השעות הן לפי הזמן המקומי ב{0}. התאריכים כמעט זהים בכל הודו; השעות משתנות מעיר לעיר.",
+  landing_city_delhi: "ניו דלהי, הודו",
+  landing_count: "{0} ימים מבורכים בשנת {1}",
+  landing_no_dates: "אין תאריכים מבורכים בחודש זה.",
+  landing_kharmas_note:
+    "ימים אלה חלים בקהרמאס (השמש במזל קשת או דגים). יש משפחות שנמנעות מכניסה לבית חדש בחודש זה.",
+  landing_find_city: "מצאו מוהורתה לעיר שלכם",
+  landing_other_years: "שנים אחרות",
+  landing_all_festivals: "לוח החגים המלא",
+  landing_day_panchang: "הפנצ'אנגה המלאה ליום זה",
+  landing_not_found: "לא נמצאו תאריכים לשנה זו.",
+  landing_popular: "פופולרי",
+  landing_link_marriage: "מוהורתה לנישואין {0}",
+  landing_link_griha: "מוהורתה לכניסה לבית חדש {0}",
+  landing_link_ekadashi: "אקאדשי {0}",
 };
 
 export default he;

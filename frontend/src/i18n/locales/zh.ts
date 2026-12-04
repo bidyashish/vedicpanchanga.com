@@ -1131,6 +1131,33 @@ const zh: Record<string, string> = {
   calendar_mk_shivaratri: "每月湿婆之夜",
   calendar_mk_sankatahara_chaturthi: "除障第四日斋戒",
   calendar_mk_shashti: "第六日斋戒",
+  landing_marriage_title: "{0}年结婚吉时：吉祥婚期与时间",
+  landing_marriage_intro:
+    "{0}年所有适合印度教婚礼的吉日，附吉时的起止时间、星宿和太阴日。已排除卡尔马斯月、四月斋期、闰月以及木星或金星伏没的日子。",
+  landing_griha_title: "{0}年入宅吉时：乔迁吉日与时间",
+  landing_griha_intro:
+    "{0}年所有适合入宅（乔迁）的吉日，附吉时的起止时间、星宿和太阴日。只计入被认可的太阴月、星期、星宿和太阴日。",
+  landing_ekadashi_title: "{0}年十一日斋：日期、太阴日时间与开斋时间",
+  landing_ekadashi_intro: "{0}年所有十一日斋戒日，附太阴日的起止时间以及次日清晨的开斋时段。",
+  landing_ekadashi_name: "十一日斋",
+  landing_festival_title: "{1}年{0}：日期与祭拜时间",
+  landing_festival_intro: "{1}年的{0}在{2}。",
+  landing_festival_years: "其他年份的{0}",
+  landing_city_note: "时间为{0}当地时间。印度各地的日期大致相同，具体时间因城市而异。",
+  landing_city_delhi: "印度新德里",
+  landing_count: "{1}年共有{0}个吉日",
+  landing_no_dates: "本月没有吉日。",
+  landing_kharmas_note:
+    "这些日子处于卡尔马斯月（太阳位于人马座或双鱼座）。有些家庭在此月不举行入宅仪式。",
+  landing_find_city: "查询您所在城市的吉时",
+  landing_other_years: "其他年份",
+  landing_all_festivals: "完整节日历",
+  landing_day_panchang: "当天的完整历书",
+  landing_not_found: "未找到该年份的日期。",
+  landing_popular: "热门",
+  landing_link_marriage: "{0}年结婚吉时",
+  landing_link_griha: "{0}年入宅吉时",
+  landing_link_ekadashi: "{0}年十一日斋",
 };
 
 export default zh;

@@ -1139,6 +1139,34 @@ const bn: Record<string, string> = {
   calendar_mk_shivaratri: "মাসিক শিবরাত্রি",
   calendar_mk_sankatahara_chaturthi: "সংকষ্টী চতুর্থী",
   calendar_mk_shashti: "ষষ্ঠী ব্রত",
+  landing_marriage_title: "বিবাহ মুহূর্ত {0}: শুভ বিবাহের তারিখ ও সময়",
+  landing_marriage_intro:
+    "{0} সালের সব শুভ বিবাহের তারিখ, মুহূর্তের শুরু ও শেষের সময়, নক্ষত্র ও তিথিসহ। খরমাস, চাতুর্মাস, অধিক মাস এবং বৃহস্পতি বা শুক্র অস্ত থাকার দিনগুলি বাদ দেওয়া হয়েছে।",
+  landing_griha_title: "গৃহপ্রবেশ মুহূর্ত {0}: শুভ তারিখ ও সময়",
+  landing_griha_intro:
+    "{0} সালের সব শুভ গৃহপ্রবেশের তারিখ, মুহূর্তের শুরু ও শেষের সময়, নক্ষত্র ও তিথিসহ। শুধু স্বীকৃত চান্দ্র মাস, বার, নক্ষত্র ও তিথি গণনা করা হয়েছে।",
+  landing_ekadashi_title: "একাদশী {0}: তারিখ, তিথির সময় ও পারণের সময়",
+  landing_ekadashi_intro:
+    "{0} সালের সব একাদশী ব্রত, তিথির শুরু ও শেষের সময় এবং পরদিন সকালের পারণের সময়সহ।",
+  landing_ekadashi_name: "একাদশী",
+  landing_festival_title: "{0} {1}: তারিখ ও পূজার সময়",
+  landing_festival_intro: "{1} সালে {0} পড়েছে {2}।",
+  landing_festival_years: "অন্যান্য বছরে {0}",
+  landing_city_note: "সময়গুলি {0}-র স্থানীয় সময় অনুযায়ী। সারা ভারতে তারিখ প্রায় একই থাকে; সময় শহরভেদে বদলায়।",
+  landing_city_delhi: "নতুন দিল্লি, ভারত",
+  landing_count: "{1} সালে {0}টি শুভ দিন",
+  landing_no_dates: "এই মাসে কোনো শুভ তারিখ নেই।",
+  landing_kharmas_note:
+    "এই দিনগুলি খরমাসে (সূর্য ধনু বা মীন রাশিতে) পড়ে। কিছু পরিবার এই মাসে গৃহপ্রবেশ করেন না।",
+  landing_find_city: "আপনার শহরের মুহূর্ত দেখুন",
+  landing_other_years: "অন্যান্য বছর",
+  landing_all_festivals: "সম্পূর্ণ উৎসব পঞ্জিকা",
+  landing_day_panchang: "এই দিনের সম্পূর্ণ পঞ্জিকা",
+  landing_not_found: "এই বছরের জন্য কোনো তারিখ পাওয়া যায়নি।",
+  landing_popular: "জনপ্রিয়",
+  landing_link_marriage: "বিবাহ মুহূর্ত {0}",
+  landing_link_griha: "গৃহপ্রবেশ মুহূর্ত {0}",
+  landing_link_ekadashi: "একাদশী {0}",
 };
 
 export default bn;

@@ -5,9 +5,25 @@ import { prerender } from "react-dom/static";
 import App, { DEFAULT_LOCATION, SEO_BY_VIEW, VIEW_PATH } from "@/App";
 import { AuthProvider } from "@/auth";
 import { I18nProvider } from "@/i18n";
-import { PANCHANG_SNAPSHOT_ID, setPanchangSnapshot } from "@/lib/prerenderData";
+import {
+  LANDING_SNAPSHOT_ID,
+  PANCHANG_SNAPSHOT_ID,
+  setLandingSnapshot,
+  setPanchangSnapshot,
+} from "@/lib/prerenderData";
 
 export { DEFAULT_LOCATION, PANCHANG_SNAPSHOT_ID, SEO_BY_VIEW, setPanchangSnapshot, VIEW_PATH };
+export { LANDING_SNAPSHOT_ID, setLandingSnapshot };
+export {
+  LANDING_CITY,
+  landingPath,
+  landingSeo,
+  majorFestivalIds,
+  muhuratRequests,
+  shapeEkadashi,
+  shapeFestival,
+  shapeMuhurat,
+} from "@/lib/landing";
 
 export async function renderApp(): Promise<string> {
   const { prelude } = await prerender(
