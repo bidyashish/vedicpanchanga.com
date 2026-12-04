@@ -3,6 +3,7 @@ const en: Record<string, string> = {
   computed_with: "Computed with Swiss Ephemeris · Whole-Sign Houses",
 
   nav_kundali: "Kundali",
+  nav_home: "Home",
   nav_panchang: "Panchang",
   nav_muhurta: "Muhurta",
   nav_transits: "Transits",
@@ -210,6 +211,19 @@ const en: Record<string, string> = {
   muhurta_title: "Muhurta Finder",
   muhurta_subtitle: "Find auspicious windows for any undertaking",
   muhurta_purpose: "Purpose",
+  muhurta_purpose_marriage: "Marriage (Vivaha)",
+  muhurta_purpose_engagement: "Engagement (Sagai / Vagdana)",
+  muhurta_purpose_griha_pravesh: "Griha Pravesha (Housewarming)",
+  muhurta_purpose_bhoomi_pujan: "Bhoomi Pujan (Foundation / Griharambha)",
+  muhurta_purpose_property_purchase: "Property Purchase (Land / House)",
+  muhurta_purpose_vehicle: "Vehicle Purchase",
+  muhurta_purpose_gold_purchase: "Gold / Jewellery Purchase",
+  muhurta_purpose_business: "Business / Venture (Vyapara)",
+  muhurta_purpose_travel: "Travel (Yatra)",
+  muhurta_purpose_education: "Vidyarambha (Learning)",
+  muhurta_purpose_namakarana: "Name Ceremony (Namakarana)",
+  muhurta_purpose_annaprashana: "Annaprashana (First Feeding)",
+  muhurta_purpose_medical: "Medical / Surgery",
   muhurta_start_date: "Start Date",
   muhurta_end_date: "End Date",
   muhurta_native_filter: "Native Filters (optional)",
@@ -585,6 +599,10 @@ const en: Record<string, string> = {
   dignity_debilitated: "Debilitated",
 
   footer_privacy: "Privacy",
+  notice_cookies_2026_05_message:
+    "This site uses cookies and local storage to remember your preferences and serve ads via Google AdSense.",
+  notice_cookies_2026_05_link: "Privacy Policy",
+  notice_dismiss: "Dismiss notification",
   footer_terms: "Terms",
 
   gowri_header: "Gowri",

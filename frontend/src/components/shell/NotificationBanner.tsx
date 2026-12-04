@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useI18n } from "@/i18n";
 import { localHref } from "@/i18n/paths";
 import notifications from "@/notifications.json";
 
@@ -47,7 +48,17 @@ export function NotificationBanner() {
     return getActiveNotice();
   });
 
+  const { t } = useI18n();
+
   if (!notice) return null;
+
+  // Translated text lives under notice_<id>_message / _link; a notice without
+  // those keys shows the text from notifications.json.
+  const tr = (suffix: string, fallback: string) => {
+    const key = `notice_${notice.id.replace(/-/g, "_")}_${suffix}`;
+    const text = t(key);
+    return text === key ? fallback : text;
+  };
 
   const dismiss = () => {
     lsSet(STORAGE_PREFIX + notice.id, "1");
@@ -59,7 +70,7 @@ export function NotificationBanner() {
   return (
     <div className="bg-saffron/90 text-white text-center text-xs sm:text-sm py-1.5 ps-4 pe-9 flex items-center justify-center gap-2 relative">
       <span>
-        {notice.message}
+        {tr("message", notice.message)}
         {notice.linkText && notice.linkUrl && (
           <>
             {" "}
@@ -68,7 +79,7 @@ export function NotificationBanner() {
               {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               className="underline font-semibold text-white hover:text-parchment-100"
             >
-              {notice.linkText}
+              {tr("link", notice.linkText)}
             </a>
           </>
         )}
@@ -76,7 +87,7 @@ export function NotificationBanner() {
       <button
         type="button"
         onClick={dismiss}
-        aria-label="Dismiss notification"
+        aria-label={t("notice_dismiss")}
         className="absolute end-2 top-1/2 -translate-y-1/2 p-1 rounded hover:bg-white/20 transition-colors"
       >
         <svg

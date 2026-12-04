@@ -3,6 +3,7 @@ const hi: Record<string, string> = {
   computed_with: "स्विस एफ़ेमेरिस से गणना · पूर्ण राशि भाव",
 
   nav_kundali: "कुण्डली",
+  nav_home: "मुखपृष्ठ",
   nav_panchang: "पञ्चाङ्ग",
   nav_muhurta: "मुहूर्त",
   nav_transits: "गोचर",
@@ -207,6 +208,19 @@ const hi: Record<string, string> = {
   muhurta_title: "मुहूर्त खोज",
   muhurta_subtitle: "किसी भी कार्य हेतु शुभ समय ज्ञात करें",
   muhurta_purpose: "प्रयोजन",
+  muhurta_purpose_marriage: "विवाह",
+  muhurta_purpose_engagement: "सगाई (वाग्दान)",
+  muhurta_purpose_griha_pravesh: "गृह प्रवेश",
+  muhurta_purpose_bhoomi_pujan: "भूमि पूजन (गृहारम्भ)",
+  muhurta_purpose_property_purchase: "सम्पत्ति क्रय (भूमि / मकान)",
+  muhurta_purpose_vehicle: "वाहन क्रय",
+  muhurta_purpose_gold_purchase: "स्वर्ण / आभूषण क्रय",
+  muhurta_purpose_business: "व्यापार आरम्भ",
+  muhurta_purpose_travel: "यात्रा",
+  muhurta_purpose_education: "विद्यारम्भ",
+  muhurta_purpose_namakarana: "नामकरण",
+  muhurta_purpose_annaprashana: "अन्नप्राशन",
+  muhurta_purpose_medical: "चिकित्सा / शल्यक्रिया",
   muhurta_start_date: "प्रारम्भ दिनांक",
   muhurta_end_date: "अन्तिम दिनांक",
   muhurta_native_filter: "जातक विवरण (वैकल्पिक)",
@@ -581,6 +595,10 @@ const hi: Record<string, string> = {
   dignity_debilitated: "नीच",
 
   footer_privacy: "गोपनीयता",
+  notice_cookies_2026_05_message:
+    "यह साइट आपकी पसंद याद रखने और Google AdSense के विज्ञापन दिखाने के लिए कुकीज़ और लोकल स्टोरेज का उपयोग करती है।",
+  notice_cookies_2026_05_link: "गोपनीयता नीति",
+  notice_dismiss: "सूचना बंद करें",
   footer_terms: "नियम",
 
   gowri_header: "गौरी",

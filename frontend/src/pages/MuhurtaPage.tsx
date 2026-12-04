@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { useI18n } from "@/i18n";
+import { useAstro } from "@/i18n/astro";
 import { CitySearch } from "@/components/common/CitySearch";
 import { MandalaLoader } from "@/components/common/MandalaLoader";
 import { MandalaMark } from "@/components/common/MandalaMark";
@@ -314,7 +315,14 @@ function ShubhMuhuratGrid({ m, tz }: { m: MuhurtaResult; tz?: string }) {
 }
 
 export function MuhurtaPage({ defaultLocation }: { defaultLocation: LocationChoice }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
+  const astro = useAstro();
+  // The backend sends English labels; show the translated one when it exists.
+  const purposeLabel = (id: string, fallback: string) => {
+    const key = `muhurta_purpose_${id}`;
+    const label = t(key);
+    return label === key ? fallback : label;
+  };
 
   // Snapshot URL params once on mount. We seed the form from them and, if a
   // location is present, kick off an initial submit so a shared link renders
@@ -437,7 +445,7 @@ export function MuhurtaPage({ defaultLocation }: { defaultLocation: LocationChoi
     >
       <aside className="lg:col-span-4 xl:col-span-3">
         <div data-testid="muhurta-form" className="card p-3 sm:p-4 lg:p-5 lg:sticky lg:top-20">
-          <h2 className="heading-page">{t("muhurta_title")}</h2>
+          <h1 className="heading-page">{t("muhurta_title")}</h1>
           <p className="meta mb-5">{t("muhurta_subtitle")}</p>
 
           <div className="mb-4">
@@ -450,7 +458,7 @@ export function MuhurtaPage({ defaultLocation }: { defaultLocation: LocationChoi
             >
               {purposes.map((p) => (
                 <option key={p.id} value={p.id}>
-                  {p.label}
+                  {purposeLabel(p.id, p.label)}
                 </option>
               ))}
             </select>
@@ -500,7 +508,7 @@ export function MuhurtaPage({ defaultLocation }: { defaultLocation: LocationChoi
                 <option value="">{t("muhurta_none")}</option>
                 {RASHI_OPTIONS.map((r, i) => (
                   <option key={i} value={i + 1}>
-                    {i + 1}. {r}
+                    {i + 1}. {lang === "en" ? r : astro.sign(/\((.+)\)/.exec(r)?.[1] ?? r)}
                   </option>
                 ))}
               </select>
@@ -517,7 +525,7 @@ export function MuhurtaPage({ defaultLocation }: { defaultLocation: LocationChoi
                 <option value="">{t("muhurta_none")}</option>
                 {NAKSHATRA_OPTIONS.map((n, i) => (
                   <option key={i} value={i + 1}>
-                    {i + 1}. {n}
+                    {i + 1}. {astro.nakshatra(n)}
                   </option>
                 ))}
               </select>
@@ -565,7 +573,7 @@ export function MuhurtaPage({ defaultLocation }: { defaultLocation: LocationChoi
             <div className="flex justify-center mb-4 text-ink-soft">
               <MandalaMark size={56} />
             </div>
-            <p className="eyebrow">Muhurta</p>
+            <p className="eyebrow">{t("nav_muhurta")}</p>
             <h3 className="heading-section mt-1">{t("muhurta_title")}</h3>
             <p className="meta mt-1.5 max-w-md mx-auto">{t("muhurta_subtitle")}</p>
           </div>
@@ -576,7 +584,12 @@ export function MuhurtaPage({ defaultLocation }: { defaultLocation: LocationChoi
             <div data-testid="muhurta-summary" className="card p-3 sm:p-4 lg:p-5">
               <div className="flex items-start justify-between gap-3 flex-wrap">
                 <div>
-                  <p className="eyebrow-accent">{result.purpose_label}</p>
+                  <p className="eyebrow-accent">
+                    {purposeLabel(
+                      purposes.find((p) => p.label === result.purpose_label)?.id ?? "",
+                      result.purpose_label,
+                    )}
+                  </p>
                   <h3 className="heading-section">{t("muhurta_results")}</h3>
                 </div>
                 <ShareLinkButton

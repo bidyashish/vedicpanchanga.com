@@ -3,6 +3,7 @@ const ru: Record<string, string> = {
   computed_with: "Рассчитано с Swiss Ephemeris · Дома по знакам",
 
   nav_kundali: "Кундали",
+  nav_home: "Главная",
   nav_panchang: "Панчанга",
   nav_muhurta: "Мухурта",
   nav_transits: "Транзиты",
@@ -208,6 +209,19 @@ const ru: Record<string, string> = {
   muhurta_title: "Поиск Мухурты",
   muhurta_subtitle: "Найдите благоприятные окна для любого начинания",
   muhurta_purpose: "Цель",
+  muhurta_purpose_marriage: "Свадьба (виваха)",
+  muhurta_purpose_engagement: "Помолвка (вагдана)",
+  muhurta_purpose_griha_pravesh: "Новоселье (гриха-правеша)",
+  muhurta_purpose_bhoomi_pujan: "Закладка дома (бхуми-пуджа)",
+  muhurta_purpose_property_purchase: "Покупка недвижимости (земля / дом)",
+  muhurta_purpose_vehicle: "Покупка транспорта",
+  muhurta_purpose_gold_purchase: "Покупка золота / украшений",
+  muhurta_purpose_business: "Начало дела (вьяпара)",
+  muhurta_purpose_travel: "Путешествие (ятра)",
+  muhurta_purpose_education: "Начало учёбы (видьярамбха)",
+  muhurta_purpose_namakarana: "Наречение имени (намакарана)",
+  muhurta_purpose_annaprashana: "Первое кормление (аннапрашана)",
+  muhurta_purpose_medical: "Лечение / операция",
   muhurta_start_date: "Дата начала",
   muhurta_end_date: "Дата окончания",
   muhurta_native_filter: "Данные рождения (опционально)",
@@ -584,6 +598,10 @@ const ru: Record<string, string> = {
   dignity_debilitated: "Дебилитация",
 
   footer_privacy: "Конфиденциальность",
+  notice_cookies_2026_05_message:
+    "Этот сайт использует куки и локальное хранилище, чтобы запоминать ваши настройки и показывать рекламу Google AdSense.",
+  notice_cookies_2026_05_link: "Политика конфиденциальности",
+  notice_dismiss: "Закрыть уведомление",
   footer_terms: "Условия",
 
   gowri_header: "Гоури",

@@ -143,7 +143,7 @@ export function CalendarPage({ defaultLocation }: { defaultLocation: LocationCho
     <section data-testid="calendar-view" className="pt-3 sm:pt-4 pb-8 space-y-3">
       <div className="card p-3 sm:p-4 lg:p-5">
         <p className="eyebrow-accent">{t("calendar_eyebrow")}</p>
-        <h2 className="heading-page mt-0.5">{t("calendar_title")}</h2>
+        <h1 className="heading-page mt-0.5">{t("calendar_title")}</h1>
         <p className="text-meta text-ink-soft mt-1">{t("calendar_subtitle")}</p>
 
         <div className="mt-4 grid grid-cols-1 md:grid-cols-12 gap-3 items-end">

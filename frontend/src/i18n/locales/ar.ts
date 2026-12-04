@@ -3,6 +3,7 @@ const ar: Record<string, string> = {
   computed_with: "محسوبة بـ Swiss Ephemeris · بيوت الإشارة الكاملة",
 
   nav_kundali: "كونداليني",
+  nav_home: "الرئيسية",
   nav_panchang: "بانشانغا",
   nav_muhurta: "موهورتا",
   nav_transits: "عبور الكواكب",
@@ -207,6 +208,19 @@ const ar: Record<string, string> = {
   muhurta_title: "باحث الموهورتا",
   muhurta_subtitle: "ابحث عن أوقات ميمونة لأي عمل",
   muhurta_purpose: "الغرض",
+  muhurta_purpose_marriage: "الزواج (فيفاها)",
+  muhurta_purpose_engagement: "الخطوبة (فاغدانا)",
+  muhurta_purpose_griha_pravesh: "دخول المنزل الجديد (غريها برافيشا)",
+  muhurta_purpose_bhoomi_pujan: "وضع حجر الأساس (بومي بوجا)",
+  muhurta_purpose_property_purchase: "شراء عقار (أرض / منزل)",
+  muhurta_purpose_vehicle: "شراء مركبة",
+  muhurta_purpose_gold_purchase: "شراء ذهب / مجوهرات",
+  muhurta_purpose_business: "بدء عمل تجاري (فيابارا)",
+  muhurta_purpose_travel: "السفر (ياترا)",
+  muhurta_purpose_education: "بدء التعلّم (فيديارامبها)",
+  muhurta_purpose_namakarana: "حفل التسمية (ناماكارانا)",
+  muhurta_purpose_annaprashana: "الإطعام الأول (أنابراشانا)",
+  muhurta_purpose_medical: "العلاج / الجراحة",
   muhurta_start_date: "تاريخ البداية",
   muhurta_end_date: "تاريخ النهاية",
   muhurta_native_filter: "بيانات المولود (اختياري)",
@@ -582,6 +596,10 @@ const ar: Record<string, string> = {
   dignity_debilitated: "هبوط",
 
   footer_privacy: "الخصوصية",
+  notice_cookies_2026_05_message:
+    "يستخدم هذا الموقع ملفات تعريف الارتباط والتخزين المحلي لتذكّر تفضيلاتك وعرض الإعلانات عبر Google AdSense.",
+  notice_cookies_2026_05_link: "سياسة الخصوصية",
+  notice_dismiss: "إغلاق الإشعار",
   footer_terms: "الشروط",
 
   gowri_header: "غوري",

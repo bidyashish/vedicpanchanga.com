@@ -3,6 +3,7 @@ const zh: Record<string, string> = {
   computed_with: "由 Swiss Ephemeris 计算 · 整宫制",
 
   nav_kundali: "出生星图",
+  nav_home: "首页",
   nav_panchang: "潘查昂迦",
   nav_muhurta: "吉时",
   nav_transits: "凌相",
@@ -207,6 +208,19 @@ const zh: Record<string, string> = {
   muhurta_title: "吉时查询",
   muhurta_subtitle: "为任何活动寻找吉祥时段",
   muhurta_purpose: "用途",
+  muhurta_purpose_marriage: "结婚",
+  muhurta_purpose_engagement: "订婚",
+  muhurta_purpose_griha_pravesh: "入宅（乔迁）",
+  muhurta_purpose_bhoomi_pujan: "动土奠基",
+  muhurta_purpose_property_purchase: "购置房产（土地 / 房屋）",
+  muhurta_purpose_vehicle: "购车",
+  muhurta_purpose_gold_purchase: "购买黄金 / 首饰",
+  muhurta_purpose_business: "开业 / 创业",
+  muhurta_purpose_travel: "出行",
+  muhurta_purpose_education: "启蒙入学",
+  muhurta_purpose_namakarana: "命名礼",
+  muhurta_purpose_annaprashana: "初食礼",
+  muhurta_purpose_medical: "就医 / 手术",
   muhurta_start_date: "起始日期",
   muhurta_end_date: "结束日期",
   muhurta_native_filter: "出生信息(可选)",
@@ -582,6 +596,10 @@ const zh: Record<string, string> = {
   dignity_debilitated: "落陷",
 
   footer_privacy: "隐私",
+  notice_cookies_2026_05_message:
+    "本网站使用浏览器缓存标识和本地存储来记住您的偏好设置，并通过 Google AdSense 展示广告。",
+  notice_cookies_2026_05_link: "隐私政策",
+  notice_dismiss: "关闭通知",
   footer_terms: "条款",
 
   gowri_header: "高里时段",

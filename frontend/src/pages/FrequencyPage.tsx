@@ -300,7 +300,7 @@ export function FrequencyPage() {
       {/* Page header */}
       <div className="card p-3 sm:p-4 lg:p-5">
         <p className="eyebrow-accent">{t("freq_eyebrow")}</p>
-        <h2 className="heading-page mt-0.5">{t("freq_title")}</h2>
+        <h1 className="heading-page mt-0.5">{t("freq_title")}</h1>
         <p className="meta mt-1">{t("freq_subtitle")}</p>
       </div>
 

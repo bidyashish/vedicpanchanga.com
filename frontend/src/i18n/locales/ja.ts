@@ -3,6 +3,7 @@ const ja: Record<string, string> = {
   computed_with: "Swiss Ephemeris で計算 · ホールサインハウス制",
 
   nav_kundali: "クンダリー",
+  nav_home: "ホーム",
   nav_panchang: "パンチャーンガ",
   nav_muhurta: "ムフールタ",
   nav_transits: "トランジット",
@@ -207,6 +208,19 @@ const ja: Record<string, string> = {
   muhurta_title: "ムフールタ検索",
   muhurta_subtitle: "あらゆる行いに吉となる時間帯を探す",
   muhurta_purpose: "目的",
+  muhurta_purpose_marriage: "結婚（ヴィヴァーハ）",
+  muhurta_purpose_engagement: "婚約",
+  muhurta_purpose_griha_pravesh: "新居入り（グリハ・プラヴェーシャ）",
+  muhurta_purpose_bhoomi_pujan: "地鎮祭（ブーミ・プージャ）",
+  muhurta_purpose_property_purchase: "不動産購入（土地 / 家）",
+  muhurta_purpose_vehicle: "車の購入",
+  muhurta_purpose_gold_purchase: "金 / 宝飾品の購入",
+  muhurta_purpose_business: "開業 / 事業開始",
+  muhurta_purpose_travel: "旅行（ヤートラー）",
+  muhurta_purpose_education: "学び始め（ヴィディヤーランバ）",
+  muhurta_purpose_namakarana: "命名式（ナーマカラナ）",
+  muhurta_purpose_annaprashana: "お食い初め（アンナプラーシャナ）",
+  muhurta_purpose_medical: "医療 / 手術",
   muhurta_start_date: "開始日",
   muhurta_end_date: "終了日",
   muhurta_native_filter: "出生情報(任意)",
@@ -583,6 +597,10 @@ const ja: Record<string, string> = {
   dignity_debilitated: "減衰",
 
   footer_privacy: "プライバシー",
+  notice_cookies_2026_05_message:
+    "このサイトは、設定の保存と Google AdSense による広告配信のためにクッキーとローカルストレージを使用します。",
+  notice_cookies_2026_05_link: "プライバシーポリシー",
+  notice_dismiss: "通知を閉じる",
   footer_terms: "利用規約",
 
   gowri_header: "ガウリ時間帯",

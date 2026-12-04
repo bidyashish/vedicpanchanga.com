@@ -3,6 +3,7 @@ const fa: Record<string, string> = {
   computed_with: "محاسبه‌شده با Swiss Ephemeris · خانه‌های کامل برج",
 
   nav_kundali: "کوندالی",
+  nav_home: "خانه",
   nav_panchang: "پنچانگه",
   nav_muhurta: "مهورته",
   nav_transits: "ترانزیت",
@@ -207,6 +208,19 @@ const fa: Record<string, string> = {
   muhurta_title: "یابنده مهورته",
   muhurta_subtitle: "زمان‌های فرخنده برای هر کاری بیابید",
   muhurta_purpose: "مقصود",
+  muhurta_purpose_marriage: "ازدواج (ویواهه)",
+  muhurta_purpose_engagement: "نامزدی (واگدانه)",
+  muhurta_purpose_griha_pravesh: "ورود به خانهٔ نو (گریهه پراوشه)",
+  muhurta_purpose_bhoomi_pujan: "کلنگ‌زنی و پی‌ریزی (بهومی پوجا)",
+  muhurta_purpose_property_purchase: "خرید ملک (زمین / خانه)",
+  muhurta_purpose_vehicle: "خرید وسیلهٔ نقلیه",
+  muhurta_purpose_gold_purchase: "خرید طلا / جواهر",
+  muhurta_purpose_business: "آغاز کسب‌وکار (ویاپاره)",
+  muhurta_purpose_travel: "سفر (یاترا)",
+  muhurta_purpose_education: "آغاز آموزش (ویدیارمبهه)",
+  muhurta_purpose_namakarana: "آیین نام‌گذاری (نامکرنه)",
+  muhurta_purpose_annaprashana: "نخستین خوراک (انّه‌پراشنه)",
+  muhurta_purpose_medical: "درمان / جراحی",
   muhurta_start_date: "تاریخ آغاز",
   muhurta_end_date: "تاریخ پایان",
   muhurta_native_filter: "مشخصات زاده (اختیاری)",
@@ -582,6 +596,10 @@ const fa: Record<string, string> = {
   dignity_debilitated: "هبوط",
 
   footer_privacy: "حریم خصوصی",
+  notice_cookies_2026_05_message:
+    "این سایت برای به خاطر سپردن تنظیمات شما و نمایش تبلیغات Google AdSense از کوکی و حافظهٔ محلی استفاده می‌کند.",
+  notice_cookies_2026_05_link: "سیاست حریم خصوصی",
+  notice_dismiss: "بستن اعلان",
   footer_terms: "شرایط",
 
   gowri_header: "گوری",

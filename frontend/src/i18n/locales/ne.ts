@@ -3,6 +3,7 @@ const ne: Record<string, string> = {
   computed_with: "Swiss Ephemeris बाट गणना · पूर्ण-राशि भाव",
 
   nav_kundali: "कुण्डली",
+  nav_home: "गृहपृष्ठ",
   nav_panchang: "पञ्चाङ्ग",
   nav_muhurta: "मुहूर्त",
   nav_transits: "गोचर",
@@ -207,6 +208,19 @@ const ne: Record<string, string> = {
   muhurta_title: "मुहूर्त खोज",
   muhurta_subtitle: "कुनै पनि कामको लागि शुभ समय पत्ता लगाउनुहोस्",
   muhurta_purpose: "उद्देश्य",
+  muhurta_purpose_marriage: "विवाह",
+  muhurta_purpose_engagement: "स्वयंवर / टीकाटालो (वाग्दान)",
+  muhurta_purpose_griha_pravesh: "गृह प्रवेश",
+  muhurta_purpose_bhoomi_pujan: "भूमि पूजन (गृहारम्भ)",
+  muhurta_purpose_property_purchase: "सम्पत्ति खरिद (जग्गा / घर)",
+  muhurta_purpose_vehicle: "सवारी साधन खरिद",
+  muhurta_purpose_gold_purchase: "सुन / गहना खरिद",
+  muhurta_purpose_business: "व्यापार आरम्भ",
+  muhurta_purpose_travel: "यात्रा",
+  muhurta_purpose_education: "विद्यारम्भ",
+  muhurta_purpose_namakarana: "नामकरण",
+  muhurta_purpose_annaprashana: "अन्नप्राशन (पास्नी)",
+  muhurta_purpose_medical: "उपचार / शल्यक्रिया",
   muhurta_start_date: "सुरु मिति",
   muhurta_end_date: "अन्तिम मिति",
   muhurta_native_filter: "जातक विवरण (वैकल्पिक)",
@@ -581,6 +595,10 @@ const ne: Record<string, string> = {
   dignity_debilitated: "नीच",
 
   footer_privacy: "गोपनीयता",
+  notice_cookies_2026_05_message:
+    "यो साइटले तपाईंका रोजाइ सम्झन र Google AdSense का विज्ञापन देखाउन कुकी र स्थानीय भण्डारण प्रयोग गर्छ।",
+  notice_cookies_2026_05_link: "गोपनीयता नीति",
+  notice_dismiss: "सूचना बन्द गर्नुहोस्",
   footer_terms: "नियम",
 
   gowri_header: "गौरी",

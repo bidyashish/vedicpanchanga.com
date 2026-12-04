@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useI18n } from "@/i18n";
+import { useAstro } from "@/i18n/astro";
 import { CitySearch } from "@/components/common/CitySearch";
 import { MandalaLoader } from "@/components/common/MandalaLoader";
 import { DatePicker } from "@/components/ui/date-picker";
@@ -11,6 +12,7 @@ import type { LocationChoice, TransitEvent, TransitsResponse } from "@/types/api
 
 export function TransitsPage({ defaultLocation }: { defaultLocation: LocationChoice }) {
   const { t } = useI18n();
+  const astro = useAstro();
 
   const [loc, setLoc] = useState<LocationChoice>(defaultLocation);
   const [startDate, setStartDate] = useState<string>(() => todayISO());
@@ -132,7 +134,7 @@ export function TransitsPage({ defaultLocation }: { defaultLocation: LocationCho
           <div className="flex items-baseline justify-between gap-3 flex-wrap mb-3">
             <div>
               <p className="eyebrow-accent">{t("transits_eyebrow")}</p>
-              <h2 className="heading-page mt-0.5">{t("transits_title")}</h2>
+              <h1 className="heading-page mt-0.5">{t("transits_title")}</h1>
               <p className="text-meta text-ink-soft mt-1">{t("transits_subtitle")}</p>
             </div>
           </div>
@@ -229,7 +231,7 @@ export function TransitsPage({ defaultLocation }: { defaultLocation: LocationCho
                           : "bg-parchment-50 text-ink-soft border-parchment-200 hover:border-saffron/30"
                       }`}
                     >
-                      {p}
+                      {astro.planet(p)}
                     </button>
                   );
                 })}

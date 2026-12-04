@@ -3,6 +3,7 @@ const ta: Record<string, string> = {
   computed_with: "Swiss Ephemeris கணக்கீடு · முழு ராசி பாவம்",
 
   nav_kundali: "குண்டலி",
+  nav_home: "முகப்பு",
   nav_panchang: "பஞ்சாங்கம்",
   nav_muhurta: "முகூர்த்தம்",
   nav_transits: "கோசாரம்",
@@ -207,6 +208,19 @@ const ta: Record<string, string> = {
   muhurta_title: "முகூர்த்த தேடல்",
   muhurta_subtitle: "எந்த ஒரு செயலுக்கும் சுபமான நேரத்தைக் கண்டறியவும்",
   muhurta_purpose: "நோக்கம்",
+  muhurta_purpose_marriage: "திருமணம் (விவாகம்)",
+  muhurta_purpose_engagement: "நிச்சயதார்த்தம்",
+  muhurta_purpose_griha_pravesh: "கிரகப் பிரவேசம்",
+  muhurta_purpose_bhoomi_pujan: "பூமி பூஜை (அடிக்கல் நாட்டுதல்)",
+  muhurta_purpose_property_purchase: "சொத்து வாங்குதல் (நிலம் / வீடு)",
+  muhurta_purpose_vehicle: "வாகனம் வாங்குதல்",
+  muhurta_purpose_gold_purchase: "தங்கம் / நகை வாங்குதல்",
+  muhurta_purpose_business: "தொழில் தொடக்கம் (வியாபாரம்)",
+  muhurta_purpose_travel: "பயணம் (யாத்திரை)",
+  muhurta_purpose_education: "வித்யாரம்பம் (கல்வி தொடக்கம்)",
+  muhurta_purpose_namakarana: "பெயர் சூட்டு விழா (நாமகரணம்)",
+  muhurta_purpose_annaprashana: "அன்னப்பிராசனம் (முதல் உணவு)",
+  muhurta_purpose_medical: "மருத்துவம் / அறுவை சிகிச்சை",
   muhurta_start_date: "தொடக்க தேதி",
   muhurta_end_date: "முடிவு தேதி",
   muhurta_native_filter: "ஜாதகர் விவரம் (விருப்பம்)",
@@ -582,6 +596,10 @@ const ta: Record<string, string> = {
   dignity_debilitated: "நீசம்",
 
   footer_privacy: "தனியுரிமை",
+  notice_cookies_2026_05_message:
+    "உங்கள் விருப்பங்களை நினைவில் வைக்கவும் Google AdSense விளம்பரங்களைக் காட்டவும் இந்தத் தளம் குக்கீகளையும் உள்ளூர் சேமிப்பகத்தையும் பயன்படுத்துகிறது.",
+  notice_cookies_2026_05_link: "தனியுரிமைக் கொள்கை",
+  notice_dismiss: "அறிவிப்பை மூடு",
   footer_terms: "விதிமுறைகள்",
 
   gowri_header: "கௌரி",

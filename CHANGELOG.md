@@ -22,6 +22,8 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- **Names left in English in other languages.** Checked every page type on production in all 14 languages. Nakshatra names were in Latin letters in Chinese, Japanese, Russian, Arabic, Persian and Hebrew; tithi, yoga, karana, lunar month, Gowri and karaka names as well in Chinese and Japanese. The Muhurta purpose list, its birth-sign and birth-star pickers, the planet filter on Transits, the cookie notice and the "Home" link on the learn pages were English in every language. All are translated now (22 new keys per locale plus the `astro.ts` name tables).
+- **One `<h1>` on the tool pages.** Muhurta, Transits, Festivals, Calendar and Frequency used an `<h2>` for the page title and had no `<h1>`.
 - **Pravishte, National Nirayana date and Kali year.** Checked against DrikPanchang on 27 dates from 2021 to 2030: Pravishte / Gate was one day behind (the sankranti day is now day 1), the National Nirayana date was one to two days off (it is a fixed civil calendar starting 14 April, not a count from the sankranti), and the Kali year was one ahead and changed on 1 March instead of with the Shaka year. Pinned in `backend/tests/test_calendar_fields_drik.py`.
 - `/api/health` now also reports `ephemeris_source` (`swiss` or `moshier`): the data files being present did not show whether Swiss Ephemeris could actually read them.
 - **Build on a key-protected server.** With `API_KEYS` set, the prerender step got 401 from the backend and quietly wrote an empty home page and no landing pages. It now sends the site's `Origin` (override with `PRERENDER_ORIGIN`, or send a key with `PRERENDER_API_KEY`), so `npm run build` and the update cron work unchanged.

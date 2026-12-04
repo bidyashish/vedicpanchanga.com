@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { useEffect } from "react";
+import { useI18n } from "@/i18n";
 import { localHref } from "@/i18n/paths";
 
 interface CrumbLink {
@@ -19,6 +20,7 @@ interface Props {
 // conventions used by PrivacyPage (max-w-3xl, centered header, breadcrumb nav)
 // so the content pages feel native to the rest of the site.
 export function ArticleLayout({ title, intro, crumbs, children }: Props) {
+  const { t } = useI18n();
   // Head tags come from App (seoForView), in the visitor's language.
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "auto" });
@@ -33,7 +35,7 @@ export function ArticleLayout({ title, intro, crumbs, children }: Props) {
         <p className="text-meta text-ink-soft leading-relaxed">{intro}</p>
         <nav className="pt-1 flex flex-wrap justify-center gap-x-3 gap-y-1 text-mini">
           <a href={localHref("/")} className="text-saffron hover:text-saffron-dark">
-            Home
+            {t("nav_home")}
           </a>
           {crumbs?.map((c) => (
             <span key={c.href} className="inline-flex items-center gap-3">

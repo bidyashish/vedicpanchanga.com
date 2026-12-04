@@ -3,6 +3,7 @@ const fr: Record<string, string> = {
   computed_with: "Calculé avec Swiss Ephemeris · Maisons en signe entier",
 
   nav_kundali: "Kundali",
+  nav_home: "Accueil",
   nav_panchang: "Panchang",
   nav_muhurta: "Muhurta",
   nav_transits: "Transits",
@@ -209,6 +210,19 @@ const fr: Record<string, string> = {
   muhurta_title: "Recherche de Muhurta",
   muhurta_subtitle: "Trouver des fenêtres favorables pour toute entreprise",
   muhurta_purpose: "Objet",
+  muhurta_purpose_marriage: "Mariage (Vivaha)",
+  muhurta_purpose_engagement: "Fiançailles (Sagai / Vagdana)",
+  muhurta_purpose_griha_pravesh: "Griha Pravesha (pendaison de crémaillère)",
+  muhurta_purpose_bhoomi_pujan: "Bhoomi Pujan (première pierre / Griharambha)",
+  muhurta_purpose_property_purchase: "Achat immobilier (terrain / maison)",
+  muhurta_purpose_vehicle: "Achat de véhicule",
+  muhurta_purpose_gold_purchase: "Achat d'or / de bijoux",
+  muhurta_purpose_business: "Affaires / entreprise (Vyapara)",
+  muhurta_purpose_travel: "Voyage (Yatra)",
+  muhurta_purpose_education: "Vidyarambha (début des études)",
+  muhurta_purpose_namakarana: "Cérémonie du nom (Namakarana)",
+  muhurta_purpose_annaprashana: "Annaprashana (premier repas)",
+  muhurta_purpose_medical: "Soins médicaux / chirurgie",
   muhurta_start_date: "Date de début",
   muhurta_end_date: "Date de fin",
   muhurta_native_filter: "Données du natif (optionnel)",
@@ -589,6 +603,10 @@ const fr: Record<string, string> = {
   dignity_debilitated: "Debilite",
 
   footer_privacy: "Confidentialité",
+  notice_cookies_2026_05_message:
+    "Ce site utilise des cookies et le stockage local pour mémoriser vos préférences et diffuser des annonces via Google AdSense.",
+  notice_cookies_2026_05_link: "Politique de confidentialité",
+  notice_dismiss: "Fermer la notification",
   footer_terms: "Conditions",
 
   gowri_header: "Gowri",

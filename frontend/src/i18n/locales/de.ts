@@ -3,6 +3,7 @@ const de: Record<string, string> = {
   computed_with: "Berechnet mit Swiss Ephemeris · Whole-Sign-Häuser",
 
   nav_kundali: "Kundali",
+  nav_home: "Startseite",
   nav_panchang: "Panchang",
   nav_muhurta: "Muhurta",
   nav_transits: "Transite",
@@ -209,6 +210,19 @@ const de: Record<string, string> = {
   muhurta_title: "Muhurta-Suche",
   muhurta_subtitle: "Günstige Zeitfenster für jedes Vorhaben finden",
   muhurta_purpose: "Zweck",
+  muhurta_purpose_marriage: "Hochzeit (Vivaha)",
+  muhurta_purpose_engagement: "Verlobung (Sagai / Vagdana)",
+  muhurta_purpose_griha_pravesh: "Griha Pravesha (Hauseinweihung)",
+  muhurta_purpose_bhoomi_pujan: "Bhoomi Pujan (Grundsteinlegung / Griharambha)",
+  muhurta_purpose_property_purchase: "Immobilienkauf (Grundstück / Haus)",
+  muhurta_purpose_vehicle: "Fahrzeugkauf",
+  muhurta_purpose_gold_purchase: "Gold- / Schmuckkauf",
+  muhurta_purpose_business: "Geschäft / Unternehmung (Vyapara)",
+  muhurta_purpose_travel: "Reise (Yatra)",
+  muhurta_purpose_education: "Vidyarambha (Lernbeginn)",
+  muhurta_purpose_namakarana: "Namensgebung (Namakarana)",
+  muhurta_purpose_annaprashana: "Annaprashana (erste feste Nahrung)",
+  muhurta_purpose_medical: "Medizinische Behandlung / Operation",
   muhurta_start_date: "Startdatum",
   muhurta_end_date: "Enddatum",
   muhurta_native_filter: "Geburtsdaten (optional)",
@@ -586,6 +600,10 @@ const de: Record<string, string> = {
   dignity_debilitated: "Im Fall",
 
   footer_privacy: "Datenschutz",
+  notice_cookies_2026_05_message:
+    "Diese Website verwendet Cookies und lokalen Speicher, um Ihre Einstellungen zu speichern und Anzeigen über Google AdSense auszuliefern.",
+  notice_cookies_2026_05_link: "Datenschutzerklärung",
+  notice_dismiss: "Hinweis schließen",
   footer_terms: "AGB",
 
   gowri_header: "Gowri",

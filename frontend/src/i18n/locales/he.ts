@@ -3,6 +3,7 @@ const he: Record<string, string> = {
   computed_with: "מחושב עם Swiss Ephemeris · בתים שלמים",
 
   nav_kundali: "קונדלי",
+  nav_home: "דף הבית",
   nav_panchang: "פנצ'נגה",
   nav_muhurta: "מוהורתה",
   nav_transits: "מעברי כוכבים",
@@ -207,6 +208,19 @@ const he: Record<string, string> = {
   muhurta_title: "מאתר מוהורתה",
   muhurta_subtitle: "מצא חלונות זמן מבורכים לכל מעשה",
   muhurta_purpose: "מטרה",
+  muhurta_purpose_marriage: "נישואין (ויוואהה)",
+  muhurta_purpose_engagement: "אירוסין (וגדאנה)",
+  muhurta_purpose_griha_pravesh: "כניסה לבית חדש (גריהה פרוושה)",
+  muhurta_purpose_bhoomi_pujan: "הנחת אבן הפינה (בהומי פוג'ה)",
+  muhurta_purpose_property_purchase: "רכישת נכס (קרקע / בית)",
+  muhurta_purpose_vehicle: "רכישת רכב",
+  muhurta_purpose_gold_purchase: "רכישת זהב / תכשיטים",
+  muhurta_purpose_business: "פתיחת עסק (ויאפארה)",
+  muhurta_purpose_travel: "נסיעה (יאטרה)",
+  muhurta_purpose_education: "תחילת לימודים (וידיארמבהה)",
+  muhurta_purpose_namakarana: "טקס מתן שם (נאמקרנה)",
+  muhurta_purpose_annaprashana: "האכלה ראשונה (אנפראשנה)",
+  muhurta_purpose_medical: "טיפול רפואי / ניתוח",
   muhurta_start_date: "תאריך התחלה",
   muhurta_end_date: "תאריך סיום",
   muhurta_native_filter: "פרטי הילוד (אופציונלי)",
@@ -582,6 +596,10 @@ const he: Record<string, string> = {
   dignity_debilitated: "חולשה",
 
   footer_privacy: "פרטיות",
+  notice_cookies_2026_05_message:
+    "אתר זה משתמש בעוגיות ובאחסון מקומי כדי לזכור את ההעדפות שלך ולהציג מודעות דרך Google AdSense.",
+  notice_cookies_2026_05_link: "מדיניות פרטיות",
+  notice_dismiss: "סגירת ההודעה",
   footer_terms: "תנאים",
 
   gowri_header: "גוורי",

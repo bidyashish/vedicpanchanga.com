@@ -223,7 +223,7 @@ export function FestivalsPage({ defaultLocation }: { defaultLocation: LocationCh
         <div className="flex items-baseline justify-between gap-3 flex-wrap">
           <div>
             <p className="eyebrow-accent">{t("festivals_eyebrow")}</p>
-            <h2 className="heading-page mt-0.5">{t("festivals_title")}</h2>
+            <h1 className="heading-page mt-0.5">{t("festivals_title")}</h1>
             <p className="text-meta text-ink-soft mt-1">{t("festivals_subtitle")}</p>
           </div>
         </div>

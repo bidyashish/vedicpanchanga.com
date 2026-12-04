@@ -3,6 +3,7 @@ const bn: Record<string, string> = {
   computed_with: "Swiss Ephemeris দ্বারা গণনা · পূর্ণ-রাশি ভাব",
 
   nav_kundali: "কুণ্ডলী",
+  nav_home: "প্রথম পাতা",
   nav_panchang: "পঞ্জিকা",
   nav_muhurta: "মুহূর্ত",
   nav_transits: "গোচর",
@@ -207,6 +208,19 @@ const bn: Record<string, string> = {
   muhurta_title: "মুহূর্ত অনুসন্ধান",
   muhurta_subtitle: "যেকোনো কাজের জন্য শুভ সময় খুঁজুন",
   muhurta_purpose: "প্রয়োজন",
+  muhurta_purpose_marriage: "বিবাহ",
+  muhurta_purpose_engagement: "বাগদান (আশীর্বাদ)",
+  muhurta_purpose_griha_pravesh: "গৃহপ্রবেশ",
+  muhurta_purpose_bhoomi_pujan: "ভূমি পূজা (গৃহারম্ভ)",
+  muhurta_purpose_property_purchase: "সম্পত্তি ক্রয় (জমি / বাড়ি)",
+  muhurta_purpose_vehicle: "যানবাহন ক্রয়",
+  muhurta_purpose_gold_purchase: "সোনা / গহনা ক্রয়",
+  muhurta_purpose_business: "ব্যবসা আরম্ভ",
+  muhurta_purpose_travel: "যাত্রা",
+  muhurta_purpose_education: "বিদ্যারম্ভ (হাতেখড়ি)",
+  muhurta_purpose_namakarana: "নামকরণ",
+  muhurta_purpose_annaprashana: "অন্নপ্রাশন",
+  muhurta_purpose_medical: "চিকিৎসা / অস্ত্রোপচার",
   muhurta_start_date: "শুরুর তারিখ",
   muhurta_end_date: "শেষ তারিখ",
   muhurta_native_filter: "জাতকের তথ্য (ঐচ্ছিক)",
@@ -581,6 +595,10 @@ const bn: Record<string, string> = {
   dignity_debilitated: "নীচ",
 
   footer_privacy: "গোপনীয়তা",
+  notice_cookies_2026_05_message:
+    "আপনার পছন্দ মনে রাখতে এবং Google AdSense-এর বিজ্ঞাপন দেখাতে এই সাইট কুকি ও লোকাল স্টোরেজ ব্যবহার করে।",
+  notice_cookies_2026_05_link: "গোপনীয়তা নীতি",
+  notice_dismiss: "বিজ্ঞপ্তি বন্ধ করুন",
   footer_terms: "শর্তাবলী",
 
   gowri_header: "গৌরী",
