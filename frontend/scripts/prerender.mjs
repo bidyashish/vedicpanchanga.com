@@ -74,6 +74,15 @@ const {
 } = await import(pathToFileURL(path.join(ssrOut, "entry-prerender.js")).href);
 
 const base = process.env.PRERENDER_BACKEND_URL ?? "http://127.0.0.1:8001";
+// The backend may require an API key (backend/auth.py, API_KEYS). The build is
+// the site's own frontend, so it identifies itself the way the browser does:
+// with the site's Origin, which auth.py exempts by default. Set
+// PRERENDER_ORIGIN when AUTH_EXEMPT_ORIGINS was changed, or PRERENDER_API_KEY
+// to send a key instead.
+const authHeaders = {
+  Origin: process.env.PRERENDER_ORIGIN ?? "https://vedicpanchanga.com",
+  ...(process.env.PRERENDER_API_KEY ? { "X-API-Key": process.env.PRERENDER_API_KEY } : {}),
+};
 
 /** Today's panchang for the default city, or null when no backend answers. */
 async function fetchPanchangSnapshot() {
@@ -89,6 +98,7 @@ async function fetchPanchangSnapshot() {
   });
   try {
     const res = await fetch(`${base}/api/get-panchang?${qs}`, {
+      headers: authHeaders,
       signal: AbortSignal.timeout(15000),
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -212,7 +222,7 @@ if (snapshot) await writeFile(path.join(dist, "prerender-date.txt"), `${snapshot
 async function api(pathAndQuery, body) {
   const res = await fetch(`${base}/api${pathAndQuery}`, {
     method: body ? "POST" : "GET",
-    headers: body ? { "Content-Type": "application/json" } : undefined,
+    headers: body ? { ...authHeaders, "Content-Type": "application/json" } : authHeaders,
     body: body ? JSON.stringify(body) : undefined,
     signal: AbortSignal.timeout(180000),
   });
