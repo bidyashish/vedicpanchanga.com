@@ -1,3 +1,4 @@
+import { localHref } from "@/i18n/paths";
 // Helpers for reading user input from the URL query string and writing it back
 // after a successful submit. Each page owns its parameter schema; this module
 // only provides typed parsers + a single writer that keeps URLs short.
@@ -58,5 +59,5 @@ function buildSearch(entries: QueryEntries): string {
 // than a hardcoded production hostname.
 export function shareUrlFor(path: string, entries: QueryEntries): string {
   if (typeof window === "undefined") return path + buildSearch(entries);
-  return window.location.origin + path + buildSearch(entries);
+  return window.location.origin + localHref(path) + buildSearch(entries);
 }

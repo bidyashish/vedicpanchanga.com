@@ -6,6 +6,7 @@ import { MandalaLoader } from "@/components/common/MandalaLoader";
 import { Switch } from "@/components/ui/switch";
 import { fetchFestivals } from "@/lib/api";
 import { festivalTheme } from "@/lib/festivalThemes";
+import { localHref } from "@/i18n/paths";
 import { landingPath, parseLandingPath } from "@/lib/landing";
 import { formatShortDate, formatTimeWithDate, localeFor, todayISOInTz } from "@/lib/format";
 import type { FestivalEvent, FestivalPeriod, FestivalsResponse, LocationChoice } from "@/types/api";
@@ -484,7 +485,7 @@ function HeroCard({
     id: event.id,
     year: Number(event.date.slice(0, 4)),
   });
-  const pageHref = parseLandingPath(pagePath) ? pagePath : null;
+  const pageHref = parseLandingPath(pagePath) ? localHref(pagePath) : null;
   return (
     <article
       data-testid={`festival-hero-${event.id}`}

@@ -1,3 +1,4 @@
+import { localHref } from "@/i18n/paths";
 import { useEffect } from "react";
 import { Section } from "@/components/panchang/Section";
 import { SUPPORT_EMAIL, CONTACT_EMAIL } from "@/lib/contact";
@@ -24,13 +25,13 @@ export function TermsPage() {
         </h1>
         <p className="text-mini text-ink-soft">Last updated: October 2026</p>
         <nav className="pt-2 flex flex-wrap justify-center gap-x-3 gap-y-1 text-mini">
-          <a href="/" className="text-saffron hover:text-saffron-dark">
+          <a href={localHref("/")} className="text-saffron hover:text-saffron-dark">
             Home
           </a>
           <span aria-hidden="true" className="text-ink-soft">
             ·
           </span>
-          <a href="/privacy" className="text-saffron hover:text-saffron-dark">
+          <a href={localHref("/privacy")} className="text-saffron hover:text-saffron-dark">
             Privacy Policy
           </a>
           <span aria-hidden="true" className="text-ink-soft">
@@ -47,7 +48,10 @@ export function TermsPage() {
           <p>
             By accessing or using <strong>vedicpanchanga.com</strong> (the "site"), you agree to be
             bound by these Terms of Use and the{" "}
-            <a href="/privacy" className="text-saffron hover:text-saffron-dark underline">
+            <a
+              href={localHref("/privacy")}
+              className="text-saffron hover:text-saffron-dark underline"
+            >
               Privacy Policy
             </a>
             . If you do not agree, please do not use the site.
@@ -217,7 +221,10 @@ export function TermsPage() {
             partners; Premium subscribers are not shown them. We do not endorse and are not
             responsible for the content of third-party advertisements or the products and services
             they promote. See the{" "}
-            <a href="/privacy" className="text-saffron hover:text-saffron-dark underline">
+            <a
+              href={localHref("/privacy")}
+              className="text-saffron hover:text-saffron-dark underline"
+            >
               Privacy Policy
             </a>{" "}
             for details on cookies and ad personalization.

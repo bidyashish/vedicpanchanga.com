@@ -1195,6 +1195,32 @@ const de: Record<string, string> = {
   landing_link_marriage: "Hochzeits-Muhurta {0}",
   landing_link_griha: "Griha-Pravesh-Muhurta {0}",
   landing_link_ekadashi: "Ekadashi {0}",
+  seo_panchang_title:
+    "Panchang heute - Kostenloser vedischer Kalender, Kundali und Muhurta · VedicPanchanga",
+  seo_panchang_desc:
+    "Das heutige Panchang kostenlos: Tithi, Nakshatra, Yoga, Karana, Sonnenaufgang und Sonnenuntergang, Rahu Kala und günstige Zeiten. Dazu vedisches Geburtshoroskop (Kundali), Vimshottari Dasha, Teilhoroskope und Muhurta-Suche. Präzise berechnet mit Lahiri-Ayanamsa.",
+  seo_kundali_title:
+    "Kostenloses Kundali - Vedisches Geburtshoroskop im nord- und südindischen Stil · VedicPanchanga",
+  seo_kundali_desc:
+    "Erstelle dein Kundali (vedisches Geburtshoroskop) im nord- oder südindischen Stil: Planetenpositionen, 16 Teilhoroskope, Vimshottari Dasha und Ashtakavarga. Lahiri-Ayanamsa, präzise astronomische Berechnung.",
+  seo_muhurta_title: "Muhurta-Suche - Günstige Zeiten für jedes Vorhaben · VedicPanchanga",
+  seo_muhurta_desc:
+    "Finde günstige Muhurtas nach Anlass, Zeitraum und Ort: Hochzeit, Einzug ins neue Haus, Fahrzeugkauf und mehr. Jeder Tag erhält eine begründete Bewertung, mit Chandrabalam und Tarabalam.",
+  seo_transits_title:
+    "Planetentransite - Zeichenwechsel, Nakshatra-Wechsel und Rückläufigkeit · VedicPanchanga",
+  seo_transits_desc:
+    "Jahresübersicht der vedischen Planetentransite: Zeichenwechsel, Nakshatra-Wechsel sowie Beginn und Ende der Rückläufigkeit für alle Planeten, darunter Saturn, Jupiter, Rahu und Ketu. Lahiri-Ayanamsa.",
+  seo_festivals_title:
+    "Hinduistischer Festkalender - Genaue Termine und Puja-Zeiten für deine Stadt · VedicPanchanga",
+  seo_festivals_desc:
+    "Hinduistischer Festkalender, berechnet für deine Stadt: Diwali, Holi, Navratri, Durga Puja, Ekadashi, Sankranti, Finsternisse und Pitru Paksha, mit der örtlichen Tithi- und Puja-Zeit.",
+  seo_calendar_title: "Tages- und Monatskalender - Panchang, Tithi, Nakshatra · VedicPanchanga",
+  seo_calendar_desc:
+    "Hinduistischer und tamilischer Kalender für deine Stadt: Monatsraster mit tamilischem Datum, Tithi, Nakshatra, Fastentagen und Festen, dazu das vollständige Tages-Panchang mit Rahu Kalam und den übrigen ungünstigen Zeiten.",
+  seo_frequency_title:
+    "Kostenloser Heilfrequenz-Generator - Solfeggio, Chakren, OM und Navagraha-Töne · VedicPanchanga",
+  seo_frequency_desc:
+    "Kostenloser Online-Generator für Heilfrequenzen: Solfeggio-Töne (174-963 Hz), Frequenzen der 7 Chakren, OM (136.1 Hz), Planetentöne der Navagraha, Schumann-Resonanz sowie weißes, rosa und braunes Rauschen zur Meditation. Kein Download nötig.",
 };
 
 export default de;

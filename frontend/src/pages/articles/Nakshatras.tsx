@@ -3,8 +3,6 @@ import { Section } from "@/components/panchang/Section";
 import { richText } from "@/lib/richText";
 import { ArticleLayout } from "./ArticleLayout";
 
-const SITE = "https://vedicpanchanga.com";
-
 export function Nakshatras() {
   const { t } = useI18n();
   return (
@@ -15,14 +13,6 @@ export function Nakshatras() {
         { label: t("link_kundali_calc"), href: "/kundali" },
         { label: t("learn_dasha_title"), href: "/learn/dasha" },
       ]}
-      seo={{
-        title: "The 27 Nakshatras: Your Vedic Birth Star Explained · Vedic Panchanga",
-        description:
-          "A beginner's guide to the 27 nakshatras (lunar mansions): what your janma nakshatra or birth star means, the four padas, and how nakshatras drive dasha, matching and muhurta.",
-        canonical: `${SITE}/learn/nakshatras`,
-        keywords:
-          "nakshatra, 27 nakshatras, lunar mansions, birth star, janma nakshatra, pada, naksha tra meaning, vedic astrology star",
-      }}
     >
       <Section title={t("art_naks_h1")}>
         <div className="space-y-3 text-meta text-ink leading-relaxed">

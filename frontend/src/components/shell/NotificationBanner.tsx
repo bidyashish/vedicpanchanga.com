@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { localHref } from "@/i18n/paths";
 import notifications from "@/notifications.json";
 
 interface Notice {
@@ -63,7 +64,7 @@ export function NotificationBanner() {
           <>
             {" "}
             <a
-              href={notice.linkUrl}
+              href={isExternal ? notice.linkUrl : localHref(notice.linkUrl)}
               {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               className="underline font-semibold text-white hover:text-parchment-100"
             >

@@ -62,6 +62,13 @@ needs a rebuild. Restarting the dev server is not enough.
 | `/account`                                                        | Profile, plan, saved charts (noindex, no ads)  |
 | `/privacy`, `/terms`                                              | Legal pages (no ads)                           |
 
+Languages have their own URLs: English at the root, the other 13 under
+`/<lang>/` (`/hi/`, `/ta/kundali`). `src/i18n/paths.ts` holds the helpers
+(`splitLangPath`, `withLang`, `localHref`); build internal links with
+`useI18n().href(path)`. The build writes every page once per language to
+`dist/<lang>/...` with translated head tags, `hreflang` links and sitemap
+entries (about 1,440 HTML files, 60 MB).
+
 Search landing pages (`lib/landing.ts`, `pages/LandingPage.tsx`) sit outside
 the nav: `/marriage-muhurat-<year>`, `/griha-pravesh-muhurat-<year>`,
 `/ekadashi-<year>` and `/festivals/<festival-id>-<year>` (one per major

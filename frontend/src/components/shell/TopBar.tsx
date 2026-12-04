@@ -21,22 +21,26 @@ const LEARN_META: { id: View; labelKey: string; href: string }[] = [
 const LEARN_IDS = new Set<View>(LEARN_META.map((l) => l.id));
 
 export function TopBar({ view, setView }: { view: View; setView: (v: View) => void }) {
-  const { t } = useI18n();
+  const { t, href } = useI18n();
   const auth = useAuth();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [learnOpen, setLearnOpen] = useState(false);
   const learnRef = useRef<HTMLDivElement>(null);
 
   const tabs: { id: View; label: string; href: string }[] = [
-    { id: "panchang", label: t("nav_panchang"), href: "/" },
-    { id: "kundali", label: t("nav_kundali"), href: "/kundali" },
-    { id: "muhurta", label: t("nav_muhurta"), href: "/muhurta" },
-    { id: "transits", label: t("nav_transits"), href: "/transits" },
-    { id: "festivals", label: t("nav_festivals"), href: "/festivals" },
-    { id: "calendar", label: t("nav_calendar"), href: "/calendar" },
-    { id: "frequency", label: t("nav_frequency"), href: "/frequency" },
+    { id: "panchang", label: t("nav_panchang"), href: href("/") },
+    { id: "kundali", label: t("nav_kundali"), href: href("/kundali") },
+    { id: "muhurta", label: t("nav_muhurta"), href: href("/muhurta") },
+    { id: "transits", label: t("nav_transits"), href: href("/transits") },
+    { id: "festivals", label: t("nav_festivals"), href: href("/festivals") },
+    { id: "calendar", label: t("nav_calendar"), href: href("/calendar") },
+    { id: "frequency", label: t("nav_frequency"), href: href("/frequency") },
   ];
-  const learnLinks = LEARN_META.map((l) => ({ id: l.id, label: t(l.labelKey), href: l.href }));
+  const learnLinks = LEARN_META.map((l) => ({
+    id: l.id,
+    label: t(l.labelKey),
+    href: href(l.href),
+  }));
 
   const learnActive = LEARN_IDS.has(view);
 
@@ -93,7 +97,7 @@ export function TopBar({ view, setView }: { view: View; setView: (v: View) => vo
       <div className="max-w-screen-3xl mx-auto px-3 sm:px-5 lg:px-7 h-12 sm:h-14 flex items-center gap-2 sm:gap-6">
         {/* Brand */}
         <a
-          href="/"
+          href={href("/")}
           data-testid="brand-logo"
           className="flex items-center gap-2 shrink-0 no-underline text-ink-soft"
           aria-label="VedicPanchanga home"
@@ -294,7 +298,7 @@ export function TopBar({ view, setView }: { view: View; setView: (v: View) => vo
                 <li>
                   {auth.user ? (
                     <a
-                      href="/account"
+                      href={href("/account")}
                       data-testid="mnav-account"
                       onClick={(e) => onNavClick(e, "account")}
                       aria-current={view === "account" ? "page" : undefined}

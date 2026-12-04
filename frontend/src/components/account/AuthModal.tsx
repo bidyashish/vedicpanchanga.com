@@ -11,7 +11,7 @@ type Mode = AuthModalMode | "forgot";
 // useAuth().openAuthModal(). Google button on top (when configured), email +
 // password underneath. Errors arrive as backend codes and are localized here.
 export function AuthModal() {
-  const { t, lang } = useI18n();
+  const { t, lang, href } = useI18n();
   const auth = useAuth();
   const { modal, closeAuthModal, config } = auth;
   const [mode, setMode] = useState<Mode>(modal.mode);
@@ -260,11 +260,11 @@ export function AuthModal() {
             {mode === "signup" && (
               <p className="text-mini text-ink-soft pt-1">
                 {t("auth_terms_notice").split("{0}")[0]}
-                <a href="/terms" className="underline hover:text-ink">
+                <a href={href("/terms")} className="underline hover:text-ink">
                   {t("footer_terms")}
                 </a>
                 {t("auth_terms_notice").split("{0}")[1]?.split("{1}")[0]}
-                <a href="/privacy" className="underline hover:text-ink">
+                <a href={href("/privacy")} className="underline hover:text-ink">
                   {t("footer_privacy")}
                 </a>
                 {t("auth_terms_notice").split("{1}")[1]}

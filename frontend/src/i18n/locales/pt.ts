@@ -1187,6 +1187,33 @@ const pt: Record<string, string> = {
   landing_link_marriage: "Muhurta de casamento {0}",
   landing_link_griha: "Muhurta de Griha Pravesh {0}",
   landing_link_ekadashi: "Ekadashi {0}",
+  seo_panchang_title:
+    "Panchang de hoje - Calendário védico grátis, Kundali e Muhurta · VedicPanchanga",
+  seo_panchang_desc:
+    "Veja grátis o panchang de hoje: tithi, nakshatra, yoga, karana, nascer e pôr do Sol, Rahu Kala e horários auspiciosos. E ainda mapa natal védico (Kundali), Vimshottari Dasha, mapas divisionais e busca de muhurta. Cálculo preciso com ayanamsa Lahiri.",
+  seo_kundali_title:
+    "Kundali grátis - Mapa natal védico no estilo do norte e do sul da Índia · VedicPanchanga",
+  seo_kundali_desc:
+    "Gere o seu Kundali (mapa natal védico) no estilo do norte ou do sul da Índia: posições planetárias, 16 mapas divisionais, Vimshottari Dasha e Ashtakavarga. Ayanamsa Lahiri e cálculo astronômico preciso.",
+  seo_muhurta_title:
+    "Busca de Muhurta - Horários auspiciosos para qualquer atividade · VedicPanchanga",
+  seo_muhurta_desc:
+    "Encontre muhurtas auspiciosos por finalidade, datas e local: casamento, entrada na casa nova, compra de veículo e mais. Cada dia recebe uma pontuação com os motivos, com Chandrabalam e Tarabalam.",
+  seo_transits_title:
+    "Trânsitos planetários - Mudanças de signo, de nakshatra e retrogradações · VedicPanchanga",
+  seo_transits_desc:
+    "Linha do tempo anual dos trânsitos planetários védicos: ingressos nos signos, mudanças de nakshatra e início e fim das retrogradações de todos os planetas, incluindo Saturno, Júpiter, Rahu e Ketu. Ayanamsa Lahiri.",
+  seo_festivals_title:
+    "Calendário de festivais hindus - Datas exatas e horários de puja para a sua cidade · VedicPanchanga",
+  seo_festivals_desc:
+    "Calendário de festivais hindus calculado para a sua cidade: Diwali, Holi, Navratri, Durga Puja, Ekadashi, Sankranti, eclipses e Pitru Paksha, com o horário local do tithi e da puja.",
+  seo_calendar_title: "Calendário diário e mensal - Panchang, tithi e nakshatra · VedicPanchanga",
+  seo_calendar_desc:
+    "Calendário hindu e tâmil para a sua cidade: grade mensal com data tâmil, tithi, nakshatra, dias de jejum e festivais, além do panchang diário completo com Rahu Kalam e os demais períodos desfavoráveis.",
+  seo_frequency_title:
+    "Gerador gratuito de frequências de cura - Solfeggio, chakras, OM e tons dos Navagraha · VedicPanchanga",
+  seo_frequency_desc:
+    "Gerador online gratuito de frequências de cura: tons Solfeggio (174-963 Hz), frequências dos 7 chakras, OM (136.1 Hz), tons planetários dos Navagraha, ressonância Schumann e ruído branco, rosa e marrom para meditar. Sem downloads.",
 };
 
 export default pt;

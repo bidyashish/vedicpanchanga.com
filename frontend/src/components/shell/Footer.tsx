@@ -6,7 +6,7 @@ const GITHUB_URL = "https://github.com/bidyashish/vedicpanchanga.com";
 const INSTAGRAM_URL = "https://www.instagram.com/vedicpanchanga/";
 
 export function Footer() {
-  const { t } = useI18n();
+  const { t, href } = useI18n();
   // Search landing pages for this year and the next (see lib/landing.ts).
   const thisYear = new Date().getFullYear();
   const popular: Array<{ route: LandingRoute; label: string }> = [thisYear, thisYear + 1].flatMap(
@@ -30,7 +30,7 @@ export function Footer() {
       <div className="max-w-screen-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <p className="text-center text-mini text-ink-soft">
           {t("computed_with")} ·{" "}
-          <a href="/" className="text-saffron hover:text-saffron-dark font-semibold">
+          <a href={href("/")} className="text-saffron hover:text-saffron-dark font-semibold">
             vedicpanchanga.com
           </a>
         </p>
@@ -39,31 +39,31 @@ export function Footer() {
           className="mt-3 text-center text-mini text-ink-soft flex flex-wrap justify-center items-center gap-x-3 gap-y-1"
         >
           <span className="font-semibold text-ink">{t("learn_menu")}:</span>
-          <a href="/learn/kundali" className="hover:text-saffron-dark hover:underline">
+          <a href={href("/learn/kundali")} className="hover:text-saffron-dark hover:underline">
             {t("learn_kundali_title")}
           </a>
           <span aria-hidden="true">·</span>
-          <a href="/learn/planets" className="hover:text-saffron-dark hover:underline">
+          <a href={href("/learn/planets")} className="hover:text-saffron-dark hover:underline">
             {t("learn_planets_title")}
           </a>
           <span aria-hidden="true">·</span>
-          <a href="/learn/panchang" className="hover:text-saffron-dark hover:underline">
+          <a href={href("/learn/panchang")} className="hover:text-saffron-dark hover:underline">
             {t("learn_panchang_title")}
           </a>
           <span aria-hidden="true">·</span>
-          <a href="/learn/dasha" className="hover:text-saffron-dark hover:underline">
+          <a href={href("/learn/dasha")} className="hover:text-saffron-dark hover:underline">
             {t("learn_dasha_title")}
           </a>
           <span aria-hidden="true">·</span>
-          <a href="/learn/nakshatras" className="hover:text-saffron-dark hover:underline">
+          <a href={href("/learn/nakshatras")} className="hover:text-saffron-dark hover:underline">
             {t("learn_nakshatras_title")}
           </a>
           <span aria-hidden="true">·</span>
-          <a href="/learn/rashi" className="hover:text-saffron-dark hover:underline">
+          <a href={href("/learn/rashi")} className="hover:text-saffron-dark hover:underline">
             {t("learn_rashi_title")}
           </a>
           <span aria-hidden="true">·</span>
-          <a href="/learn/vargas" className="hover:text-saffron-dark hover:underline">
+          <a href={href("/learn/vargas")} className="hover:text-saffron-dark hover:underline">
             {t("learn_vargas_title")}
           </a>
         </nav>
@@ -75,7 +75,7 @@ export function Footer() {
           {popular.map(({ route, label }) => (
             <a
               key={landingPath(route)}
-              href={landingPath(route)}
+              href={href(landingPath(route))}
               className="hover:text-saffron-dark hover:underline"
             >
               {label}
@@ -83,11 +83,11 @@ export function Footer() {
           ))}
         </nav>
         <p className="mt-2 text-center text-mini text-ink-soft flex flex-wrap justify-center items-center gap-x-3 gap-y-1">
-          <a href="/privacy" className="hover:text-saffron-dark hover:underline">
+          <a href={href("/privacy")} className="hover:text-saffron-dark hover:underline">
             {t("footer_privacy")}
           </a>
           <span aria-hidden="true">·</span>
-          <a href="/terms" className="hover:text-saffron-dark hover:underline">
+          <a href={href("/terms")} className="hover:text-saffron-dark hover:underline">
             {t("footer_terms")}
           </a>
           <span aria-hidden="true">·</span>

@@ -1205,6 +1205,31 @@ const en: Record<string, string> = {
   landing_link_marriage: "Marriage Muhurat {0}",
   landing_link_griha: "Griha Pravesh Muhurat {0}",
   landing_link_ekadashi: "Ekadashi {0}",
+  seo_panchang_title: "Vedic Panchanga - Free Drik Panchang, Kundali & Muhurta Calculator",
+  seo_panchang_desc:
+    "Free Vedic Panchanga calculator: daily Drik Panchang, North & South Indian Kundali (birth chart), Vimshottari Dasha, divisional charts, and Muhurta finder. Sidereal Lahiri, Swiss Ephemeris precision.",
+  seo_kundali_title: "Free Kundali - North & South Indian Birth Chart Calculator · Vedic Panchanga",
+  seo_kundali_desc:
+    "Generate a Kundali (Vedic birth chart) in North or South Indian style: planetary positions, 16 divisional charts, Vimshottari Dasha, Ashtakavarga. Lahiri ayanamsa, Swiss Ephemeris precision.",
+  seo_muhurta_title: "Muhurta Finder - Auspicious Timings for Any Undertaking · Vedic Panchanga",
+  seo_muhurta_desc:
+    "Find auspicious muhurta windows by purpose, date range and location. Purpose-based scoring with explainable reasons; native filters for Chandrabalam and Tarabalam.",
+  seo_transits_title:
+    "Planetary Transits - Sign, Nakshatra & Retrograde Timeline · Vedic Panchanga",
+  seo_transits_desc:
+    "Year-long Vedic planetary transit timeline: sign ingresses, nakshatra changes, retrograde stations for all 12 planets including Uranus, Neptune, Pluto. Sidereal Lahiri.",
+  seo_festivals_title:
+    "Hindu Festival Calendar - Exact Dates & Puja Timings for Your City · Vedic Panchanga",
+  seo_festivals_desc:
+    "Hindu festival calendar computed for your city: Diwali, Holi, Navratri, Durga Puja, Ekadashi, Sankranti, eclipses and Pitru Paksha Shraddha dates with exact local tithi and puja timings, in 15 languages.",
+  seo_calendar_title:
+    "Tamil Daily & Monthly Calendar - Panchangam, Tithi, Nakshatra · Vedic Panchanga",
+  seo_calendar_desc:
+    "Tamil and Hindu calendar for your city: a month grid with Tamil date, tithi, nakshatra, Pradosham, Ekadashi, Shashti, Krittikai and festival markers, plus the full daily Panchangam with Rahu Kalam, Yamagandam, Gulikai and Chandrashtama.",
+  seo_frequency_title:
+    "Free Healing Frequency Generator - Solfeggio, Chakra, OM & Navagraha Tones · Vedic Panchanga",
+  seo_frequency_desc:
+    "Free online healing frequency generator with Solfeggio tones (174-963 Hz), 7 Chakra frequencies, Vedic OM (136.1 Hz), Navagraha planetary tones, Schumann resonance, and White/Pink/Brown noise. Sine, square, sawtooth and triangle waveforms. No download needed.",
 };
 
 export default en;

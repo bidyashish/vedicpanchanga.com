@@ -3,8 +3,6 @@ import { Section } from "@/components/panchang/Section";
 import { richText } from "@/lib/richText";
 import { ArticleLayout } from "./ArticleLayout";
 
-const SITE = "https://vedicpanchanga.com";
-
 export function MoonSignVsSunSign() {
   const { t } = useI18n();
   return (
@@ -15,14 +13,6 @@ export function MoonSignVsSunSign() {
         { label: t("link_kundali_calc"), href: "/kundali" },
         { label: t("learn_nakshatras_title"), href: "/learn/nakshatras" },
       ]}
-      seo={{
-        title: "Moon Sign vs Sun Sign: Why Vedic Astrology Uses the Moon · Vedic Panchanga",
-        description:
-          "Why your Vedic Moon sign (Chandra Rashi) differs from your Western Sun sign: the sidereal vs tropical zodiac, the ayanamsa, and which sign to read for what.",
-        canonical: `${SITE}/learn/rashi`,
-        keywords:
-          "moon sign vs sun sign, chandra rashi, rashi, sidereal vs tropical, ayanamsa, vedic vs western astrology, moon sign meaning",
-      }}
     >
       <Section title={t("art_rashi_h1")}>
         <div className="space-y-3 text-meta text-ink leading-relaxed">

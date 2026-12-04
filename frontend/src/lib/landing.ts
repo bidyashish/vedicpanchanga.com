@@ -6,7 +6,9 @@
 //
 //   /marriage-muhurat-<year>        /griha-pravesh-muhurat-<year>
 //   /ekadashi-<year>                /festivals/<festival-id>-<year>
-import en from "@/i18n/locales/en";
+import { translations } from "@/i18n";
+import { withLang } from "@/i18n/paths";
+import { langAlternates, type RouteSeo } from "@/lib/seo";
 import type { FestivalEvent, FestivalsResponse, LocationChoice, MuhurtaResult } from "@/types/api";
 
 const SITE = "https://vedicpanchanga.com";
@@ -43,7 +45,7 @@ const NO_PAGE = new Set(["sankranti", "purnima", "amavasya"]);
 /** English festival name for an id, or null when the id gets no page. */
 function festivalNameEn(id: string): string | null {
   if (NO_PAGE.has(id)) return null;
-  return (en as Record<string, string>)[`fest_${id}`] ?? null;
+  return translations.en[`fest_${id}`] ?? null;
 }
 
 export function landingPath(r: LandingRoute): string {
@@ -74,8 +76,40 @@ export function parseLandingPath(pathname: string): LandingRoute | null {
   return null;
 }
 
-/** Head tags. English, like the rest of SEO_BY_VIEW. */
-export function landingSeo(r: LandingRoute) {
+const fill = (s: string, ...args: Array<string | number>) =>
+  args.reduce<string>((out, a, i) => out.replace(`{${i}}`, String(a)), s);
+
+/** Head tags. English ones are written for search; the other languages reuse
+ * the page's own translated heading and intro. */
+export function landingSeo(r: LandingRoute, lang = "en"): RouteSeo {
+  const seo = { ...landingSeoEn(r), alternates: langAlternates(landingPath(r)) };
+  if (lang === "en") return seo;
+  const tr = (key: string): string => translations[lang]?.[key] ?? translations.en[key] ?? key;
+  const city = fill(tr("landing_city_note"), tr("landing_city_delhi"));
+  let heading: string;
+  let description: string;
+  if (r.kind === "festival") {
+    heading = fill(tr("landing_festival_title"), tr(`fest_${r.id}`), r.year);
+    description = `${heading}. ${city}`;
+  } else {
+    const key =
+      r.kind === "ekadashi"
+        ? "landing_ekadashi"
+        : r.purpose === "marriage"
+          ? "landing_marriage"
+          : "landing_griha";
+    heading = fill(tr(`${key}_title`), r.year);
+    description = `${fill(tr(`${key}_intro`), r.year)} ${city}`;
+  }
+  return {
+    ...seo,
+    title: `${heading} · ${tr("brand_name")}`,
+    description,
+    canonical: SITE + withLang(lang, landingPath(r)),
+  };
+}
+
+function landingSeoEn(r: LandingRoute): RouteSeo {
   const canonical = SITE + landingPath(r);
   const y = r.year;
   if (r.kind === "muhurat" && r.purpose === "marriage") {

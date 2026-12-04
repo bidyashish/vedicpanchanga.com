@@ -42,7 +42,7 @@ const fill = (s: string, ...args: Array<string | number>) =>
 const linkClass = "text-saffron hover:text-saffron-dark hover:underline";
 
 export function LandingPage({ route }: { route: LandingRoute }) {
-  const { t, lang } = useI18n();
+  const { t, lang, href } = useI18n();
   const astro = useAstro();
   const path = landingPath(route);
   const [data, setData] = useState<LandingData | null>(() => landingSnapshot(path));
@@ -114,7 +114,7 @@ export function LandingPage({ route }: { route: LandingRoute }) {
       {[y - 1, y + 1].map((year, i) => (
         <span key={year}>
           {i > 0 && " · "}
-          <a href={hrefFor(year)} className={linkClass}>
+          <a href={href(hrefFor(year))} className={linkClass}>
             {year}
           </a>
         </span>
@@ -203,7 +203,10 @@ export function LandingPage({ route }: { route: LandingRoute }) {
             <p className="text-mini text-ink-soft">* {t("landing_kharmas_note")}</p>
           )}
           <div className="text-center space-y-3">
-            <a href={`/muhurta?purpose=${route.purpose}`} className="btn-primary inline-block">
+            <a
+              href={href(`/muhurta?purpose=${route.purpose}`)}
+              className="btn-primary inline-block"
+            >
               {t("landing_find_city")}
             </a>
             {yearLinks((year) => landingPath({ ...route, year }))}
@@ -258,7 +261,7 @@ export function LandingPage({ route }: { route: LandingRoute }) {
             </div>
           </section>
           <div className="text-center space-y-3">
-            <a href="/festivals" className="btn-primary inline-block">
+            <a href={href("/festivals")} className="btn-primary inline-block">
               {t("landing_all_festivals")}
             </a>
             {yearLinks((year) => landingPath({ kind: "ekadashi", year }))}
@@ -285,7 +288,9 @@ export function LandingPage({ route }: { route: LandingRoute }) {
               </dl>
               <p className="mt-3 text-meta">
                 <a
-                  href={`/?date=${e.date}&lat=${city.latitude}&lon=${city.longitude}&tz=${encodeURIComponent(TZ)}&place=${encodeURIComponent(LANDING_CITY.place_name)}`}
+                  href={href(
+                    `/?date=${e.date}&lat=${city.latitude}&lon=${city.longitude}&tz=${encodeURIComponent(TZ)}&place=${encodeURIComponent(LANDING_CITY.place_name)}`,
+                  )}
                   className={linkClass}
                 >
                   {t("landing_day_panchang")}
@@ -302,7 +307,7 @@ export function LandingPage({ route }: { route: LandingRoute }) {
                 {data.others.map((o) => (
                   <li key={o.date}>
                     <a
-                      href={landingPath({ kind: "festival", id: route.id, year: o.year })}
+                      href={href(landingPath({ kind: "festival", id: route.id, year: o.year }))}
                       className={linkClass}
                     >
                       {festName(route.id)} {o.year}
@@ -315,7 +320,7 @@ export function LandingPage({ route }: { route: LandingRoute }) {
             </section>
           )}
           <div className="text-center">
-            <a href="/festivals" className="btn-primary inline-block">
+            <a href={href("/festivals")} className="btn-primary inline-block">
               {t("landing_all_festivals")}
             </a>
           </div>

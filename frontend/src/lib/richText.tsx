@@ -1,4 +1,5 @@
 import { Fragment, type ReactNode } from "react";
+import { localHref } from "@/i18n/paths";
 
 export interface RichLink {
   label: string;
@@ -22,7 +23,11 @@ export function richText(template: string, links: RichLink[]): ReactNode {
     const link = links[Number(m[1])];
     if (!link) return <Fragment key={i}>{part}</Fragment>;
     return (
-      <a key={i} href={link.href} className="text-saffron hover:text-saffron-dark underline">
+      <a
+        key={i}
+        href={localHref(link.href)}
+        className="text-saffron hover:text-saffron-dark underline"
+      >
         {link.label}
       </a>
     );

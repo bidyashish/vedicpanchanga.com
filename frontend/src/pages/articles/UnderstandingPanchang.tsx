@@ -3,8 +3,6 @@ import { Section } from "@/components/panchang/Section";
 import { richText } from "@/lib/richText";
 import { ArticleLayout } from "./ArticleLayout";
 
-const SITE = "https://vedicpanchanga.com";
-
 export function UnderstandingPanchang() {
   const { t } = useI18n();
   return (
@@ -15,14 +13,6 @@ export function UnderstandingPanchang() {
         { label: t("learn_panchang_title"), href: "/" },
         { label: t("link_muhurta_finder"), href: "/muhurta" },
       ]}
-      seo={{
-        title: "Understanding Panchang: Tithi, Nakshatra, Yoga, Karana, Vara · Vedic Panchanga",
-        description:
-          "A beginner's guide to the panchang (Hindu almanac): what tithi, nakshatra, yoga, karana and vara mean, how they are calculated, and how to read the daily panchang.",
-        canonical: `${SITE}/learn/panchang`,
-        keywords:
-          "what is panchang, panchanga, tithi, nakshatra, yoga, karana, vara, hindu calendar, drik panchang",
-      }}
     >
       <Section title={t("art_panchang_h1")}>
         <div className="space-y-3 text-meta text-ink leading-relaxed">

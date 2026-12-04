@@ -1,3 +1,4 @@
+import { localHref } from "@/i18n/paths";
 import { useEffect } from "react";
 import { Section } from "@/components/panchang/Section";
 import { SUPPORT_EMAIL, CONTACT_EMAIL } from "@/lib/contact";
@@ -24,13 +25,13 @@ export function PrivacyPage() {
         </h1>
         <p className="text-mini text-ink-soft">Last updated: October 2026</p>
         <nav className="pt-2 flex flex-wrap justify-center gap-x-3 gap-y-1 text-mini">
-          <a href="/" className="text-saffron hover:text-saffron-dark">
+          <a href={localHref("/")} className="text-saffron hover:text-saffron-dark">
             Home
           </a>
           <span aria-hidden="true" className="text-ink-soft">
             ·
           </span>
-          <a href="/terms" className="text-saffron hover:text-saffron-dark">
+          <a href={localHref("/terms")} className="text-saffron hover:text-saffron-dark">
             Terms of Use
           </a>
           <span aria-hidden="true" className="text-ink-soft">
@@ -54,7 +55,10 @@ export function PrivacyPage() {
           </p>
           <p>
             By using the site you agree to this Privacy Policy and to the{" "}
-            <a href="/terms" className="text-saffron hover:text-saffron-dark underline">
+            <a
+              href={localHref("/terms")}
+              className="text-saffron hover:text-saffron-dark underline"
+            >
               Terms of Use
             </a>
             .

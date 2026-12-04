@@ -3,8 +3,6 @@ import { Section } from "@/components/panchang/Section";
 import { richText } from "@/lib/richText";
 import { ArticleLayout } from "./ArticleLayout";
 
-const SITE = "https://vedicpanchanga.com";
-
 export function DivisionalCharts() {
   const { t } = useI18n();
   return (
@@ -15,14 +13,6 @@ export function DivisionalCharts() {
         { label: t("link_kundali_calc"), href: "/kundali" },
         { label: t("learn_kundali_title"), href: "/learn/kundali" },
       ]}
-      seo={{
-        title: "Divisional Charts (Vargas) Explained: Navamsa D9, D10 and More · Vedic Panchanga",
-        description:
-          "A beginner's guide to Vedic divisional charts (vargas): what D1, D9 Navamsa, D10 and other D-charts are for, how they are calculated, and why the Navamsa is so important.",
-        canonical: `${SITE}/learn/vargas`,
-        keywords:
-          "divisional charts, vargas, navamsa, d9 chart, d10 chart, dashamsa, vargottama, vedic astrology divisional charts",
-      }}
     >
       <Section title={t("art_vargas_h1")}>
         <div className="space-y-3 text-meta text-ink leading-relaxed">

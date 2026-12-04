@@ -3,8 +3,6 @@ import { Section } from "@/components/panchang/Section";
 import { richText } from "@/lib/richText";
 import { ArticleLayout } from "./ArticleLayout";
 
-const SITE = "https://vedicpanchanga.com";
-
 export function WhatIsKundali() {
   const { t } = useI18n();
   return (
@@ -15,14 +13,6 @@ export function WhatIsKundali() {
         { label: t("link_kundali_calc"), href: "/kundali" },
         { label: t("learn_planets_title"), href: "/learn/planets" },
       ]}
-      seo={{
-        title: "What Is a Kundali? Beginner's Guide to the Vedic Birth Chart · Vedic Panchanga",
-        description:
-          "A clear beginner's guide to the kundali (Vedic birth chart): what it is, how the ascendant, houses, signs and planets fit together, and how to read a janam kundali step by step.",
-        canonical: `${SITE}/learn/kundali`,
-        keywords:
-          "what is a kundali, janam kundali, vedic birth chart, lagna, ascendant, rashi, houses in astrology, how to read kundali, north indian chart",
-      }}
     >
       <Section title={t("art_kundali_h1")}>
         <div className="space-y-3 text-meta text-ink leading-relaxed">

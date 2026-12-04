@@ -6,8 +6,6 @@ import { planetColor } from "@/lib/planets";
 import { richText } from "@/lib/richText";
 import { ArticleLayout } from "./ArticleLayout";
 
-const SITE = "https://vedicpanchanga.com";
-
 export function NinePlanets() {
   const { t } = useI18n();
   const a = useAstro();
@@ -19,14 +17,6 @@ export function NinePlanets() {
         { label: t("link_kundali_calc"), href: "/kundali" },
         { label: t("learn_kundali_title"), href: "/learn/kundali" },
       ]}
-      seo={{
-        title: "The 9 Planets (Navagraha) in Vedic Astrology · Vedic Panchanga",
-        description:
-          "A complete beginner's guide to the nine planets (navagraha) in Vedic astrology: what the Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu and Ketu signify in a kundali.",
-        canonical: `${SITE}/learn/planets`,
-        keywords:
-          "navagraha, nine planets vedic astrology, grahas, planet significations, karaka, benefic malefic planets",
-      }}
     >
       <Section title={t("art_planets_h1")}>
         <div className="space-y-3 text-meta text-ink leading-relaxed">

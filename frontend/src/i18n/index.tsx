@@ -27,6 +27,8 @@ import ar from "./locales/ar";
 import fa from "./locales/fa";
 import he from "./locales/he";
 
+import { splitLangPath, urlLang, withLang, type UrlLang } from "./paths";
+
 export const LANGUAGES = [
   { id: "en", label: "English", native: "EN" },
   { id: "hi", label: "हिन्दी", native: "हिं" },
@@ -45,6 +47,10 @@ export const LANGUAGES = [
 ] as const;
 
 export type LangId = (typeof LANGUAGES)[number]["id"];
+
+// Every selectable language except English must have a URL prefix (paths.ts).
+const _everyLangHasUrl: Exclude<LangId, "en"> extends UrlLang ? true : never = true;
+void _everyLangHasUrl;
 
 type Dict = Record<string, string>;
 
@@ -75,16 +81,31 @@ function applyDir(lang: LangId) {
   }
 }
 
+/** Put the language into the address bar without adding a history entry. */
+function syncUrlToLang(lang: LangId) {
+  if (typeof window === "undefined") return;
+  const { lang: inUrl, path } = splitLangPath(window.location.pathname);
+  if ((inUrl ?? "en") === lang) return;
+  window.history.replaceState(
+    null,
+    "",
+    withLang(lang, path) + window.location.search + window.location.hash,
+  );
+}
+
 type I18nContextValue = {
   lang: LangId;
   t: (key: string) => string;
   setLang: (l: LangId) => void;
+  /** An in-app path in the current language: `/kundali` -> `/hi/kundali`. */
+  href: (path: string) => string;
 };
 
 const I18nContext = createContext<I18nContextValue>({
   lang: "en",
   t: (k) => k,
   setLang: () => {},
+  href: (p) => p,
 });
 
 export function I18nProvider({ children }: { children: ReactNode }) {
@@ -94,11 +115,17 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     // longer ship (sa/bn/mr/gu/te). Guard against that so the dropdown
     // doesn't render an out-of-list value on first load.
     const known = new Set(LANGUAGES.map((l) => l.id));
-    const initial = (saved && known.has(saved as LangId) ? (saved as LangId) : "en") as LangId;
+    // A language prefix in the URL (`/hi/...`) wins over the saved choice:
+    // that is the page the visitor (or the search result) asked for.
+    const initial = (urlLang() ??
+      (saved && known.has(saved as LangId) ? (saved as LangId) : "en")) as LangId;
     if (typeof document !== "undefined") {
       document.documentElement.lang = initial;
     }
     applyDir(initial);
+    // A saved non-English choice moves an unprefixed URL under its prefix
+    // before anything renders, so every link on the page is built for it.
+    syncUrlToLang(initial);
     return initial;
   });
 
@@ -114,7 +141,25 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     if (typeof window !== "undefined") {
       localStorage.setItem("jk_lang", next);
     }
+    syncUrlToLang(next);
     setLangState(next);
+  }, []);
+
+  // Back / forward: a prefixed URL switches the language, an unprefixed one
+  // is rewritten to the current language.
+  const langRef = useRef(lang);
+  langRef.current = lang;
+  useEffect(() => {
+    const onPop = () => {
+      const inUrl = urlLang();
+      if (!inUrl) return syncUrlToLang(langRef.current);
+      if (inUrl === langRef.current) return;
+      document.documentElement.lang = inUrl;
+      applyDir(inUrl);
+      setLangState(inUrl);
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
   }, []);
 
   // First-load geo suggestion: if the user has never picked a language, ask
@@ -126,7 +171,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     if (langSuggestedRef.current) return;
     langSuggestedRef.current = true;
     if (typeof window === "undefined") return;
-    if (localStorage.getItem("jk_lang")) return;
+    if (localStorage.getItem("jk_lang") || urlLang()) return;
     const known = new Set(LANGUAGES.map((l) => l.id));
     suggestLang()
       .then((d) => {
@@ -142,6 +187,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
       lang,
       setLang,
       t: (key: string) => translations[lang]?.[key] ?? translations.en[key] ?? key,
+      href: (path: string) => withLang(lang, path),
     }),
     [lang, setLang],
   );

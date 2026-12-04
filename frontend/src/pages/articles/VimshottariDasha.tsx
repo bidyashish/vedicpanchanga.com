@@ -3,8 +3,6 @@ import { Section } from "@/components/panchang/Section";
 import { richText } from "@/lib/richText";
 import { ArticleLayout } from "./ArticleLayout";
 
-const SITE = "https://vedicpanchanga.com";
-
 export function VimshottariDasha() {
   const { t } = useI18n();
   return (
@@ -15,14 +13,6 @@ export function VimshottariDasha() {
         { label: t("link_kundali_calc"), href: "/kundali" },
         { label: t("learn_nakshatras_title"), href: "/learn/nakshatras" },
       ]}
-      seo={{
-        title: "Vimshottari Dasha Explained: The Vedic Timeline of Your Life · Vedic Panchanga",
-        description:
-          "A beginner's guide to Vimshottari Dasha: how the 120-year planetary timeline works, the order and years of each mahadasha, antardasha and pratyantar sub-periods, and how to read your dasha.",
-        canonical: `${SITE}/learn/dasha`,
-        keywords:
-          "vimshottari dasha, mahadasha, antardasha, pratyantar, planetary periods, dasha calculator, vedic astrology timeline, nakshatra dasha",
-      }}
     >
       <Section title={t("art_dasha_h1")}>
         <div className="space-y-3 text-meta text-ink leading-relaxed">

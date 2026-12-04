@@ -8,7 +8,7 @@ import type { View } from "@/App";
 // on the backend, so the header is byte-identical to the pre-accounts layout
 // in that case.
 export function AccountMenu({ setView }: { setView: (v: View) => void }) {
-  const { t } = useI18n();
+  const { t, href } = useI18n();
   const { status, enabled, user, openAuthModal, signOut } = useAuth();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -90,7 +90,7 @@ export function AccountMenu({ setView }: { setView: (v: View) => void }) {
             </div>
           </div>
           <a
-            href="/account"
+            href={href("/account")}
             role="menuitem"
             data-testid="account-menu-account"
             onClick={(e) => {

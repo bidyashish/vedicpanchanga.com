@@ -20,6 +20,14 @@
 // festival are written for this year and the next, each with its data
 // embedded, and their URLs are appended to dist/sitemap.xml. Without a
 // backend they are skipped (the SPA still serves those URLs client-side).
+//
+// Languages (src/i18n/paths.ts): English is written at the root; every other
+// language gets the same pages under dist/<lang>/ (`/hi/kundali` is
+// dist/hi/kundali.html, `/hi/` is dist/hi/index.html) with <html lang dir>,
+// translated head tags, its own canonical and hreflang links to all the
+// others. The language URLs are appended to dist/sitemap.xml. Privacy and
+// Terms are English text: their language copies keep the English canonical
+// and stay out of the sitemap.
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -47,9 +55,12 @@ const {
   renderApp,
   DEFAULT_LOCATION,
   PANCHANG_SNAPSHOT_ID,
-  SEO_BY_VIEW,
   setPanchangSnapshot,
   VIEW_PATH,
+  hasLangUrls,
+  seoForView,
+  URL_LANGS,
+  withLang,
   LANDING_CITY,
   LANDING_SNAPSHOT_ID,
   landingPath,
@@ -113,37 +124,87 @@ function applyHead(html, seo) {
   html = setTag(html, 'name="twitter:description"', "content", seo.description);
   if (seo.keywords) html = setTag(html, 'name="keywords"', "content", seo.keywords);
   if (seo.noindex) html = setTag(html, 'name="robots"', "content", "noindex, follow");
+  if (seo.alternates?.length) {
+    const links = seo.alternates
+      .map((a) => `<link rel="alternate" hreflang="${a.hreflang}" href="${esc(a.href)}" />`)
+      .join("\n    ");
+    html = html.replace("</head>", () => `  ${links}\n  </head>`);
+  }
   return html;
 }
+
+const LANGS = ["en", ...URL_LANGS];
+const RTL = new Set(["ar", "he"]);
+const OG_LOCALE = {
+  hi: "hi_IN",
+  ta: "ta_IN",
+  bn: "bn_IN",
+  ne: "ne_NP",
+  zh: "zh_CN",
+  ja: "ja_JP",
+  es: "es_ES",
+  de: "de_DE",
+  pt: "pt_BR",
+  fr: "fr_FR",
+  ru: "ru_RU",
+  ar: "ar_AR",
+  he: "he_IL",
+};
+
+/** <html lang dir> and og:locale for one language's copy of the template. */
+function forLang(html, lang) {
+  if (lang === "en") return html;
+  html = html.replace(
+    '<html lang="en">',
+    () => `<html lang="${lang}"${RTL.has(lang) ? ' dir="rtl"' : ""}>`,
+  );
+  return setTag(html, 'property="og:locale"', "content", OG_LOCALE[lang]);
+}
+
+/** dist file for a route in a language (flat files, see the header). */
+function fileFor(lang, routePath) {
+  const rel = routePath === "/" ? "index.html" : `${routePath}.html`;
+  return path.join(dist, lang === "en" ? "" : lang, rel);
+}
+
+/** URLs of the non-English copies, appended to the sitemap at the end. */
+const langUrls = [];
 
 const template = await readFile(path.join(dist, "index.html"), "utf8");
 const ROOT = '<div id="root"></div>';
 if (!template.includes(ROOT))
   throw new Error("prerender: root element not found in dist/index.html");
+if (!template.includes('<html lang="en">'))
+  throw new Error("prerender: <html lang> not found in dist/index.html");
 
 let count = 0;
-for (const [view, routePath] of Object.entries(VIEW_PATH)) {
-  const seo = SEO_BY_VIEW[view];
-  let html = applyHead(template, seo);
-  // Signed-in / noindex pages keep an empty root: nothing to show a crawler.
-  if (!seo.noindex) {
-    location.pathname = routePath;
-    const body = await renderApp();
-    html = html.replace(ROOT, () => `<div id="root">${body}</div>`);
-    if (routePath === "/" && snapshot) {
-      // "<" is escaped so the JSON can never close the script element.
-      const json = JSON.stringify(snapshot).replace(/</g, "\\u003c");
-      html = html.replace(
-        "</body>",
-        () =>
-          `<script type="application/json" id="${PANCHANG_SNAPSHOT_ID}">${json}</script></body>`,
-      );
+for (const lang of LANGS) {
+  for (const [view, routePath] of Object.entries(VIEW_PATH)) {
+    const seo = seoForView(view, lang);
+    // Signed-in / noindex pages: one English file with an empty root, nothing
+    // to show a crawler (their language URLs fall back to the SPA).
+    if (seo.noindex && lang !== "en") continue;
+    let html = applyHead(forLang(template, lang), seo);
+    if (!seo.noindex) {
+      location.pathname = withLang(lang, routePath);
+      const body = await renderApp();
+      html = html.replace(ROOT, () => `<div id="root">${body}</div>`);
+      if (routePath === "/" && snapshot) {
+        // "<" is escaped so the JSON can never close the script element.
+        const json = JSON.stringify(snapshot).replace(/</g, "\\u003c");
+        html = html.replace(
+          "</body>",
+          () =>
+            `<script type="application/json" id="${PANCHANG_SNAPSHOT_ID}">${json}</script></body>`,
+        );
+      }
     }
+    const file = fileFor(lang, routePath);
+    await mkdir(path.dirname(file), { recursive: true });
+    await writeFile(file, html);
+    if (lang !== "en" && hasLangUrls(view)) langUrls.push(seo.canonical);
+    count += 1;
   }
-  const file = path.join(dist, routePath === "/" ? "index.html" : `${routePath}.html`);
-  await mkdir(path.dirname(file), { recursive: true });
-  await writeFile(file, html);
-  count += 1;
 }
 if (snapshot) await writeFile(path.join(dist, "prerender-date.txt"), `${snapshot.date}\n`);
 
@@ -195,29 +256,7 @@ async function landingPages() {
   return pages;
 }
 
-let landingCount = 0;
-try {
-  const pages = await landingPages();
-  const urls = [];
-  for (const [route, data] of pages) {
-    const routePath = landingPath(route);
-    const seo = landingSeo(route);
-    setLandingSnapshot(routePath, data);
-    location.pathname = routePath;
-    const body = await renderApp();
-    const json = JSON.stringify({ path: routePath, data }).replace(/</g, "\\u003c");
-    const html = applyHead(template, seo)
-      .replace(ROOT, () => `<div id="root">${body}</div>`)
-      .replace(
-        "</body>",
-        () => `<script type="application/json" id="${LANDING_SNAPSHOT_ID}">${json}</script></body>`,
-      );
-    const file = path.join(dist, `${routePath}.html`);
-    await mkdir(path.dirname(file), { recursive: true });
-    await writeFile(file, html);
-    urls.push(seo.canonical);
-  }
-  setLandingSnapshot("", null);
+async function appendToSitemap(urls) {
   const sitemapFile = path.join(dist, "sitemap.xml");
   const entries = urls
     .map(
@@ -230,14 +269,44 @@ try {
     sitemapFile,
     sitemap.replace("</urlset>", () => `${entries}</urlset>`),
   );
+}
+
+let landingCount = 0;
+try {
+  const pages = await landingPages();
+  const urls = [];
+  for (const [route, data] of pages) {
+    const routePath = landingPath(route);
+    setLandingSnapshot(routePath, data);
+    const json = JSON.stringify({ path: routePath, data }).replace(/</g, "\\u003c");
+    for (const lang of LANGS) {
+      const seo = landingSeo(route, lang);
+      location.pathname = withLang(lang, routePath);
+      const body = await renderApp();
+      const html = applyHead(forLang(template, lang), seo)
+        .replace(ROOT, () => `<div id="root">${body}</div>`)
+        .replace(
+          "</body>",
+          () =>
+            `<script type="application/json" id="${LANDING_SNAPSHOT_ID}">${json}</script></body>`,
+        );
+      const file = fileFor(lang, routePath);
+      await mkdir(path.dirname(file), { recursive: true });
+      await writeFile(file, html);
+      urls.push(seo.canonical);
+    }
+  }
+  setLandingSnapshot("", null);
+  await appendToSitemap(urls);
   landingCount = urls.length;
 } catch (e) {
   console.warn(`prerender: landing pages skipped (${base}: ${e.message})`);
 }
+await appendToSitemap(langUrls);
 
 await rm(ssrOut, { recursive: true, force: true });
 console.log(
-  `prerendered ${count} routes` +
+  `prerendered ${count} routes in ${LANGS.length} languages` +
     (snapshot ? `, home page panchang for ${snapshot.date}` : "") +
     (landingCount ? `, ${landingCount} landing pages` : ""),
 );
