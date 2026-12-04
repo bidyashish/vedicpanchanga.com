@@ -9,9 +9,10 @@ Flow
 2. Stripe redirects back to ``PUBLIC_URL/account?checkout=success|cancel``.
 3. Stripe calls ``POST /billing/webhook``. We verify the signature with
    ``STRIPE_WEBHOOK_SECRET`` and update the user's ``premium_until`` /
-   ``subscription_status`` from the subscription object. This is the *only*
-   place entitlement is written, so a user cannot grant themselves premium by
-   hitting the success URL.
+   ``subscription_status`` from the subscription object. This is the only
+   place a Stripe entitlement is written, so a user cannot grant themselves
+   premium by hitting the success URL. (App Store subscriptions bought in the
+   iOS app are written by ``apple_billing.py``, from Apple-signed data only.)
 4. ``POST /billing/portal`` returns a Stripe Customer Portal URL for
    cancelling, changing plan or updating the card.
 
@@ -211,6 +212,7 @@ def apply_subscription(sub: dict[str, Any]) -> Optional[str]:
         subscription_status=status,
         premium_until=premium_until,
         cancel_at_period_end=bool(sub.get("cancel_at_period_end")),
+        billing_provider="stripe",
     )
     return user["id"]
 

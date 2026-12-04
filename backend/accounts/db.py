@@ -77,8 +77,20 @@ CREATE TABLE IF NOT EXISTS billing_events (
 );
 """
 
-# version -> list of statements. Version 1 is the base SCHEMA above.
-MIGRATIONS: dict[int, list[str]] = {}
+# version -> list of statements. Version 1 is the base SCHEMA above. Columns
+# added here stay out of SCHEMA: a fresh database gets them from the migration,
+# an existing one gets them exactly once.
+MIGRATIONS: dict[int, list[str]] = {
+    # iOS app: Sign in with Apple + App Store subscriptions.
+    2: [
+        "ALTER TABLE users ADD COLUMN apple_sub TEXT",
+        "ALTER TABLE users ADD COLUMN apple_original_transaction_id TEXT",
+        "ALTER TABLE users ADD COLUMN billing_provider TEXT",
+        "CREATE UNIQUE INDEX IF NOT EXISTS users_apple_sub ON users(apple_sub)",
+        "CREATE UNIQUE INDEX IF NOT EXISTS users_apple_original_transaction"
+        " ON users(apple_original_transaction_id)",
+    ],
+}
 
 _initialized: set[str] = set()
 _init_lock = threading.Lock()

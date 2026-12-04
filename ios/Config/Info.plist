@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>VPAPIBaseURL</key>
+	<string>$(API_SCHEME)://$(API_HOST)</string>
+	<key>VPAPIKey</key>
+	<string>$(API_KEY)</string>
+	<key>VPSiteURL</key>
+	<string>https://$(SITE_HOST)</string>
+	<key>VPGoogleClientID</key>
+	<string>$(GOOGLE_IOS_CLIENT_ID)</string>
+	<key>VPGoogleRedirectScheme</key>
+	<string>$(GOOGLE_REVERSED_CLIENT_ID)</string>
+	<key>VPProductMonthly</key>
+	<string>$(IAP_PRODUCT_MONTHLY)</string>
+	<key>VPProductYearly</key>
+	<string>$(IAP_PRODUCT_YEARLY)</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>google-sign-in</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>$(GOOGLE_REVERSED_CLIENT_ID)</string>
+			</array>
+		</dict>
+	</array>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>hi</string>
+		<string>ta</string>
+		<string>bn</string>
+		<string>ne</string>
+		<string>zh-Hans</string>
+		<string>ja</string>
+		<string>es</string>
+		<string>de</string>
+		<string>pt</string>
+		<string>fr</string>
+		<string>ru</string>
+		<string>ar</string>
+		<string>he</string>
+	</array>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+</dict>
+</plist>

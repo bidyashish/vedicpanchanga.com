@@ -7,6 +7,7 @@ SQLite database (``db.py``) with three concerns layered on top:
 * **Accounts** - ``users.py`` (rows, scrypt password hashing, premium status),
   ``sessions.py`` (signed httpOnly session cookie + FastAPI dependencies),
   ``google_auth.py`` (Google Identity Services ID-token verification),
+  ``apple_auth.py`` (Sign in with Apple identity tokens from the iOS app),
   ``mailer.py`` (password-reset mail through the Resend HTTP API) and
   ``routes_auth.py`` (``/api/auth/*``).
 * **Saved charts** - ``routes_charts.py`` (``/api/charts``), birth details only.
@@ -15,7 +16,10 @@ SQLite database (``db.py``) with three concerns layered on top:
 * **Billing** - ``billing.py`` (``/api/billing/*``): Stripe Checkout for a
   recurring "Premium" subscription whose only entitlement today is no ads plus
   a higher saved-chart cap. Stripe webhooks are the source of truth for the
-  premium flag.
+  premium flag on the web. ``apple_billing.py`` (``/api/billing/apple/*``) is
+  the iOS counterpart: App Store subscriptions, written only from JWS that
+  chains to Apple's root (the app's transaction or Apple's server
+  notification).
 * **Durability** - ``d1.py`` (Cloudflare D1 HTTP client) and ``backup.py``
   (mirror the SQLite file into a D1 database every 15 minutes from a systemd
   timer installed by ``infra/setup-vps.sh``; ``restore`` pulls it back). The
@@ -29,6 +33,11 @@ same spirit as ``auth.py``'s ``API_KEYS``:
                         ``GET /api/auth/config`` reports ``enabled: false`` and
                         the frontend hides every sign-in affordance.
 ``GOOGLE_CLIENT_ID``    OAuth 2.0 Web client ID. Unset = no Google button.
+``GOOGLE_CLIENT_IDS``   Extra accepted token audiences, comma-separated (the
+                        iOS app's OAuth client id).
+``APPLE_BUNDLE_ID``     iOS app bundle id. Turns on Sign in with Apple and App
+                        Store subscriptions (+ optional
+                        ``APPLE_IAP_PRODUCT_IDS``). Unset = both off.
 ``RESEND_API_KEY``      + optional ``MAIL_FROM``. Password-reset mail via
                         Resend. Unset = reset endpoint returns 503.
 ``STRIPE_SECRET_KEY``   + ``STRIPE_WEBHOOK_SECRET`` + ``STRIPE_PRICE_MONTHLY``
@@ -44,8 +53,9 @@ Secrets belong in ``backend/.env.local`` (gitignored, never rewritten by the
 deploy script). See ``backend/.env.example`` for the full list with comments.
 """
 
+from .apple_billing import router as apple_billing_router
 from .billing import router as billing_router
 from .routes_auth import router as auth_router
 from .routes_charts import router as charts_router
 
-__all__ = ["auth_router", "charts_router", "billing_router"]
+__all__ = ["auth_router", "charts_router", "billing_router", "apple_billing_router"]

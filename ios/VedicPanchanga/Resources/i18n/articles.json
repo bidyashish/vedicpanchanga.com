@@ -1,0 +1,740 @@
+[
+ {
+  "slug": "vargas",
+  "title": "art_vargas_title",
+  "intro": "art_vargas_intro",
+  "blocks": [
+   {
+    "kind": "heading",
+    "key": "art_vargas_h1"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_vargas_p1"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_vargas_p2"
+   },
+   {
+    "kind": "heading",
+    "key": "art_vargas_h2"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_vargas_p3"
+   },
+   {
+    "kind": "bullet",
+    "key": "art_vargas_li1"
+   },
+   {
+    "kind": "bullet",
+    "key": "art_vargas_li2"
+   },
+   {
+    "kind": "bullet",
+    "key": "art_vargas_li3"
+   },
+   {
+    "kind": "bullet",
+    "key": "art_vargas_li4"
+   },
+   {
+    "kind": "bullet",
+    "key": "art_vargas_li5"
+   },
+   {
+    "kind": "bullet",
+    "key": "art_vargas_li6"
+   },
+   {
+    "kind": "heading",
+    "key": "art_vargas_h3"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_vargas_p4"
+   },
+   {
+    "kind": "heading",
+    "key": "art_vargas_h4"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_vargas_p5",
+    "links": [
+     {
+      "label": "link_kundali_calc",
+      "href": "/kundali"
+     }
+    ]
+   },
+   {
+    "kind": "heading",
+    "key": "art_vargas_h5"
+   },
+   {
+    "kind": "bold",
+    "key": "art_vargas_faq1_q"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_vargas_faq1_a"
+   },
+   {
+    "kind": "bold",
+    "key": "art_vargas_faq2_q"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_vargas_faq2_a"
+   },
+   {
+    "kind": "bold",
+    "key": "art_vargas_faq3_q"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_vargas_faq3_a"
+   }
+  ]
+ },
+ {
+  "slug": "rashi",
+  "title": "art_rashi_title",
+  "intro": "art_rashi_intro",
+  "blocks": [
+   {
+    "kind": "heading",
+    "key": "art_rashi_h1"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_rashi_p1"
+   },
+   {
+    "kind": "heading",
+    "key": "art_rashi_h2"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_rashi_p2",
+    "links": [
+     {
+      "label": "link_dasha_guide",
+      "href": "/learn/dasha"
+     }
+    ]
+   },
+   {
+    "kind": "heading",
+    "key": "art_rashi_h3"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_rashi_p3"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_rashi_p4"
+   },
+   {
+    "kind": "heading",
+    "key": "art_rashi_h4"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_rashi_p5",
+    "links": [
+     {
+      "label": "link_kundali_calc",
+      "href": "/kundali"
+     }
+    ]
+   },
+   {
+    "kind": "heading",
+    "key": "art_rashi_h5"
+   },
+   {
+    "kind": "bold",
+    "key": "art_rashi_faq1_q"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_rashi_faq1_a"
+   },
+   {
+    "kind": "bold",
+    "key": "art_rashi_faq2_q"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_rashi_faq2_a"
+   },
+   {
+    "kind": "bold",
+    "key": "art_rashi_faq3_q"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_rashi_faq3_a"
+   }
+  ]
+ },
+ {
+  "slug": "nakshatras",
+  "title": "art_naks_title",
+  "intro": "art_naks_intro",
+  "blocks": [
+   {
+    "kind": "heading",
+    "key": "art_naks_h1"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_naks_p1"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_naks_p2"
+   },
+   {
+    "kind": "heading",
+    "key": "art_naks_h2"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_naks_p3",
+    "links": [
+     {
+      "label": "link_vargas_guide",
+      "href": "/learn/vargas"
+     }
+    ]
+   },
+   {
+    "kind": "heading",
+    "key": "art_naks_h3"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_naks_p4"
+   },
+   {
+    "kind": "bullet",
+    "key": "art_naks_li1",
+    "links": [
+     {
+      "label": "link_dasha_guide",
+      "href": "/learn/dasha"
+     }
+    ]
+   },
+   {
+    "kind": "bullet",
+    "key": "art_naks_li2"
+   },
+   {
+    "kind": "bullet",
+    "key": "art_naks_li3"
+   },
+   {
+    "kind": "bullet",
+    "key": "art_naks_li4"
+   },
+   {
+    "kind": "heading",
+    "key": "art_naks_h4"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_naks_p5",
+    "links": [
+     {
+      "label": "link_kundali_calc",
+      "href": "/kundali"
+     },
+     {
+      "label": "link_panchang_page",
+      "href": "/panchang"
+     }
+    ]
+   },
+   {
+    "kind": "heading",
+    "key": "art_naks_h5"
+   },
+   {
+    "kind": "bold",
+    "key": "art_naks_faq1_q"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_naks_faq1_a"
+   },
+   {
+    "kind": "bold",
+    "key": "art_naks_faq2_q"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_naks_faq2_a"
+   },
+   {
+    "kind": "bold",
+    "key": "art_naks_faq3_q"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_naks_faq3_a"
+   }
+  ]
+ },
+ {
+  "slug": "planets",
+  "title": "art_planets_title",
+  "intro": "art_planets_intro",
+  "blocks": [
+   {
+    "kind": "heading",
+    "key": "art_planets_h1"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_planets_p1"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_planets_p2",
+    "links": [
+     {
+      "label": "link_kundali_page",
+      "href": "/kundali"
+     }
+    ]
+   },
+   {
+    "kind": "heading",
+    "key": "art_planets_h2_list"
+   },
+   {
+    "kind": "planetGuide"
+   },
+   {
+    "kind": "heading",
+    "key": "art_planets_h2"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_planets_p3"
+   },
+   {
+    "kind": "heading",
+    "key": "art_planets_h3"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_planets_p4"
+   },
+   {
+    "kind": "bullet",
+    "key": "art_planets_li1"
+   },
+   {
+    "kind": "bullet",
+    "key": "art_planets_li2"
+   },
+   {
+    "kind": "bullet",
+    "key": "art_planets_li3"
+   },
+   {
+    "kind": "bullet",
+    "key": "art_planets_li4"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_planets_p5",
+    "links": [
+     {
+      "label": "link_kundali_calc",
+      "href": "/kundali"
+     }
+    ]
+   },
+   {
+    "kind": "heading",
+    "key": "art_planets_h4"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_planets_p6",
+    "links": [
+     {
+      "label": "link_kundali_beginner",
+      "href": "/learn/kundali"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "panchang",
+  "title": "art_panchang_title",
+  "intro": "art_panchang_intro",
+  "blocks": [
+   {
+    "kind": "heading",
+    "key": "art_panchang_h1"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_panchang_p1"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_panchang_p2",
+    "links": [
+     {
+      "label": "link_panchang_page",
+      "href": "/"
+     }
+    ]
+   },
+   {
+    "kind": "heading",
+    "key": "art_panchang_h2"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_panchang_p3"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_panchang_p4"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_panchang_p5"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_panchang_p6"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_panchang_p7"
+   },
+   {
+    "kind": "heading",
+    "key": "art_panchang_h3"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_panchang_p8"
+   },
+   {
+    "kind": "bullet",
+    "key": "art_panchang_li1"
+   },
+   {
+    "kind": "bullet",
+    "key": "art_panchang_li2"
+   },
+   {
+    "kind": "bullet",
+    "key": "art_panchang_li3"
+   },
+   {
+    "kind": "bullet",
+    "key": "art_panchang_li4"
+   },
+   {
+    "kind": "heading",
+    "key": "art_panchang_h4"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_panchang_p9"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_panchang_p10",
+    "links": [
+     {
+      "label": "link_panchang_page",
+      "href": "/"
+     },
+     {
+      "label": "link_muhurta_finder",
+      "href": "/muhurta"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "dasha",
+  "title": "art_dasha_title",
+  "intro": "art_dasha_intro",
+  "blocks": [
+   {
+    "kind": "heading",
+    "key": "art_dasha_h1"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_dasha_p1"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_dasha_p2",
+    "links": [
+     {
+      "label": "link_nakshatras_guide",
+      "href": "/learn/nakshatras"
+     }
+    ]
+   },
+   {
+    "kind": "heading",
+    "key": "art_dasha_h2"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_dasha_p3"
+   },
+   {
+    "kind": "bullet",
+    "key": "art_dasha_li1"
+   },
+   {
+    "kind": "bullet",
+    "key": "art_dasha_li2"
+   },
+   {
+    "kind": "bullet",
+    "key": "art_dasha_li3"
+   },
+   {
+    "kind": "bullet",
+    "key": "art_dasha_li4"
+   },
+   {
+    "kind": "bullet",
+    "key": "art_dasha_li5"
+   },
+   {
+    "kind": "bullet",
+    "key": "art_dasha_li6"
+   },
+   {
+    "kind": "bullet",
+    "key": "art_dasha_li7"
+   },
+   {
+    "kind": "bullet",
+    "key": "art_dasha_li8"
+   },
+   {
+    "kind": "bullet",
+    "key": "art_dasha_li9"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_dasha_p4"
+   },
+   {
+    "kind": "heading",
+    "key": "art_dasha_h3"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_dasha_p5"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_dasha_p6"
+   },
+   {
+    "kind": "heading",
+    "key": "art_dasha_h4"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_dasha_p7",
+    "links": [
+     {
+      "label": "link_kundali_calc",
+      "href": "/kundali"
+     }
+    ]
+   },
+   {
+    "kind": "heading",
+    "key": "art_dasha_h5"
+   },
+   {
+    "kind": "bold",
+    "key": "art_dasha_faq1_q"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_dasha_faq1_a"
+   },
+   {
+    "kind": "bold",
+    "key": "art_dasha_faq2_q"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_dasha_faq2_a"
+   },
+   {
+    "kind": "bold",
+    "key": "art_dasha_faq3_q"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_dasha_faq3_a"
+   }
+  ]
+ },
+ {
+  "slug": "kundali",
+  "title": "art_kundali_title",
+  "intro": "art_kundali_intro",
+  "blocks": [
+   {
+    "kind": "heading",
+    "key": "art_kundali_h1"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_kundali_p1"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_kundali_p2",
+    "links": [
+     {
+      "label": "link_kundali_calc",
+      "href": "/kundali"
+     }
+    ]
+   },
+   {
+    "kind": "heading",
+    "key": "art_kundali_h2"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_kundali_p3"
+   },
+   {
+    "kind": "bullet",
+    "key": "art_kundali_li1"
+   },
+   {
+    "kind": "bullet",
+    "key": "art_kundali_li2"
+   },
+   {
+    "kind": "bullet",
+    "key": "art_kundali_li3"
+   },
+   {
+    "kind": "bullet",
+    "key": "art_kundali_li4"
+   },
+   {
+    "kind": "heading",
+    "key": "art_kundali_h3"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_kundali_p4"
+   },
+   {
+    "kind": "bullet",
+    "key": "art_kundali_li5"
+   },
+   {
+    "kind": "bullet",
+    "key": "art_kundali_li6"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_kundali_p5"
+   },
+   {
+    "kind": "heading",
+    "key": "art_kundali_h4"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_kundali_p6"
+   },
+   {
+    "kind": "number",
+    "key": "art_kundali_ol1"
+   },
+   {
+    "kind": "number",
+    "key": "art_kundali_ol2"
+   },
+   {
+    "kind": "number",
+    "key": "art_kundali_ol3"
+   },
+   {
+    "kind": "number",
+    "key": "art_kundali_ol4"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_kundali_p7",
+    "links": [
+     {
+      "label": "link_free_kundali_calc",
+      "href": "/kundali"
+     },
+     {
+      "label": "link_nine_planets_guide",
+      "href": "/learn/planets"
+     }
+    ]
+   },
+   {
+    "kind": "heading",
+    "key": "art_kundali_h5"
+   },
+   {
+    "kind": "bold",
+    "key": "art_kundali_faq1_q"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_kundali_faq1_a"
+   },
+   {
+    "kind": "bold",
+    "key": "art_kundali_faq2_q"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_kundali_faq2_a"
+   },
+   {
+    "kind": "bold",
+    "key": "art_kundali_faq3_q"
+   },
+   {
+    "kind": "paragraph",
+    "key": "art_kundali_faq3_a"
+   }
+  ]
+ }
+]

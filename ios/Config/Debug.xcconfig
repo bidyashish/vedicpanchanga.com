@@ -1,0 +1,7 @@
+#include "Base.xcconfig"
+
+// Debug builds talk to a backend on this Mac (make backend).
+API_SCHEME = http
+API_HOST = 127.0.0.1:8001
+
+#include? "Secrets.xcconfig"

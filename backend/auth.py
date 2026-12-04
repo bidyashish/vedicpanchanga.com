@@ -35,8 +35,15 @@ from fastapi import HTTPException, Request
 
 # Liveness endpoints stay open even with keys configured. The Stripe webhook
 # is exempt too: Stripe sends neither Origin nor our key; its own signature
-# (verified in accounts/billing.py) is the authentication.
-EXEMPT_PATHS = {"/api", "/api/", "/api/health", "/api/billing/webhook"}
+# (verified in accounts/billing.py) is the authentication. Same for Apple's
+# App Store Server Notifications (accounts/apple_billing.py).
+EXEMPT_PATHS = {
+    "/api",
+    "/api/",
+    "/api/health",
+    "/api/billing/webhook",
+    "/api/billing/apple/notifications",
+}
 
 _DEFAULT_EXEMPT_ORIGINS = (
     "https://vedicpanchanga.com,https://www.vedicpanchanga.com,"

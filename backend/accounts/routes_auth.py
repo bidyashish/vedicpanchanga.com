@@ -10,6 +10,7 @@ backend never has to know the user's language.
     POST   /auth/signup            email + password + optional name
     POST   /auth/login             email + password
     POST   /auth/google            Google ID token (``credential``)
+    POST   /auth/apple             Sign in with Apple identity token (iOS app)
     POST   /auth/logout
     POST   /auth/forgot-password   always 200 to avoid account enumeration
     POST   /auth/reset-password    token + new password
@@ -25,7 +26,7 @@ from typing import Any, Optional
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from pydantic import BaseModel, Field
 
-from . import billing, google_auth, mailer, ratelimit, users
+from . import apple_auth, apple_billing, billing, google_auth, mailer, ratelimit, users
 from .sessions import (
     accounts_enabled,
     clear_session,
@@ -58,6 +59,13 @@ class LoginBody(BaseModel):
 
 class GoogleBody(BaseModel):
     credential: str = Field(max_length=4096)
+
+
+class AppleBody(BaseModel):
+    identity_token: str = Field(max_length=4096)
+    # Apple hands the name to the app once, on first authorization, and never
+    # puts it in the token - so it is only ever used to fill an empty name.
+    name: Optional[str] = Field(default=None, max_length=80)
 
 
 class ForgotBody(BaseModel):
@@ -109,6 +117,9 @@ def auth_config() -> dict[str, Any]:
         "email_password": enabled,
         "password_reset": enabled and mailer.is_configured(),
         "billing": enabled and billing.is_configured(),
+        # iOS app only: Sign in with Apple and App Store subscriptions.
+        "apple": enabled and apple_auth.enabled(),
+        "apple_billing": enabled and apple_billing.is_configured(),
         "plans": billing.public_plans() if enabled else [],
         "free_chart_limit": users.FREE_CHART_LIMIT,
         "premium_chart_limit": users.PREMIUM_CHART_LIMIT,
@@ -194,6 +205,45 @@ def auth_google(
                 raise HTTPException(status_code=409, detail="email_exists")
     else:
         users.touch_login(user["id"])
+    assert user is not None
+    return _signed_in(response, request, user)
+
+
+# ── Apple (iOS app) ──────────────────────────────────────────────────────
+
+
+@router.post("/apple")
+def auth_apple(body: AppleBody, request: Request, response: Response) -> dict[str, Any]:
+    require_accounts_enabled()
+    if not apple_auth.enabled():
+        raise HTTPException(status_code=503, detail="apple_disabled")
+    ratelimit.check(request, "login", *_LOGIN_LIMIT)
+    try:
+        claims = apple_auth.verify_identity_token(body.identity_token)
+    except ValueError as exc:
+        logger.info("Apple token rejected: %s", exc)
+        raise HTTPException(status_code=401, detail="apple_token_invalid")
+
+    sub = str(claims["sub"])
+    user = users.get_user_by_apple_sub(sub)
+    if user is not None:
+        users.touch_login(user["id"])
+        return _signed_in(response, request, user)
+
+    # First sign-in for this Apple ID: needs an email Apple vouches for, to
+    # link to an existing account or create a new one.
+    if not claims.get("email") or not apple_auth.email_verified(claims):
+        raise HTTPException(status_code=401, detail="apple_token_invalid")
+    email = users.normalize_email(str(claims["email"]))
+    user = users.get_user_by_email(email)
+    if user is not None:
+        users.link_apple(user["id"], sub, name=body.name)
+        user = users.get_user_by_id(user["id"])
+    else:
+        try:
+            user = users.create_user(email, name=body.name, apple_sub=sub)
+        except users.EmailExists:
+            raise HTTPException(status_code=409, detail="email_exists")
     assert user is not None
     return _signed_in(response, request, user)
 

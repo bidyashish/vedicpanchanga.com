@@ -77,6 +77,20 @@ backend/
 **Style:** `make format-backend` (ruff format) handles every choice. No
 manual style decisions.
 
+### iOS app (`ios/`, SwiftUI)
+
+A thin native client of the same API; see `ios/README.md` for setup and
+layout. Rules that keep it in step with the website:
+
+- No calculation in the app. If a screen needs a value, the backend returns it.
+- A new screen goes in `ios/VedicPanchanga/Features/<Name>/`; a new endpoint
+  gets a method in `Core/Networking/APIClient.swift` and a model in
+  `Core/Models/`, plus a captured response in `VedicPanchangaTests/Fixtures/`.
+- UI strings come from the web locale files (`make ios-i18n` regenerates
+  `Resources/i18n/`, which is never edited by hand). App-only strings go in
+  `Resources/app-strings.json` in all 15 languages.
+- Credentials only in the gitignored `ios/Config/Secrets.xcconfig`.
+
 ### Frontend (`frontend/src/`, feature-folder layout)
 
 ```

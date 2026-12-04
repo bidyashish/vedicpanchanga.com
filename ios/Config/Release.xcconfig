@@ -1,0 +1,6 @@
+#include "Base.xcconfig"
+
+API_SCHEME = https
+API_HOST = vedicpanchanga.com
+
+#include? "Secrets.xcconfig"

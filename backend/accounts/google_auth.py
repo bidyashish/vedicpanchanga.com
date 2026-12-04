@@ -27,6 +27,19 @@ def client_id() -> Optional[str]:
     return cid or None
 
 
+def audiences() -> list[str]:
+    """Every client id a token may be issued for: the web client plus the
+    comma-separated ``GOOGLE_CLIENT_IDS`` (the iOS app has its own OAuth
+    client id, so its tokens carry a different ``aud``)."""
+    cid = client_id()
+    extra = [
+        a.strip()
+        for a in os.environ.get("GOOGLE_CLIENT_IDS", "").split(",")
+        if a.strip()
+    ]
+    return ([cid] if cid else []) + [a for a in extra if a != cid]
+
+
 def enabled() -> bool:
     return client_id() is not None
 
@@ -39,7 +52,12 @@ def verify_credential(credential: str) -> dict[str, Any]:
     cid = client_id()
     if not cid:
         raise ValueError("GOOGLE_CLIENT_ID not configured")
-    info = id_token.verify_oauth2_token(credential, google_requests.Request(), cid)
+    allowed = audiences()
+    info = id_token.verify_oauth2_token(
+        credential,
+        google_requests.Request(),
+        allowed if len(allowed) > 1 else cid,
+    )
     if info.get("iss") not in _ISSUERS:
         raise ValueError("wrong issuer")
     if not info.get("email") or not info.get("email_verified"):

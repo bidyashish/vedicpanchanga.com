@@ -6,7 +6,7 @@ the VPS). Parameters follow the OWASP 2023 guidance for scrypt
 hash string so they can be raised later without invalidating existing rows.
 
 The "plan" is derived, never stored: a user is premium while ``premium_until``
-(set from Stripe's subscription period end) lies in the future. That makes a
+(set from the Stripe or App Store subscription period end) lies in the future. That makes a
 lapsed subscription expire on its own even if a webhook is missed.
 """
 
@@ -132,6 +132,23 @@ def get_user_by_stripe_customer(customer_id: str) -> Optional[dict[str, Any]]:
         )
 
 
+def get_user_by_apple_sub(sub: str) -> Optional[dict[str, Any]]:
+    with connect() as conn:
+        return _row_to_dict(
+            conn.execute("SELECT * FROM users WHERE apple_sub = ?", (sub,)).fetchone()
+        )
+
+
+def get_user_by_apple_transaction(original_id: str) -> Optional[dict[str, Any]]:
+    with connect() as conn:
+        return _row_to_dict(
+            conn.execute(
+                "SELECT * FROM users WHERE apple_original_transaction_id = ?",
+                (original_id,),
+            ).fetchone()
+        )
+
+
 def create_user(
     email: str,
     *,
@@ -139,6 +156,7 @@ def create_user(
     picture: Optional[str] = None,
     password: Optional[str] = None,
     google_sub: Optional[str] = None,
+    apple_sub: Optional[str] = None,
 ) -> dict[str, Any]:
     user_id = new_id()
     now = now_iso()
@@ -147,8 +165,8 @@ def create_user(
             conn.execute(
                 """INSERT INTO users
                    (id, email, name, picture, password_hash, google_sub,
-                    created_at, last_login_at)
-                   VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
+                    apple_sub, created_at, last_login_at)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
                 (
                     user_id,
                     normalize_email(email),
@@ -156,6 +174,7 @@ def create_user(
                     picture,
                     hash_password(password) if password else None,
                     google_sub,
+                    apple_sub,
                     now,
                     now,
                 ),
@@ -189,6 +208,18 @@ def link_google(
         )
 
 
+def link_apple(user_id: str, sub: str, *, name: Optional[str]) -> None:
+    """Attach an Apple identity to an existing account (same rule as Google:
+    the user's chosen name wins)."""
+    with connect() as conn:
+        conn.execute(
+            """UPDATE users
+               SET apple_sub = ?, name = COALESCE(name, ?), last_login_at = ?
+               WHERE id = ?""",
+            (sub, (name or "").strip()[:80] or None, now_iso(), user_id),
+        )
+
+
 def set_password(user_id: str, password: str) -> None:
     with connect() as conn:
         conn.execute(
@@ -210,6 +241,8 @@ def update_billing(
     subscription_status: Optional[str] = None,
     premium_until: Optional[str] = None,
     cancel_at_period_end: Optional[bool] = None,
+    apple_original_transaction_id: Optional[str] = None,
+    billing_provider: Optional[str] = None,
 ) -> None:
     """Partial update - only the keyword arguments actually passed change."""
     sets: list[str] = []
@@ -219,6 +252,8 @@ def update_billing(
         ("stripe_subscription_id", stripe_subscription_id),
         ("subscription_status", subscription_status),
         ("premium_until", premium_until),
+        ("apple_original_transaction_id", apple_original_transaction_id),
+        ("billing_provider", billing_provider),
     ):
         if val is not None:
             sets.append(f"{col} = ?")
@@ -258,7 +293,11 @@ def public_user(user: dict[str, Any]) -> dict[str, Any]:
         "email": user["email"],
         "name": user.get("name"),
         "picture": user.get("picture"),
-        "provider": "google" if user.get("google_sub") else "email",
+        "provider": "google"
+        if user.get("google_sub")
+        else "apple"
+        if user.get("apple_sub")
+        else "email",
         "has_password": bool(user.get("password_hash")),
         "created_at": user["created_at"],
         "plan": "premium" if premium else "free",
@@ -267,6 +306,8 @@ def public_user(user: dict[str, Any]) -> dict[str, Any]:
         "subscription_status": user.get("subscription_status"),
         "cancel_at_period_end": bool(user.get("cancel_at_period_end")),
         "has_billing": bool(user.get("stripe_customer_id")),
+        # "stripe" | "apple" | None - tells a client where to manage the plan.
+        "billing_provider": user.get("billing_provider"),
         "chart_limit": chart_limit(user),
     }
 

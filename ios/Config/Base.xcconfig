@@ -1,0 +1,27 @@
+// Shared build settings. Per-configuration values live in Debug.xcconfig and
+// Release.xcconfig; credentials come from Secrets.xcconfig (gitignored).
+//
+// xcconfig treats "//" as a comment, so URLs are split into scheme + host and
+// joined in Info.plist.
+
+PRODUCT_BUNDLE_IDENTIFIER = com.vedicpanchanga.app
+MARKETING_VERSION = 1.0.0
+CURRENT_PROJECT_VERSION = 1
+
+// Sent as "X-API-Key" on every request. The production API answers 401
+// without it (backend/auth.py, API_KEYS). Empty is fine against a local
+// backend that has no API_KEYS set.
+API_KEY =
+
+// Google sign-in: the "iOS" OAuth client id from Google Cloud Console and
+// its reversed form (the URL scheme Google redirects to). Empty = the
+// Google button is hidden.
+GOOGLE_IOS_CLIENT_ID =
+GOOGLE_REVERSED_CLIENT_ID = com.vedicpanchanga.app.unset-google
+
+// StoreKit product ids of the Premium auto-renewing subscription.
+IAP_PRODUCT_MONTHLY = com.vedicpanchanga.app.premium.monthly
+IAP_PRODUCT_YEARLY = com.vedicpanchanga.app.premium.yearly
+
+// Website the app links out to (privacy, terms, password reset).
+SITE_HOST = vedicpanchanga.com

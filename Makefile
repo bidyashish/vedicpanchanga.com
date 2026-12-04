@@ -78,6 +78,24 @@ test: test-backend  ## Run all tests (currently backend only; no FE test runner 
 test-backend:  ## Run pytest with default options.
 	cd backend && venv/bin/pytest tests/ -v
 
+# ---- iOS app (ios/, needs Xcode; not part of `make ci`) -------------------
+
+IOS_SIMULATOR ?= iPhone 18 Pro
+XCODEBUILD := xcodebuild -project ios/VedicPanchanga.xcodeproj -scheme VedicPanchanga \
+	-destination 'platform=iOS Simulator,name=$(IOS_SIMULATOR)' -derivedDataPath ios/build
+
+.PHONY: ios-i18n
+ios-i18n:  ## Regenerate the iOS app's translations from the web locale files.
+	node ios/scripts/gen-i18n.mjs
+
+.PHONY: ios-build
+ios-build:  ## Build the iOS app for the simulator.
+	$(XCODEBUILD) build
+
+.PHONY: ios-test
+ios-test:  ## Run the iOS unit tests in the simulator.
+	$(XCODEBUILD) test
+
 # ---- Format / lint --------------------------------------------------------
 
 .PHONY: format

@@ -1,0 +1,10 @@
+# Local credentials (API key, Google iOS client id). Copy
+# Config/Secrets.example.xcconfig to Config/Secrets.xcconfig and fill it in.
+Config/Secrets.xcconfig
+
+# Xcode
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xcscmblueprint

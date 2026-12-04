@@ -99,6 +99,9 @@ and `/api/health` are always open; everything else honours `API_KEYS`.
 | POST | `/api/billing/checkout` | Stripe Checkout URL for `{"plan": "monthly" | "yearly"}` |
 | POST | `/api/billing/portal` | Stripe customer-portal URL (cancel, change card) |
 | POST | `/api/billing/webhook` | Stripe events, signature-verified, idempotent via `billing_events`; exempt from `API_KEYS` |
+| POST | `/api/auth/apple` | iOS app: Sign in with Apple `{"identity_token", "name"}`; `503 apple_disabled` without `APPLE_BUNDLE_ID` |
+| POST | `/api/billing/apple/transaction` | iOS app: StoreKit transaction JWS `{"signed_transaction"}` for the signed-in user; chain-verified to Apple Root CA G3; `409 apple_subscription_in_use` / `already_premium` |
+| POST | `/api/billing/apple/notifications` | App Store Server Notifications V2 `{"signedPayload"}`; same verification, idempotent via `billing_events`; exempt from `API_KEYS` |
 
 CPU-bound endpoints (`/calculate`, `/get-panchang`, `/find-muhurta`,
 `/transits`, `/festivals`, `/print-pdf`) are plain `def` handlers so FastAPI runs them in
