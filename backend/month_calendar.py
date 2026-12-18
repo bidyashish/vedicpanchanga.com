@@ -32,6 +32,9 @@ These follow the plain almanac convention and are NOT pinned to a source:
 
 - `ashtami`, `navami`: the tithi prevailing at sunrise (either paksha).
 - `thiruvathirai`: the day Ardra nakshatra prevails at sunrise.
+
+`tamil.kari_naal` is the fixed Tamil-date Kari Naal table from
+`tamil_calendar` (same flag the Panchang page shows), not a marker.
 """
 
 from __future__ import annotations
@@ -215,6 +218,7 @@ def compute_month_calendar(
                         "en": tamil["tamil_month"]["en"],
                         "ta": tamil["tamil_month"]["ta"],
                     },
+                    "kari_naal": tamil["kari_naal"],
                 },
                 "markers": [m for m in MARKERS if m in marks],
                 "festivals": [

@@ -85,6 +85,13 @@ class TestGrid:
             1,
         )
 
+    def test_kari_naal_follows_the_tamil_date(self):
+        # The Dec 2026 grid runs Karthigai 14 .. Margazhi 18: Kari Naal falls
+        # on Karthigai 17 and Margazhi 6, 9, 11 (tamil_calendar._KARI_NAAL).
+        cal = compute_month_calendar(2026, 12, *CHENNAI)
+        kari = [d["date"] for d in cal["days"] if d["tamil"]["kari_naal"]]
+        assert kari == ["2026-12-02", "2026-12-21", "2026-12-24", "2026-12-26"]
+
     def test_markers_are_known_and_ordered(self, delhi_2026):
         order = {m: i for i, m in enumerate(MARKERS)}
         for cal in delhi_2026:

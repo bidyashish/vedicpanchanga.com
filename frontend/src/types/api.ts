@@ -261,7 +261,12 @@ export interface MonthCalendarDay {
   sunset: string;
   tithi: { index: number; name: string; paksha: string; ends_at: string };
   nakshatra: { index: number; name: string; ends_at: string };
-  tamil: { date: number; month: { id: number; en: string; ta: string } };
+  tamil: {
+    date: number;
+    month: { id: number; en: string; ta: string };
+    /** Fixed Tamil-date Kari Naal (inauspicious day). */
+    kari_naal?: boolean;
+  };
   markers: CalendarMarker[];
   festivals: { id: string; name: string; major: boolean }[];
 }

@@ -852,3 +852,46 @@ html:is(
 .ad-slot:has(ins[data-ad-status="unfilled"]) {
   display: none;
 }
+
+/* Tamil wall-calendar look for /ta/calendar (#108). Scoped colour tokens so
+   the rest of the site keeps its own palette; dark mode maps them onto the
+   site's dark surfaces. Text colours are the 700 shades for 4.5:1 contrast. */
+.tamil-cal {
+  --tc-bg: #faf8f5;
+  --tc-card: #ffffff;
+  --tc-line: #e5e0d8;
+  --tc-blue: #1e3a8a;
+  --tc-gold: #d97706;
+  --tc-gold-text: #b45309;
+  --tc-red: #dc2626;
+  --tc-green: #047857;
+  --tc-green-soft: #d1fae5;
+  --tc-sunday: #fff1f2;
+  --tc-cream: #fffbeb;
+  --tc-amber-soft: #fef3c7;
+}
+.dark .tamil-cal {
+  --tc-bg: var(--bg);
+  --tc-card: var(--surface);
+  --tc-line: var(--border);
+  --tc-blue: #93c5fd;
+  --tc-gold: #fbbf24;
+  --tc-gold-text: #fbbf24;
+  --tc-red: #f87171;
+  --tc-green: #34d399;
+  --tc-green-soft: rgb(52 211 153 / 0.15);
+  --tc-sunday: rgb(248 113 113 / 0.07);
+  --tc-cream: rgb(251 191 36 / 0.07);
+  --tc-amber-soft: rgb(251 191 36 / 0.14);
+}
+.tamil-cal .tc-card {
+  background: var(--tc-card);
+  border: 1px solid var(--tc-line);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+}
+.tamil-cal .tc-selected {
+  border-color: var(--tc-gold);
+  box-shadow: 0 0 0 1px var(--tc-gold);
+  background: linear-gradient(160deg, var(--tc-amber-soft), var(--tc-card) 70%);
+}

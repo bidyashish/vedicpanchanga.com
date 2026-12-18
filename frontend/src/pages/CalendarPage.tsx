@@ -12,6 +12,7 @@ import {
 } from "@/components/calendar/CalendarSidebar";
 import { DailyPanchangam } from "@/components/calendar/DailyPanchangam";
 import { MonthlyCalendar } from "@/components/calendar/MonthlyCalendar";
+import { TamilCalendarView } from "@/components/calendar/tamil/TamilCalendarView";
 import { addDays, addMonths, utcNoon } from "@/components/calendar/markers";
 import { fetchMonthCalendar, fetchPanchang } from "@/lib/api";
 import { localeFor, todayISOInTz } from "@/lib/format";
@@ -139,6 +140,87 @@ export function CalendarPage({ defaultLocation }: { defaultLocation: LocationCho
     place: loc.place_name,
   });
 
+  const controls = (
+    <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+      <div className="md:col-span-6">
+        <label className="field-label">{t("date")}</label>
+        <div className="flex items-stretch gap-1.5" data-testid="calendar-date-nav">
+          <button
+            type="button"
+            className="btn-ghost px-3"
+            onClick={() => setDate(addDays(date, -1))}
+            disabled={date <= MIN_DATE}
+            aria-label={t("calendar_prev_day")}
+            data-testid="calendar-day-prev"
+          >
+            <span aria-hidden="true" className="rtl:-scale-x-100 inline-block">
+              ‹
+            </span>
+          </button>
+          <div className="flex-1 min-w-0">
+            <DatePicker
+              value={date}
+              onChange={setDate}
+              minYear={1900}
+              maxYear={2100}
+              testIdPrefix="calendar-date"
+            />
+          </div>
+          <button
+            type="button"
+            className="btn-ghost px-3"
+            onClick={() => setDate(addDays(date, 1))}
+            disabled={date >= MAX_DATE}
+            aria-label={t("calendar_next_day")}
+            data-testid="calendar-day-next"
+          >
+            <span aria-hidden="true" className="rtl:-scale-x-100 inline-block">
+              ›
+            </span>
+          </button>
+          <button
+            type="button"
+            className="btn-ghost px-3"
+            onClick={() => setDate(today)}
+            disabled={date === today}
+            data-testid="calendar-today"
+          >
+            {t("festivals_today")}
+          </button>
+        </div>
+      </div>
+      <div className="md:col-span-6">
+        <label className="field-label">{t("place")}</label>
+        <CitySearch
+          value={loc.place_name}
+          onSelect={(p) => setLoc({ ...p, timezone: null })}
+          testIdPrefix="calendar-city"
+        />
+      </div>
+    </div>
+  );
+
+  if (lang === "ta") {
+    return (
+      <TamilCalendarView
+        date={date}
+        setDate={setDate}
+        today={today}
+        loc={loc}
+        month={month}
+        monthLoading={monthLoading}
+        day={dayOnScreen}
+        dayLoading={dayLoading}
+        selectedCell={selectedCell}
+        error={error}
+        controls={controls}
+        dayTitle={longDate.format(utcNoon(date))}
+        panchangUrl={panchangUrl}
+        festivalName={festivalName}
+      />
+    );
+  }
+
   return (
     <section data-testid="calendar-view" className="pt-3 sm:pt-4 pb-8 space-y-3">
       <div className="card p-3 sm:p-4 lg:p-5">
@@ -146,63 +228,7 @@ export function CalendarPage({ defaultLocation }: { defaultLocation: LocationCho
         <h1 className="heading-page mt-0.5">{t("calendar_title")}</h1>
         <p className="text-meta text-ink-soft mt-1">{t("calendar_subtitle")}</p>
 
-        <div className="mt-4 grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
-          <div className="md:col-span-6">
-            <label className="field-label">{t("date")}</label>
-            <div className="flex items-stretch gap-1.5" data-testid="calendar-date-nav">
-              <button
-                type="button"
-                className="btn-ghost px-3"
-                onClick={() => setDate(addDays(date, -1))}
-                disabled={date <= MIN_DATE}
-                aria-label={t("calendar_prev_day")}
-                data-testid="calendar-day-prev"
-              >
-                <span aria-hidden="true" className="rtl:-scale-x-100 inline-block">
-                  ‹
-                </span>
-              </button>
-              <div className="flex-1 min-w-0">
-                <DatePicker
-                  value={date}
-                  onChange={setDate}
-                  minYear={1900}
-                  maxYear={2100}
-                  testIdPrefix="calendar-date"
-                />
-              </div>
-              <button
-                type="button"
-                className="btn-ghost px-3"
-                onClick={() => setDate(addDays(date, 1))}
-                disabled={date >= MAX_DATE}
-                aria-label={t("calendar_next_day")}
-                data-testid="calendar-day-next"
-              >
-                <span aria-hidden="true" className="rtl:-scale-x-100 inline-block">
-                  ›
-                </span>
-              </button>
-              <button
-                type="button"
-                className="btn-ghost px-3"
-                onClick={() => setDate(today)}
-                disabled={date === today}
-                data-testid="calendar-today"
-              >
-                {t("festivals_today")}
-              </button>
-            </div>
-          </div>
-          <div className="md:col-span-6">
-            <label className="field-label">{t("place")}</label>
-            <CitySearch
-              value={loc.place_name}
-              onSelect={(p) => setLoc({ ...p, timezone: null })}
-              testIdPrefix="calendar-city"
-            />
-          </div>
-        </div>
+        <div className="mt-4">{controls}</div>
       </div>
 
       {error && (

@@ -1,5 +1,4 @@
-import { useEffect, useMemo, useRef } from "react";
-import type { KeyboardEvent } from "react";
+import { useMemo } from "react";
 
 import { useI18n } from "@/i18n";
 import { useAstro } from "@/i18n/astro";
@@ -8,18 +7,11 @@ import type { MonthCalendarDay, MonthCalendarResponse } from "@/types/api";
 import {
   FESTIVAL_STYLE,
   MARKER_STYLE,
-  addDays,
   bareTithi,
   useMarkerLabel,
   utcNoon,
 } from "@/components/calendar/markers";
-
-const KEY_STEP: Record<string, number> = {
-  ArrowUp: -7,
-  ArrowDown: 7,
-  PageUp: -28,
-  PageDown: 28,
-};
+import { useGridKeyboard } from "@/components/calendar/useGridKeyboard";
 
 /**
  * Sunday-to-Saturday month grid. Every cell is a button showing the civil
@@ -52,8 +44,7 @@ export function MonthlyCalendar({
   const { t, lang } = useI18n();
   const a = useAstro();
   const markerLabel = useMarkerLabel();
-  const gridRef = useRef<HTMLDivElement>(null);
-  const refocus = useRef(false);
+  const { gridRef, onKeyDown } = useGridKeyboard(selected, onSelect, data);
 
   const fmt = useMemo(() => {
     const l = localeFor(lang);
@@ -96,28 +87,6 @@ export function MonthlyCalendar({
     }
     return seen.map((m) => (lang === "en" ? `${m.ta} · ${m.en}` : m.ta)).join(" - ");
   }, [days, lang]);
-
-  // After a keyboard move the newly selected cell takes focus, including when
-  // the move crossed into another month and the grid was re-fetched.
-  useEffect(() => {
-    if (!refocus.current) return;
-    const el = gridRef.current?.querySelector<HTMLButtonElement>(`[data-date="${selected}"]`);
-    if (el) {
-      el.focus();
-      refocus.current = false;
-    }
-  }, [selected, data]);
-
-  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    // The grid mirrors in RTL, so the left arrow moves forward in time there.
-    const forward = document.documentElement.dir === "rtl" ? "ArrowLeft" : "ArrowRight";
-    const back = forward === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
-    const step = KEY_STEP[e.key] ?? (e.key === forward ? 1 : e.key === back ? -1 : 0);
-    if (!step) return;
-    e.preventDefault();
-    refocus.current = true;
-    onSelect(addDays(selected, step));
-  };
 
   const cellLabel = (d: MonthCalendarDay): string =>
     [
