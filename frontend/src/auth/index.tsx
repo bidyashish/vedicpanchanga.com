@@ -58,7 +58,7 @@ interface AuthContextValue {
   signIn: (email: string, password: string) => Promise<AuthUser>;
   signUp: (email: string, password: string, name?: string) => Promise<AuthUser>;
   signInWithGoogle: (credential: string) => Promise<AuthUser>;
-  signInWithApple: (identityToken: string, name?: string) => Promise<AuthUser>;
+  signInWithApple: (identityToken: string, name?: string, code?: string) => Promise<AuthUser>;
   signOut: () => Promise<void>;
   deleteAccount: () => Promise<void>;
   /** Re-read /auth/me (after a Stripe redirect, password change, ...). */
@@ -130,11 +130,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(u);
     return u;
   }, []);
-  const signInWithApple = useCallback(async (identityToken: string, name?: string) => {
-    const { user: u } = await apiLoginWithApple(identityToken, name);
-    setUser(u);
-    return u;
-  }, []);
+  const signInWithApple = useCallback(
+    async (identityToken: string, name?: string, code?: string) => {
+      const { user: u } = await apiLoginWithApple(identityToken, name, code);
+      setUser(u);
+      return u;
+    },
+    [],
+  );
   const signOut = useCallback(async () => {
     try {
       await apiLogout();

@@ -66,6 +66,8 @@ class AppleBody(BaseModel):
     # Apple hands the name to the app once, on first authorization, and never
     # puts it in the token - so it is only ever used to fill an empty name.
     name: Optional[str] = Field(default=None, max_length=80)
+    # One-time code, exchanged for the token that account deletion revokes.
+    authorization_code: Optional[str] = Field(default=None, max_length=2048)
 
 
 class ForgotBody(BaseModel):
@@ -230,6 +232,7 @@ def auth_apple(body: AppleBody, request: Request, response: Response) -> dict[st
     user = users.get_user_by_apple_sub(sub)
     if user is not None:
         users.touch_login(user["id"])
+        _store_apple_token(user["id"], body, claims)
         return _signed_in(response, request, user)
 
     # First sign-in for this Apple ID: needs an email Apple vouches for, to
@@ -247,7 +250,17 @@ def auth_apple(body: AppleBody, request: Request, response: Response) -> dict[st
         except users.EmailExists:
             raise HTTPException(status_code=409, detail="email_exists")
     assert user is not None
+    _store_apple_token(user["id"], body, claims)
     return _signed_in(response, request, user)
+
+
+def _store_apple_token(user_id: str, body: AppleBody, claims: dict[str, Any]) -> None:
+    if not body.authorization_code:
+        return
+    client_id = str(claims["aud"])
+    token = apple_auth.exchange_code(body.authorization_code, client_id)
+    if token:
+        users.set_apple_token(user_id, token, client_id)
 
 
 # ── session ──────────────────────────────────────────────────────────────
@@ -317,6 +330,7 @@ def auth_delete_account(
     request: Request, response: Response, user: dict[str, Any] = Depends(require_user)
 ) -> dict[str, Any]:
     billing.cancel_subscription_for_deleted_user(user)
+    apple_auth.revoke(user)
     users.delete_user(user["id"])
     clear_session(response, request)
     return {"user": None}

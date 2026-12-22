@@ -90,6 +90,11 @@ MIGRATIONS: dict[int, list[str]] = {
         "CREATE UNIQUE INDEX IF NOT EXISTS users_apple_original_transaction"
         " ON users(apple_original_transaction_id)",
     ],
+    # Needed to revoke the Apple authorization when the account is deleted.
+    3: [
+        "ALTER TABLE users ADD COLUMN apple_refresh_token TEXT",
+        "ALTER TABLE users ADD COLUMN apple_client_id TEXT",
+    ],
 }
 
 _initialized: set[str] = set()

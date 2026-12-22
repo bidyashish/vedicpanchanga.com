@@ -48,6 +48,9 @@ def apple_env(monkeypatch, db_file):
         "API_KEYS",
         "APPLE_IAP_PRODUCT_IDS",
         "APPLE_SERVICES_ID",
+        "APPLE_TEAM_ID",
+        "APPLE_KEY_ID",
+        "APPLE_PRIVATE_KEY",
         "GOOGLE_CLIENT_IDS",
     ):
         monkeypatch.delenv(var, raising=False)
@@ -181,6 +184,98 @@ def test_apple_rejects_token_signed_by_another_key(client, apple_keys):
     )
     r = client.post("/api/auth/apple", json={"identity_token": token})
     assert r.status_code == 401
+
+
+# ── Apple token revocation on account deletion ───────────────────────────
+
+
+@pytest.fixture
+def apple_http(monkeypatch):
+    """Configure a signing key and record what would be posted to Apple."""
+    key = ec.generate_private_key(ec.SECP256R1())
+    pem = key.private_bytes(
+        serialization.Encoding.PEM,
+        serialization.PrivateFormat.PKCS8,
+        serialization.NoEncryption(),
+    ).decode()
+    monkeypatch.setenv("APPLE_TEAM_ID", "TEAM123456")
+    monkeypatch.setenv("APPLE_KEY_ID", "KEY1234567")
+    monkeypatch.setenv("APPLE_PRIVATE_KEY", pem.replace("\n", "\\n"))
+    calls = []
+
+    class Reply:
+        def __init__(self, status, content):
+            self.status_code, self.content, self.text = status, content, ""
+
+        def json(self):
+            return {"refresh_token": "refresh-1"}
+
+    def post(url, data, timeout):
+        claims = jwt.decode(
+            data["client_secret"],
+            key.public_key(),
+            algorithms=["ES256"],
+            audience=apple_auth.ISSUER,
+        )
+        assert claims["iss"] == "TEAM123456" and claims["sub"] == data["client_id"]
+        assert jwt.get_unverified_header(data["client_secret"])["kid"] == "KEY1234567"
+        calls.append((url, data))
+        if post.fail:
+            return Reply(400, b"{}")
+        return Reply(200, b"" if url == apple_auth.REVOKE_URL else b"{}")
+
+    post.fail = False
+    monkeypatch.setattr(apple_auth.requests, "post", post)
+    return calls, post
+
+
+def _apple_login(client, sub, **token):
+    r = client.post(
+        "/api/auth/apple",
+        json={
+            "identity_token": _identity_token(sub, f"{sub}@example.com", **token),
+            "authorization_code": "code-1",
+        },
+    )
+    assert r.status_code == 200, r.text
+    return r.json()["user"]
+
+
+def test_delete_revokes_apple_authorization(client, apple_keys, apple_http):
+    calls, _ = apple_http
+    user = _apple_login(client, "revoke-app")
+    assert "refresh-1" not in str(user)  # never leaves the server
+    assert client.delete("/api/auth/account").status_code == 200
+    (token_url, exchange), (revoke_url, revoked) = calls
+    assert token_url == apple_auth.TOKEN_URL and exchange["code"] == "code-1"
+    assert "redirect_uri" not in exchange
+    assert revoke_url == apple_auth.REVOKE_URL and revoked["token"] == "refresh-1"
+    assert exchange["client_id"] == revoked["client_id"] == BUNDLE
+    assert users.get_user_by_id(user["id"]) is None
+
+
+def test_web_sign_in_revokes_with_the_services_id(
+    client, apple_keys, apple_http, monkeypatch
+):
+    monkeypatch.setenv("APPLE_SERVICES_ID", "com.example.web")
+    calls, _ = apple_http
+    _apple_login(client, "revoke-web", aud="com.example.web")
+    client.delete("/api/auth/account")
+    assert calls[0][1]["redirect_uri"].endswith("/account")
+    assert [c[1]["client_id"] for c in calls] == ["com.example.web"] * 2
+
+
+def test_apple_failure_blocks_neither_sign_in_nor_deletion(
+    client, apple_keys, apple_http
+):
+    calls, post = apple_http
+    post.fail = True
+    user = _apple_login(client, "revoke-down")
+    post.fail = False
+    _apple_login(client, "revoke-down")  # an existing user gets a token later
+    post.fail = True
+    assert client.delete("/api/auth/account").status_code == 200
+    assert len(calls) == 3 and users.get_user_by_id(user["id"]) is None
 
 
 # ── Google: extra audiences for the iOS client id ────────────────────────
@@ -526,6 +621,6 @@ def test_migration_upgrades_a_version_1_database(tmp_path, monkeypatch):
     assert row is not None and row["apple_sub"] is None
     assert row["billing_provider"] is None
     with db.connect() as c:
-        assert c.execute("PRAGMA user_version").fetchone()[0] == 2
+        assert c.execute("PRAGMA user_version").fetchone()[0] == max(db.MIGRATIONS)
     db.reset_schema_cache()
     assert users.get_user_by_id("u1") is not None  # second open: no re-run

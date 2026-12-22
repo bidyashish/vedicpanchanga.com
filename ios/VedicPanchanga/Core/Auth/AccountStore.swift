@@ -34,8 +34,8 @@ final class AccountStore {
 
     func loginGoogle(idToken: String) async throws { user = try await api.loginGoogle(idToken: idToken) }
 
-    func loginApple(identityToken: String, name: String?) async throws {
-        user = try await api.loginApple(identityToken: identityToken, name: name)
+    func loginApple(identityToken: String, name: String?, code: String?) async throws {
+        user = try await api.loginApple(identityToken: identityToken, name: name, code: code)
     }
 
     func changePassword(current: String?, new: String) async throws {

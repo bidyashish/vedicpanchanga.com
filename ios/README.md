@@ -53,7 +53,14 @@ In `backend/.env.local` on the server (see `backend/.env.example`):
 API_KEYS=<existing keys>,<new key for the app>
 APPLE_BUNDLE_ID=com.vedicpanchanga.app
 GOOGLE_CLIENT_IDS=<the iOS OAuth client id>
+APPLE_TEAM_ID=<team id>
+APPLE_KEY_ID=<id of a Sign in with Apple key>
+APPLE_PRIVATE_KEY="<its .p8 file on one line, \n for line breaks>"
 ```
+
+The last three revoke the user's Apple authorization when they delete their
+account (App Review guideline 5.1.1(v)). Without them deletion still works but
+skips that step, so set them before submitting for review.
 
 `APPLE_BUNDLE_ID` turns on `POST /api/auth/apple` and
 `POST /api/billing/apple/*`; `GET /api/auth/config` then reports `apple: true`
@@ -128,11 +135,6 @@ Re-capture one when its endpoint gains fields the app starts using.
 
 ## Known gaps
 
-- **Sign in with Apple token revocation on account deletion** (App Review
-  guideline 5.1.1(v)) is not implemented. Deleting the account removes all
-  server data, but Apple also expects the app's authorization to be revoked,
-  which needs a Sign in with Apple private key on the server. Do this before
-  submitting for review.
 - Deleting an account cannot cancel an App Store subscription (only the user
   can, in Settings); the account screen links to subscription management.
 - Not ported from the website: the auspicious-hours heatmap, editing a saved

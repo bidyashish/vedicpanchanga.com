@@ -54,8 +54,10 @@ struct ProviderButtons: View {
         }
         // Apple only sends the name the first time this Apple ID signs in.
         let full = credential.fullName.map { PersonNameComponentsFormatter().string(from: $0) } ?? ""
+        // One-time code the server trades for the token it revokes on account deletion.
+        let code = credential.authorizationCode.flatMap { String(data: $0, encoding: .utf8) }
         run(fallback: "auth_error_apple") {
-            try await account.loginApple(identityToken: token, name: full.isEmpty ? nil : full)
+            try await account.loginApple(identityToken: token, name: full.isEmpty ? nil : full, code: code)
         }
     }
 

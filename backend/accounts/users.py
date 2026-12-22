@@ -220,6 +220,15 @@ def link_apple(user_id: str, sub: str, *, name: Optional[str]) -> None:
         )
 
 
+def set_apple_token(user_id: str, refresh_token: str, client_id: str) -> None:
+    """Keep the token that account deletion revokes, and the client it is for."""
+    with connect() as conn:
+        conn.execute(
+            "UPDATE users SET apple_refresh_token = ?, apple_client_id = ? WHERE id = ?",
+            (refresh_token, client_id, user_id),
+        )
+
+
 def set_password(user_id: str, password: str) -> None:
     with connect() as conn:
         conn.execute(

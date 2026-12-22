@@ -75,7 +75,7 @@ export function AuthModal() {
       // once Apple has answered.
       const cred = await signInWithApplePopup(appleId);
       setBusy(true);
-      await auth.signInWithApple(cred.identityToken, cred.name);
+      await auth.signInWithApple(cred.identityToken, cred.name, cred.code);
       closeAuthModal();
     } catch (e) {
       if (e instanceof AppleSignInCancelled) return;

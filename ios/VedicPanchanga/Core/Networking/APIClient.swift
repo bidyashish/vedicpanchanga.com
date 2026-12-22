@@ -170,8 +170,8 @@ struct APIClient {
         try await user("/auth/google", ["credential": idToken])
     }
 
-    func loginApple(identityToken: String, name: String?) async throws -> AuthUser {
-        try await user("/auth/apple", ["identity_token": identityToken, "name": name])
+    func loginApple(identityToken: String, name: String?, code: String?) async throws -> AuthUser {
+        try await user("/auth/apple", ["identity_token": identityToken, "name": name, "authorization_code": code])
     }
 
     func logout() async throws { let _: UserEnvelope = try await send("POST", "/auth/logout") }

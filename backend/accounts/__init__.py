@@ -40,6 +40,9 @@ same spirit as ``auth.py``'s ``API_KEYS``:
                         ``APPLE_IAP_PRODUCT_IDS``). Unset = both off.
 ``APPLE_SERVICES_ID``   Sign in with Apple on the website (the Services ID).
                         Unset = no Apple button on the web.
+``APPLE_TEAM_ID``       + ``APPLE_KEY_ID`` + ``APPLE_PRIVATE_KEY``. Revokes the
+                        Apple authorization on account deletion. Unset =
+                        deletion skips that step.
 ``RESEND_API_KEY``      + optional ``MAIL_FROM``. Password-reset mail via
                         Resend. Unset = reset endpoint returns 503.
 ``STRIPE_SECRET_KEY``   + ``STRIPE_WEBHOOK_SECRET`` + ``STRIPE_PRICE_MONTHLY``

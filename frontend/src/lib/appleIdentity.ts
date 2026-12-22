@@ -68,6 +68,8 @@ function loadAppleIdentity(): Promise<AppleAuthApi> {
 
 export interface AppleCredential {
   identityToken: string;
+  /** One-time code the backend trades for the token it revokes on deletion. */
+  code: string;
   name?: string;
 }
 
@@ -88,7 +90,8 @@ export async function signInWithApplePopup(clientId: string): Promise<AppleCrede
     const res = await api.signIn();
     const n = res.user?.name;
     const name = [n?.firstName, n?.lastName].filter(Boolean).join(" ");
-    return { identityToken: res.authorization.id_token, name: name || undefined };
+    const { id_token: identityToken, code: authCode } = res.authorization;
+    return { identityToken, code: authCode, name: name || undefined };
   } catch (e) {
     const code = (e as { error?: string } | null)?.error;
     if (code === "popup_closed_by_user" || code === "user_cancelled_authorize") {
