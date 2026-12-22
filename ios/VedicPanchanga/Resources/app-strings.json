@@ -23,7 +23,9 @@
   "app_no_connection": "No connection",
   "app_error_title": "Something went wrong",
   "app_error_busy": "Too many requests. Please wait a moment.",
-  "app_error_api_key": "This build of the app is missing its access key."
+  "app_error_api_key": "This build of the app is missing its access key.",
+  "app_premium_hint": "Save up to {0} charts, and see no ads on our website. The subscription renews automatically until you cancel it.",
+  "app_delete_hint_app_store": "Permanently deletes your account and saved charts. This does not cancel your App Store subscription: cancel it first, or you will keep being charged."
  },
  "hi": {
   "app_more": "और",
@@ -49,7 +51,9 @@
   "app_no_connection": "कनेक्शन नहीं है",
   "app_error_title": "कुछ गड़बड़ हो गई",
   "app_error_busy": "बहुत अधिक अनुरोध। कृपया थोड़ी देर रुकें।",
-  "app_error_api_key": "ऐप के इस संस्करण में पहुँच कुंजी नहीं है।"
+  "app_error_api_key": "ऐप के इस संस्करण में पहुँच कुंजी नहीं है।",
+  "app_premium_hint": "{0} तक कुण्डलियाँ सहेजें और हमारी वेबसाइट पर विज्ञापन न देखें। रद्द करने तक सदस्यता अपने आप नवीनीकृत होती रहती है।",
+  "app_delete_hint_app_store": "आपका खाता और सहेजी गई कुण्डलियाँ स्थायी रूप से हट जाएँगी। इससे आपकी App Store सदस्यता रद्द नहीं होती: पहले उसे रद्द करें, नहीं तो शुल्क लगता रहेगा।"
  },
  "ne": {
   "app_more": "थप",
@@ -75,7 +79,9 @@
   "app_no_connection": "जडान छैन",
   "app_error_title": "केही गडबड भयो",
   "app_error_busy": "धेरै अनुरोध भयो। कृपया एकछिन पर्खनुहोस्।",
-  "app_error_api_key": "एपको यस संस्करणमा पहुँच कुञ्जी छैन।"
+  "app_error_api_key": "एपको यस संस्करणमा पहुँच कुञ्जी छैन।",
+  "app_premium_hint": "{0} सम्म कुण्डली सुरक्षित गर्नुहोस् र हाम्रो वेबसाइटमा विज्ञापन नदेख्नुहोस्। रद्द नगरेसम्म सदस्यता आफैँ नवीकरण हुन्छ।",
+  "app_delete_hint_app_store": "तपाईंको खाता र सुरक्षित कुण्डली स्थायी रूपमा मेटिन्छन्। यसले तपाईंको App Store सदस्यता रद्द गर्दैन: पहिले त्यो रद्द गर्नुहोस्, नत्र शुल्क लागिरहनेछ।"
  },
  "ta": {
   "app_more": "மேலும்",
@@ -101,7 +107,9 @@
   "app_no_connection": "இணைப்பு இல்லை",
   "app_error_title": "ஏதோ தவறு நேர்ந்தது",
   "app_error_busy": "அதிகமான கோரிக்கைகள். சிறிது நேரம் காத்திருக்கவும்.",
-  "app_error_api_key": "செயலியின் இந்தப் பதிப்பில் அணுகல் திறவுகோல் இல்லை."
+  "app_error_api_key": "செயலியின் இந்தப் பதிப்பில் அணுகல் திறவுகோல் இல்லை.",
+  "app_premium_hint": "{0} ஜாதகங்கள் வரை சேமிக்கலாம்; எங்கள் இணையதளத்தில் விளம்பரங்கள் இருக்காது. நீங்கள் ரத்து செய்யும் வரை சந்தா தானாகப் புதுப்பிக்கப்படும்.",
+  "app_delete_hint_app_store": "உங்கள் கணக்கும் சேமித்த ஜாதகங்களும் நிரந்தரமாக நீக்கப்படும். இது உங்கள் App Store சந்தாவை ரத்து செய்யாது: முதலில் அதை ரத்து செய்யுங்கள், இல்லையெனில் கட்டணம் தொடர்ந்து வசூலிக்கப்படும்."
  },
  "bn": {
   "app_more": "আরও",
@@ -127,7 +135,9 @@
   "app_no_connection": "সংযোগ নেই",
   "app_error_title": "কিছু একটা ভুল হয়েছে",
   "app_error_busy": "অনেক বেশি অনুরোধ। একটু অপেক্ষা করুন।",
-  "app_error_api_key": "অ্যাপের এই সংস্করণে প্রবেশ-চাবি নেই।"
+  "app_error_api_key": "অ্যাপের এই সংস্করণে প্রবেশ-চাবি নেই।",
+  "app_premium_hint": "{0}টি পর্যন্ত কুণ্ডলী সংরক্ষণ করুন এবং আমাদের ওয়েবসাইট বিজ্ঞাপন ছাড়া দেখুন। বাতিল না করা পর্যন্ত সাবস্ক্রিপশন নিজে থেকেই নবায়ন হয়।",
+  "app_delete_hint_app_store": "আপনার অ্যাকাউন্ট ও সংরক্ষিত কুণ্ডলী স্থায়ীভাবে মুছে যাবে। এতে আপনার App Store সাবস্ক্রিপশন বাতিল হয় না: আগে সেটি বাতিল করুন, নইলে টাকা কাটা চলতে থাকবে।"
  },
  "zh": {
   "app_more": "更多",
@@ -153,7 +163,9 @@
   "app_no_connection": "无网络连接",
   "app_error_title": "出了点问题",
   "app_error_busy": "请求过多,请稍候。",
-  "app_error_api_key": "此版本的应用缺少访问密钥。"
+  "app_error_api_key": "此版本的应用缺少访问密钥。",
+  "app_premium_hint": "最多可保存 {0} 张星图,浏览我们的网站时不显示广告。订阅会自动续订,直到您取消为止。",
+  "app_delete_hint_app_store": "将永久删除您的账户和已保存的星图。此操作不会取消您的 App Store 订阅:请先取消订阅,否则将继续扣费。"
  },
  "ja": {
   "app_more": "その他",
@@ -179,7 +191,9 @@
   "app_no_connection": "接続がありません",
   "app_error_title": "問題が発生しました",
   "app_error_busy": "リクエストが多すぎます。しばらくお待ちください。",
-  "app_error_api_key": "このバージョンのアプリにはアクセスキーがありません。"
+  "app_error_api_key": "このバージョンのアプリにはアクセスキーがありません。",
+  "app_premium_hint": "チャートを最大 {0} 件保存でき、ウェブサイトの広告が表示されなくなります。サブスクリプションは解約するまで自動更新されます。",
+  "app_delete_hint_app_store": "アカウントと保存したチャートを完全に削除します。App Store のサブスクリプションは解約されません。先に解約しないと、請求が続きます。"
  },
  "es": {
   "app_more": "Más",
@@ -205,7 +219,9 @@
   "app_no_connection": "Sin conexión",
   "app_error_title": "Algo salió mal",
   "app_error_busy": "Demasiadas solicitudes. Espera un momento.",
-  "app_error_api_key": "A esta versión de la app le falta su clave de acceso."
+  "app_error_api_key": "A esta versión de la app le falta su clave de acceso.",
+  "app_premium_hint": "Guarda hasta {0} cartas y navega por nuestro sitio web sin anuncios. La suscripción se renueva automáticamente hasta que la canceles.",
+  "app_delete_hint_app_store": "Elimina de forma permanente tu cuenta y tus cartas guardadas. Esto no cancela tu suscripción del App Store: cancélala antes o se te seguirá cobrando."
  },
  "de": {
   "app_more": "Mehr",
@@ -231,7 +247,9 @@
   "app_no_connection": "Keine Verbindung",
   "app_error_title": "Etwas ist schiefgelaufen",
   "app_error_busy": "Zu viele Anfragen. Bitte warte einen Moment.",
-  "app_error_api_key": "Dieser Version der App fehlt der Zugangsschlüssel."
+  "app_error_api_key": "Dieser Version der App fehlt der Zugangsschlüssel.",
+  "app_premium_hint": "Speichere bis zu {0} Horoskope und nutze unsere Website ohne Werbung. Das Abo verlängert sich automatisch, bis du es kündigst.",
+  "app_delete_hint_app_store": "Löscht dein Konto und deine gespeicherten Horoskope dauerhaft. Dein App-Store-Abo wird dadurch nicht gekündigt: Kündige es zuerst, sonst wird es weiter abgebucht."
  },
  "pt": {
   "app_more": "Mais",
@@ -257,7 +275,9 @@
   "app_no_connection": "Sem conexão",
   "app_error_title": "Algo deu errado",
   "app_error_busy": "Muitas solicitações. Aguarde um momento.",
-  "app_error_api_key": "Esta versão do app está sem a chave de acesso."
+  "app_error_api_key": "Esta versão do app está sem a chave de acesso.",
+  "app_premium_hint": "Guarde até {0} mapas e navegue no nosso site sem anúncios. A assinatura é renovada automaticamente até ser cancelada.",
+  "app_delete_hint_app_store": "Elimina permanentemente a sua conta e os mapas guardados. Isto não cancela a sua assinatura da App Store: cancele-a primeiro ou continuará a ser cobrado."
  },
  "fr": {
   "app_more": "Plus",
@@ -283,7 +303,9 @@
   "app_no_connection": "Pas de connexion",
   "app_error_title": "Une erreur s'est produite",
   "app_error_busy": "Trop de requêtes. Veuillez patienter un instant.",
-  "app_error_api_key": "Il manque la clé d'accès à cette version de l'app."
+  "app_error_api_key": "Il manque la clé d'accès à cette version de l'app.",
+  "app_premium_hint": "Enregistrez jusqu'à {0} thèmes et naviguez sans publicité sur notre site web. L'abonnement se renouvelle automatiquement jusqu'à sa résiliation.",
+  "app_delete_hint_app_store": "Supprime définitivement votre compte et vos thèmes enregistrés. Votre abonnement App Store n'est pas résilié : résiliez-le d'abord, sinon vous continuerez à être débité."
  },
  "ru": {
   "app_more": "Ещё",
@@ -309,7 +331,9 @@
   "app_no_connection": "Нет подключения",
   "app_error_title": "Что-то пошло не так",
   "app_error_busy": "Слишком много запросов. Подождите немного.",
-  "app_error_api_key": "В этой версии приложения отсутствует ключ доступа."
+  "app_error_api_key": "В этой версии приложения отсутствует ключ доступа.",
+  "app_premium_hint": "Сохраняйте до {0} карт и пользуйтесь нашим сайтом без рекламы. Подписка продлевается автоматически, пока вы её не отмените.",
+  "app_delete_hint_app_store": "Аккаунт и сохранённые карты будут удалены безвозвратно. Подписка в App Store при этом не отменяется: сначала отмените её, иначе деньги будут списываться и дальше."
  },
  "ar": {
   "app_more": "المزيد",
@@ -335,7 +359,9 @@
   "app_no_connection": "لا يوجد اتصال",
   "app_error_title": "حدث خطأ ما",
   "app_error_busy": "طلبات كثيرة جدًا. يُرجى الانتظار قليلًا.",
-  "app_error_api_key": "هذا الإصدار من التطبيق ينقصه مفتاح الوصول."
+  "app_error_api_key": "هذا الإصدار من التطبيق ينقصه مفتاح الوصول.",
+  "app_premium_hint": "احفظ حتى {0} خرائط وتصفّح موقعنا دون إعلانات. يتجدد الاشتراك تلقائيًا إلى أن تلغيه.",
+  "app_delete_hint_app_store": "يحذف حسابك وخرائطك المحفوظة نهائيًا. لا يؤدي ذلك إلى إلغاء اشتراكك في App Store: ألغِه أولًا وإلا سيستمر الخصم."
  },
  "fa": {
   "app_more": "بیشتر",
@@ -361,7 +387,9 @@
   "app_no_connection": "اتصال برقرار نیست",
   "app_error_title": "مشکلی پیش آمد",
   "app_error_busy": "درخواست‌ها بیش از حد است. لطفاً کمی صبر کنید.",
-  "app_error_api_key": "این نسخه از برنامه کلید دسترسی ندارد."
+  "app_error_api_key": "این نسخه از برنامه کلید دسترسی ندارد.",
+  "app_premium_hint": "تا {0} نقشه ذخیره کنید و وب‌سایت ما را بدون تبلیغات ببینید. اشتراک تا زمانی که آن را لغو نکنید خودکار تمدید می‌شود.",
+  "app_delete_hint_app_store": "حساب و نقشه‌های ذخیره‌شدهٔ شما برای همیشه حذف می‌شود. این کار اشتراک App Store شما را لغو نمی‌کند: ابتدا آن را لغو کنید، وگرنه هزینه همچنان دریافت می‌شود."
  },
  "he": {
   "app_more": "עוד",
@@ -387,6 +415,8 @@
   "app_no_connection": "אין חיבור",
   "app_error_title": "משהו השתבש",
   "app_error_busy": "יותר מדי בקשות. המתינו רגע.",
-  "app_error_api_key": "בגרסה זו של היישום חסר מפתח הגישה."
+  "app_error_api_key": "בגרסה זו של היישום חסר מפתח הגישה.",
+  "app_premium_hint": "אפשר לשמור עד {0} מפות ולגלוש באתר שלנו ללא פרסומות. המינוי מתחדש אוטומטית עד לביטולו.",
+  "app_delete_hint_app_store": "מוחק לצמיתות את החשבון ואת המפות השמורות. הפעולה אינה מבטלת את המינוי ב-App Store: יש לבטל אותו קודם, אחרת החיוב יימשך."
  }
 }

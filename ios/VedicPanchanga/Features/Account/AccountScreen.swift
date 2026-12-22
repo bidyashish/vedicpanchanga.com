@@ -33,7 +33,8 @@ struct AccountScreen: View {
                 } header: {
                     Text(i18n.t("acct_danger"))
                 } footer: {
-                    Text(i18n.t("acct_delete_hint"))
+                    // Only the user can cancel an App Store subscription, so do not claim the deletion does.
+                    Text(i18n.t(user.billingProvider == "apple" ? "app_delete_hint_app_store" : "acct_delete_hint"))
                 }
             } else {
                 Section {
@@ -119,7 +120,7 @@ struct AccountScreen: View {
         } footer: {
             VStack(alignment: .leading, spacing: 6) {
                 Text(user.isPremium ? i18n.t("acct_premium_desc", account.config?.premiumChartLimit ?? user.chartLimit)
-                     : premium.available ? i18n.t("acct_upgrade_hint") : i18n.t("acct_free_desc", user.chartLimit))
+                     : premium.available ? i18n.t("app_premium_hint", account.config?.premiumChartLimit ?? 200) : i18n.t("acct_free_desc", user.chartLimit))
                 if !user.isPremium, premium.available {
                     HStack(spacing: 16) {
                         Link(i18n.t("footer_terms"), destination: AppConfig.siteURL.appendingPathComponent("terms"))
