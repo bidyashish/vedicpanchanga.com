@@ -55,6 +55,7 @@ API tests skip with a clear message instead of erroring.
 | `test_pdf_render.py` | `render_pdf` smoke: PDF magic, page count, every section title present, footer page numbers, index, Hindi / Tamil passes keep digits Latin |
 | `test_relationships.py` | Friendship matrices: blank diagonal, natural table matches Parashara, composite codes |
 | `test_tamil_calendar.py` | Tamil year / month / weekday conversion |
+| `test_timezone_data.py` | The time zone data bundled in `pytz` knows that British Columbia stays on UTC-7 from November 2026 |
 | `test_transits.py` | Transit timeline: sign ingresses, nakshatra changes, retrograde stations |
 | `test_tyajyam.py` | Nakshatra / Tithi / Vara Tyajyam, Amritadi Yogam table pinned cell by cell |
 | `test_vargas.py` | API: shape of all 16 divisional charts, legacy `d1/d2/d9_chart` parity, D9 formula. Unit: D30 Trimshamsha, D11 Rudramsha, `varga_degree_in_sign` |
