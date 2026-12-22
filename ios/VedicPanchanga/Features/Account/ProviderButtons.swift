@@ -123,12 +123,13 @@ struct AccountCard: View {
                     Label(i18n.t("app_continue_email"), systemImage: "envelope.fill")
                         .fontWeight(.medium).frame(maxWidth: .infinity, minHeight: 32)
                 }
+                // On the button, not the section: a section hands the modifier to every row.
+                .sheet(isPresented: $emailSheet) { AuthSheet() }
                 if let errorKey {
                     Text(i18n.t(errorKey)).font(.subheadline).foregroundStyle(Color.vpDanger)
                 }
             }
             .disabled(busy)
-            .sheet(isPresented: $emailSheet) { AuthSheet() }
         }
     }
 }

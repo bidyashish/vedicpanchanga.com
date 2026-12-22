@@ -233,11 +233,16 @@ struct SunMoonCard: View {
     }
 
     private func tile(_ icon: String, _ label: String, _ value: String, _ tint: Color) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
+        // A moonset after midnight carries its date ("05:40 AM, 23 Dez."), which goes on its own line.
+        let parts = value.components(separatedBy: ", ")
+        return VStack(alignment: .leading, spacing: 4) {
             Label(label, systemImage: icon).font(.caption).foregroundStyle(tint)
-            Text(value).font(.title3.weight(.semibold).monospacedDigit()).minimumScaleFactor(0.7).lineLimit(1)
+            Text(parts[0]).font(.title3.weight(.semibold).monospacedDigit()).minimumScaleFactor(0.7).lineLimit(1)
+            if parts.count > 1 {
+                Text(parts[1]).font(.subheadline.weight(.medium)).foregroundStyle(.secondary)
+            }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .padding(12)
         .background(tint.opacity(0.1), in: .rect(cornerRadius: 14))
         .accessibilityElement(children: .combine)

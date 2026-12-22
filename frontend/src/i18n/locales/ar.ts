@@ -2,7 +2,7 @@ const ar: Record<string, string> = {
   brand_name: "بانشانغا الفيدية",
   computed_with: "محسوبة بـ Swiss Ephemeris · بيوت الإشارة الكاملة",
 
-  nav_kundali: "كونداليني",
+  nav_kundali: "كوندالي",
   nav_home: "الرئيسية",
   nav_panchang: "بانشانغا",
   nav_muhurta: "موهورتا",
@@ -260,7 +260,7 @@ const ar: Record<string, string> = {
   ayanamsa: "أيانامسا",
   latitude: "خط العرض",
   longitude: "خط الطول",
-  generate_kundali: "إنشاء الكونداليني",
+  generate_kundali: "إنشاء الكوندالي",
   casting_chart: "يجري إنشاء الخريطة...",
   chart_style: "نمط الخريطة",
   north_indian: "هندي شمالي",
@@ -417,7 +417,7 @@ const ar: Record<string, string> = {
   hora_day: "هورا النهار (الشروق - الغروب)",
   hora_night: "هورا الليل (الغروب - الشروق)",
 
-  section_lagna_kundali: "كونداليني اللاغنا",
+  section_lagna_kundali: "كوندالي اللاغنا",
   section_sun_moon: "الشمس والقمر",
   section_panchang_limbs: "بانشانغا",
   section_panchang_limbs_sub: "الأطراف الخمسة",
