@@ -28,7 +28,7 @@ export function TimeBand({
       style={{
         borderInlineStartColor: color,
         borderTopColor: "var(--border-soft)",
-        borderRightColor: "var(--border-soft)",
+        borderInlineEndColor: "var(--border-soft)",
         borderBottomColor: "var(--border-soft)",
       }}
     >

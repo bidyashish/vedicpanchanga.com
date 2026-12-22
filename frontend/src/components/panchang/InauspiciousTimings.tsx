@@ -91,7 +91,7 @@ export function InauspiciousTimings({
               end: data.yogas_extra.ganda_mula.ends_at,
             }}
             color="var(--danger)"
-            desc={`${t("muhurta_moon_in")} ${a.nakshatra(data.yogas_extra.ganda_mula.nakshatra)} · ${t("muhurta_ganda_mula_desc")}`}
+            desc={`${t("muhurta_moon_in").replace("{0}", a.nakshatra(data.yogas_extra.ganda_mula.nakshatra))} · ${t("muhurta_ganda_mula_desc")}`}
             tz={tz}
             refDate={refDate}
           />
@@ -102,7 +102,7 @@ export function InauspiciousTimings({
             title={t("muhurta_kharmas")}
             window={data.kharmas}
             color="var(--danger)"
-            desc={`${t("muhurta_kharmas_sun_in")} ${a.sign(data.kharmas.sun_sign)} · ${t("muhurta_kharmas_desc")}`}
+            desc={`${t("muhurta_kharmas_sun_in").replace("{0}", a.sign(data.kharmas.sun_sign))} · ${t("muhurta_kharmas_desc")}`}
             tz={tz}
             refDate={refDate}
           />

@@ -30,7 +30,7 @@ const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
         aria-hidden="true"
         className={cn(
           "pointer-events-none inline-block h-4 w-4 transform rounded-full bg-parchment-50 shadow-card transition-transform duration-200",
-          checked ? "translate-x-4" : "translate-x-0.5",
+          checked ? "translate-x-4 rtl:-translate-x-4" : "translate-x-0.5 rtl:-translate-x-0.5",
         )}
       />
     </button>

@@ -110,6 +110,23 @@ def test_text_width_is_harfbuzz_shaped():
     assert 0 < shaped < unshaped * 0.9
 
 
+def test_right_to_left_words_are_drawn_in_reading_order():
+    """Every space splits a label into runs, and the runs are drawn left to
+    right: for Arabic and Hebrew the last word has to be drawn first."""
+    from pdf.core.text import _split_runs, _visual_order
+
+    def drawn(text):
+        return "|".join(seg for _, seg in _visual_order(list(_split_runs(text, "ar"))))
+
+    assert drawn("مواقع الكواكب") == "الكواكب| |مواقع"
+    assert drawn("מיקומי כוכבים") == "כוכבים| |מיקומי"
+    # A Latin part keeps its own direction; its space moves to the other side.
+    assert drawn("المشتري (JUP)") == "(JUP) |المشتري"
+    # Left-to-right scripts are untouched.
+    assert drawn("विंशोत्तरी दशा") == "विंशोत्तरी| |दशा"
+    assert drawn("Mars (MAR)") == "Mars (MAR)"
+
+
 def test_render_pdf_tamil_uses_south_indian_chart(delhi_chart, panchang_module):
     """Tamil defaults to the South Indian chart style (issue #86); the
     render must succeed and produce a full report."""

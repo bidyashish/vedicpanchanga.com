@@ -121,7 +121,7 @@ struct PlanetDetailSheet: View {
             List {
                 Section(i18n.t("pd_position")) {
                     LabeledContent(i18n.t("col_sign"), value: i18n.sign(planet.sign))
-                    LabeledContent(i18n.t("pd_degree"), value: planet.dms)
+                    LabeledContent(i18n.t("pd_degree"), value: VPDate.isolate(planet.dms))
                     LabeledContent(i18n.t("pd_sign_lord"), value: i18n.planet(planet.signLord))
                     LabeledContent(i18n.t("col_nakshatra"),
                                    value: "\(i18n.nakshatra(planet.nakshatra)) · \(i18n.t("col_pada")) \(planet.nakshatraPada)")
@@ -192,7 +192,7 @@ struct AspectRow: View {
     var body: some View {
         HStack {
             VStack(alignment: .leading, spacing: 2) {
-                Text("\(i18n.t("drishti_to")) \(i18n.t("drishti_house")) \(aspect.toHouse) · \(i18n.signName(aspect.toSign))")
+                Text("\(i18n.t("drishti_to", "\(i18n.t("drishti_house")) \(aspect.toHouse)")) · \(i18n.signName(aspect.toSign))")
                     .font(.subheadline)
                 Text(i18n.t(aspect.aspectType == "special" ? "drishti_special" : "drishti_standard"))
                     .font(.caption).foregroundStyle(.secondary)
@@ -354,7 +354,7 @@ struct AshtakavargaSection: View {
         Card(title: i18n.t("ashtakavarga_title"), systemImage: "tablecells") {
             Text(i18n.t("ashtakavarga_sub")).font(.caption).foregroundStyle(.secondary)
             ScrollView(.horizontal) {
-                Grid(horizontalSpacing: 6, verticalSpacing: 8) {
+                Grid(horizontalSpacing: 4, verticalSpacing: 8) {
                     GridRow {
                         Text(i18n.t("th_planet")).gridColumnAlignment(.leading)
                         ForEach(1...12, id: \.self) { Text(i18n.signShort($0)) }
@@ -384,8 +384,10 @@ struct AshtakavargaSection: View {
                     }
                 }
                 .font(.footnote.monospacedDigit())
+                .padding(.bottom, 8)
             }
-            .scrollIndicators(.hidden)
+            // Fits most phones; elsewhere the flash shows there is more to scroll to.
+            .scrollIndicatorsFlash(onAppear: true)
         }
     }
 }

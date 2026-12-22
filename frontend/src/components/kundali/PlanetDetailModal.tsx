@@ -1,5 +1,6 @@
 import { useI18n } from "@/i18n";
 import { useAstro } from "@/i18n/astro";
+import { isolateLtr } from "@/lib/format";
 import { planetColor } from "@/lib/planets";
 import { Modal, ModalHeader } from "@/components/ui/modal";
 import type { ChartData, FriendshipCode, Planet } from "@/types/api";
@@ -171,7 +172,7 @@ export function PlanetDetailModal({ planet, data, division = 1, onClose }: Props
           <div className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm">
             <Row label={t("col_sign")} value={a.sign(planet.sign)} />
             <Row label={t("pd_house")} value={a.num(planet.house ?? "-")} />
-            <Row label={t("pd_degree")} value={a.num(planet.dms)} mono />
+            <Row label={t("pd_degree")} value={isolateLtr(a.num(planet.dms))} mono />
             <Row label={t("pd_sign_lord")} value={a.planet(planet.sign_lord)} />
             <Row label={t("pd_nakshatra_lord")} value={a.planet(planet.nakshatra_lord)} />
           </div>

@@ -95,10 +95,10 @@ private struct TransitRow: View {
 
     private var summary: String {
         switch event.eventType {
-        case "sign_ingress": "\(i18n.t("transits_enters")) \(i18n.sign(event.toSign))"
-        case "nakshatra_ingress": "\(i18n.t("transits_enters")) \(i18n.nakshatra(event.toNakshatra)) \(i18n.t("transits_nakshatra"))"
-        case "retrograde": "\(i18n.t("transits_retrogrades_in")) \(i18n.sign(event.inSign))"
-        default: "\(i18n.t("transits_direct_in")) \(i18n.sign(event.inSign))"
+        case "sign_ingress": i18n.t("transits_enters", i18n.sign(event.toSign))
+        case "nakshatra_ingress": i18n.t("transits_enters_nakshatra", i18n.nakshatra(event.toNakshatra))
+        case "retrograde": i18n.t("transits_retrogrades_in", i18n.sign(event.inSign))
+        default: i18n.t("transits_direct_in", i18n.sign(event.inSign))
         }
     }
 

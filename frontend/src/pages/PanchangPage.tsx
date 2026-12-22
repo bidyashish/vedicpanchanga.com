@@ -36,10 +36,11 @@ import { useAstro } from "@/i18n/astro";
 import { calculateChart, fetchPanchang, reverseGeocode } from "@/lib/api";
 import { panchangSnapshot } from "@/lib/prerenderData";
 import {
+  formatLongDate,
   formatTime,
   formatTimeWithDate,
-  formatLongDate,
   hoursToHMS,
+  isolateLtr,
   nowTimeInTz,
   nowTimeWithSecondsInTz,
   todayISO,
@@ -543,8 +544,10 @@ export function PanchangPage({ defaultLocation }: { defaultLocation: LocationCho
                     </span>
                   </p>
                   <p className="text-sm text-ink-soft num mt-1">
-                    {t("upto")}{" "}
-                    {formatTimeWithDate(data.rashi_nakshatra.surya_nakshatra.ends_at, tz, refDate)}
+                    {t("upto").replace(
+                      "{0}",
+                      formatTimeWithDate(data.rashi_nakshatra.surya_nakshatra.ends_at, tz, refDate),
+                    )}
                   </p>
                 </div>
               </div>
@@ -655,7 +658,7 @@ export function PanchangPage({ defaultLocation }: { defaultLocation: LocationCho
                       </div>
                       <p className="text-mini text-ink-soft text-center italic">
                         {t("lagna_caption_at")} {a.sign(chart.ascendant.sign)}{" "}
-                        {a.num(chart.ascendant.dms)} · {t("lagna_caption_nakshatra")}{" "}
+                        {isolateLtr(a.num(chart.ascendant.dms))} · {t("lagna_caption_nakshatra")}{" "}
                         {a.nakshatra(chart.ascendant.nakshatra)} ({t("lagna_caption_pada")}{" "}
                         {a.num(chart.ascendant.nakshatra_pada)})
                       </p>

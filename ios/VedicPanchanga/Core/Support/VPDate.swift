@@ -62,7 +62,8 @@ enum VPDate {
 
     // A clock time is Latin digits plus a Latin meridiem. Inside right-to-left
     // text its pieces get reordered, so each one is wrapped in Unicode isolates.
-    private static func isolate(_ s: String) -> String { "\u{2066}\(s)\u{2069}" }
+    // Degrees ("12° 30' 15\"") need the same.
+    static func isolate(_ s: String) -> String { "\u{2066}\(s)\u{2069}" }
 
     /// "06:50 AM"
     static func time(_ iso: String?, _ tz: TimeZone) -> String {

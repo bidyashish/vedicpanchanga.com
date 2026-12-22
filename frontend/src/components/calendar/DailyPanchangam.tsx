@@ -66,7 +66,7 @@ export function DailyPanchangam({
   title: string;
   festivalName: (f: { id: string; name: string }) => string;
 }) {
-  const { t, lang } = useI18n();
+  const { t, lang, arrow } = useI18n();
   const a = useAstro();
   const markerLabel = useMarkerLabel();
   const tz = data.location.timezone;
@@ -85,10 +85,10 @@ export function DailyPanchangam({
   const moonSignValue = moonSigns
     .map((s, i) =>
       i < moonSigns.length - 1
-        ? `${a.sign(s.rashi ?? "")} (${t("upto")} ${at(s.ends_at)})`
+        ? `${a.sign(s.rashi ?? "")} (${t("upto").replace("{0}", at(s.ends_at))})`
         : a.sign(s.rashi ?? ""),
     )
-    .join(" → ");
+    .join(` ${arrow} `);
   const padas = data.rashi_nakshatra.moon_nakshatra_padas ?? [];
   const padaValue = padas[0] ? `${a.nakshatra(padas[0].nakshatra ?? "")} · ${padas[0].pada}` : "-";
 
@@ -129,7 +129,9 @@ export function DailyPanchangam({
             { label: t("rashi_nak_pada"), value: padaValue },
             {
               label: t("calendar_chandrashtama"),
-              value: moonSigns.map((s) => a.sign(chandrashtamaSign(s.rashi ?? ""))).join(" → "),
+              value: moonSigns
+                .map((s) => a.sign(chandrashtamaSign(s.rashi ?? "")))
+                .join(` ${arrow} `),
             },
           ]}
         />

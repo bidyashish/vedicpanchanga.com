@@ -242,7 +242,7 @@ function SelectedPlanetDetail({ planet, mutual }: DetailProps) {
           <thead>
             <tr className="border-b border-parchment-200">
               <th scope="col" className="table-head py-2 pe-3">
-                {t("drishti_to")} {t("drishti_house")}
+                {t("drishti_to").replace("{0}", t("drishti_house"))}
               </th>
               <th scope="col" className="table-head py-2 pe-3">
                 {t("col_sign")}
@@ -266,7 +266,9 @@ function SelectedPlanetDetail({ planet, mutual }: DetailProps) {
                 </td>
                 <td className="py-2 pe-3 whitespace-nowrap text-start">
                   <span className="inline-flex items-center gap-1">
-                    {d.aspect_type === "special" ? "⇒" : "→"}
+                    <span className="rtl:-scale-x-100">
+                      {d.aspect_type === "special" ? "⇒" : "→"}
+                    </span>
                     <span className="text-mini">
                       {d.aspect_type === "special" ? t("drishti_special") : t("drishti_standard")}
                     </span>

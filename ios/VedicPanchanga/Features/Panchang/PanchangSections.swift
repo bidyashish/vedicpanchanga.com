@@ -124,7 +124,7 @@ struct PanchangSections: View {
             InfoRow(label: i18n.t("rashi_sunsign"), value: i18n.sign(rn.sunsign.rashi), tint: .vpSun)
             InfoRow(label: i18n.t("rashi_surya_nak"),
                     value: "\(i18n.nakshatra(rn.suryaNakshatra.name)) · \(i18n.t("col_pada")) \(rn.suryaNakshatra.pada)",
-                    detail: "\(i18n.t("upto")) \(ctx.time(rn.suryaNakshatra.endsAt))")
+                    detail: i18n.t("upto", ctx.time(rn.suryaNakshatra.endsAt)))
         }
     }
 
@@ -324,11 +324,11 @@ struct InauspiciousCard: View {
             }
             if let gm = data.yogasExtra?.gandaMula {
                 TimeBand(title: i18n.t("muhurta_ganda_mula"), window: TimeWindow(start: gm.start, end: gm.endsAt), tint: r,
-                         desc: "\(i18n.t("muhurta_moon_in")) \(i18n.nakshatra(gm.nakshatra)) · \(i18n.t("muhurta_ganda_mula_desc"))", ctx: ctx)
+                         desc: "\(i18n.t("muhurta_moon_in", i18n.nakshatra(gm.nakshatra))) · \(i18n.t("muhurta_ganda_mula_desc"))", ctx: ctx)
             }
             if let k = data.kharmas {
                 TimeBand(title: i18n.t("muhurta_kharmas"), window: TimeWindow(start: k.start, end: k.end), tint: r,
-                         desc: "\(i18n.t("muhurta_kharmas_sun_in")) \(i18n.sign(k.sunSign)) · \(i18n.t("muhurta_kharmas_desc"))", ctx: ctx)
+                         desc: "\(i18n.t("muhurta_kharmas_sun_in", i18n.sign(k.sunSign))) · \(i18n.t("muhurta_kharmas_desc"))", ctx: ctx)
             }
         }
     }
@@ -347,7 +347,7 @@ struct BalamCard: View {
         Card(title: title, systemImage: "sparkle", tint: .vpSuccess) {
             Text(subtitle).font(.caption).foregroundStyle(.secondary)
             ForEach(segments) { segment in
-                let until = segment.id == segments.last?.id ? i18n.t("balam_next_sunrise") : "\(i18n.t("upto")) \(ctx.time(segment.endsAt))"
+                let until = segment.id == segments.last?.id ? i18n.t("balam_next_sunrise") : i18n.t("upto", ctx.time(segment.endsAt))
                 VStack(alignment: .leading, spacing: 6) {
                     Text("\(heading(segment)) · \(until)").font(.subheadline.weight(.semibold))
                     TagCloud(items: items(segment))

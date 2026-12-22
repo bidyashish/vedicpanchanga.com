@@ -89,6 +89,9 @@ _SHAPED_FAMILIES = {
 }
 
 
+_RTL_FAMILIES = {ARABIC_REGULAR, HEBREW_REGULAR}
+
+
 def ensure_family(pdf: FPDF, family: str) -> None:
     """Register `family`'s faces on `pdf` if not already done (lazy add_font)."""
     flags = getattr(pdf, "_panchanga_flags", set())
@@ -228,6 +231,26 @@ def _split_runs(text: str, lang: str):
         yield cur_family, cur_seg
 
 
+def _visual_order(runs: list[tuple[str, str]]) -> list[tuple[str, str]]:
+    """The runs in the order they are drawn, left to right.
+
+    Text with Arabic or Hebrew in it reads from the right, so its runs go
+    last to first. HarfBuzz only orders the letters inside a run, and every
+    space starts a new run (it comes from NotoSans), so without this the
+    words of a label come out backwards. The spaces at the edges of a run
+    change sides with it."""
+    if not any(fam in _RTL_FAMILIES for fam, _ in runs):
+        return runs
+    out = []
+    for fam, seg in reversed(runs):
+        body = seg.strip(" ")
+        if body:
+            lead, _, trail = seg.partition(body)
+            seg = trail + body + lead
+        out.append((fam, seg))
+    return out
+
+
 def draw_text(
     pdf: FPDF,
     x: float,
@@ -259,7 +282,7 @@ def draw_text(
     dispatch. `lang` disambiguates pure-Han runs (zh→SC, ja→JP)."""
     if not text:
         return 0.0
-    runs = list(_split_runs(text, lang))
+    runs = _visual_order(list(_split_runs(text, lang)))
 
     widths = []
     for fam, seg in runs:

@@ -32,7 +32,12 @@ enum DayMarker {
         }
     }
 
-    static let signs = I18n.signNames
+    /// The names the panchang API uses for the Moon's sign. (The chart API
+    /// uses the English ones in `I18n.signNames`.)
+    static let signs = [
+        "Mesha", "Vrishabha", "Mithuna", "Karka", "Simha", "Kanya",
+        "Tula", "Vrishchika", "Dhanu", "Makara", "Kumbha", "Meena",
+    ]
 
     /// The birth sign for which the Moon is in the 8th house while it
     /// transits `moonRashi`: the 6th sign counted from the Moon's.
@@ -254,9 +259,9 @@ private struct DayCard: View {
                 }
             }
             InfoRow(label: i18n.t("limb_tithi"), value: i18n.tithi(day.tithi.name),
-                    detail: "\(i18n.t("upto")) \(VPDate.time(day.tithi.endsAt, tz, day: day.date, locale: i18n.locale))")
+                    detail: i18n.t("upto", VPDate.time(day.tithi.endsAt, tz, day: day.date, locale: i18n.locale)))
             InfoRow(label: i18n.t("limb_nakshatra"), value: i18n.nakshatra(day.nakshatra.name),
-                    detail: "\(i18n.t("upto")) \(VPDate.time(day.nakshatra.endsAt, tz, day: day.date, locale: i18n.locale))")
+                    detail: i18n.t("upto", VPDate.time(day.nakshatra.endsAt, tz, day: day.date, locale: i18n.locale)))
             InfoRow(label: i18n.t("tamil_calendar_title"),
                     value: "\(i18n.lang == "ta" ? day.tamil.month.ta : day.tamil.month.en) \(day.tamil.date)")
         }
@@ -288,7 +293,7 @@ private struct DaySummary: View {
                     let avoid = (data.chandrabalam?.segments ?? []).compactMap { DayMarker.chandrashtama($0.rashi) }
                     if !avoid.isEmpty {
                         InfoRow(label: i18n.t("calendar_chandrashtama"),
-                                value: avoid.map { i18n.sign($0) }.joined(separator: " → "), tint: .vpDanger)
+                                value: avoid.map { i18n.sign($0) }.joined(separator: " \(i18n.arrow) "), tint: .vpDanger)
                     }
                 }
             }
@@ -311,7 +316,7 @@ private struct RasiCard: View {
                     let good = Set((segment.goodRashis ?? []).compactMap(\.rashi))
                     let avoid = DayMarker.chandrashtama(segment.rashi)
                     let until = index == segments.count - 1 ? i18n.t("balam_next_sunrise")
-                        : "\(i18n.t("upto")) \(VPDate.time(segment.endsAt, tz, day: data.date, locale: i18n.locale))"
+                        : i18n.t("upto", VPDate.time(segment.endsAt, tz, day: data.date, locale: i18n.locale))
                     Text("\(i18n.t("rashi_moonsign")): \(i18n.sign(segment.rashi)) · \(until)")
                         .font(.caption.weight(.semibold)).foregroundStyle(.secondary)
                     LazyVGrid(columns: [GridItem(.flexible(), spacing: 6), GridItem(.flexible())], spacing: 6) {

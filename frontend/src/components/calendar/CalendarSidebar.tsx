@@ -153,7 +153,7 @@ export function RasiPalan({ data }: { data: PanchangData }) {
           const until =
             i === segments.length - 1
               ? t("balam_next_sunrise")
-              : `${t("upto")} ${formatTimeWithDate(seg.ends_at, tz, data.date)}`;
+              : t("upto").replace("{0}", formatTimeWithDate(seg.ends_at, tz, data.date));
           return (
             <div key={i}>
               <p className="eyebrow num mb-1.5">

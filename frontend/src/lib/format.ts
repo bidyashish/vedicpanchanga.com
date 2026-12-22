@@ -75,7 +75,8 @@ const TIME_OPTS: Intl.DateTimeFormatOptions = {
 // into right-to-left text the browser reorders its pieces and, in a range,
 // swaps them with the neighbouring time ("AM - 07:44 AM 06:50"). Unicode
 // isolates keep each time intact while the sentence still flows RTL.
-function isolateLtr(s: string): string {
+// Degrees ("05° 15' 19"") need the same.
+export function isolateLtr(s: string): string {
   return `\u2066${s}\u2069`;
 }
 

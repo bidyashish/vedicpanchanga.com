@@ -94,11 +94,16 @@ final class I18n {
 
     var isRTL: Bool { Self.rtl.contains(lang) }
     var layoutDirection: LayoutDirection { isRTL ? .rightToLeft : .leftToRight }
+    /// "then" / "until" arrow between two values, pointing the way the line reads.
+    var arrow: String { isRTL ? "←" : "→" }
 
     /// Locale for month / weekday names. Digits are pinned to Latin 0-9 in
-    /// every language, matching the website.
-    var locale: Locale {
-        Locale(identifier: (Self.localeIDs[lang] ?? "en_IN") + "@numbers=latn")
+    /// every language, matching the website, and the calendar to Gregorian:
+    /// the ar_SA default is the Islamic calendar.
+    var locale: Locale { Self.locale(for: lang) }
+
+    static func locale(for lang: String) -> Locale {
+        Locale(identifier: (localeIDs[lang] ?? "en_IN") + "@calendar=gregorian;numbers=latn")
     }
 
     // MARK: UI strings

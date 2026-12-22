@@ -274,8 +274,15 @@ def draw_ashtakavarga(
     sav = av.get("sav", [0] * 12)
     planet_order = ["Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn"]
 
-    cols = 13
-    col_w = w / cols
+    labels = {n: n[:3] if lang == "en" else tr_planet(lang, n) for n in planet_order}
+    # The label column grows for long names (Tamil) so they stay clear of the
+    # numbers; the twelve sign columns share the rest.
+    widest = max(
+        text_width(pdf, s, LATIN_REGULAR, BOLD, 7)
+        for s in (t(lang, "sign_no"), t(lang, "total"), *labels.values())
+    )
+    label_w = max(w / 13, widest + 6)
+    col_w = (w - label_w) / 12
     n_rows = len(planet_order) + 2  # header + planets + total
     body_top = y + 16
     row_h = (h - 16) / n_rows
@@ -288,7 +295,7 @@ def draw_ashtakavarga(
     f_h = DEV_REGULAR if lang == "hi" else LATIN_REGULAR
     draw_text(
         pdf,
-        x + col_w / 2,
+        x + label_w / 2,
         body_top + row_h - 3,
         t(lang, "sign_no"),
         f_h,
@@ -299,7 +306,7 @@ def draw_ashtakavarga(
     for i in range(12):
         draw_text(
             pdf,
-            x + col_w * (i + 1.5),
+            x + label_w + col_w * (i + 0.5),
             body_top + row_h - 3,
             t_num(lang, i + 1),
             f_h,
@@ -312,15 +319,21 @@ def draw_ashtakavarga(
     for ri, name in enumerate(planet_order):
         rowy = body_top + row_h * (ri + 1)
         pdf.line(x, rowy + row_h, x + w, rowy + row_h)
-        label = name[:3] if lang == "en" else tr_planet(lang, name)
         f_p = DEV_REGULAR if lang == "hi" else LATIN_REGULAR
         draw_text(
-            pdf, x + col_w / 2, rowy + row_h - 3, label, f_p, BOLD, 7, anchor="center"
+            pdf,
+            x + label_w / 2,
+            rowy + row_h - 3,
+            labels[name],
+            f_p,
+            BOLD,
+            7,
+            anchor="center",
         )
         for i, v in enumerate(bav.get(name, [0] * 12)):
             draw_text(
                 pdf,
-                x + col_w * (i + 1.5),
+                x + label_w + col_w * (i + 0.5),
                 rowy + row_h - 3,
                 t_num(lang, v),
                 LATIN_REGULAR,
@@ -335,7 +348,7 @@ def draw_ashtakavarga(
     f_t = DEV_REGULAR if lang == "hi" else LATIN_REGULAR
     draw_text(
         pdf,
-        x + col_w / 2,
+        x + label_w / 2,
         rowy + row_h - 3,
         t(lang, "total"),
         f_t,
@@ -346,7 +359,7 @@ def draw_ashtakavarga(
     for i, v in enumerate(sav):
         draw_text(
             pdf,
-            x + col_w * (i + 1.5),
+            x + label_w + col_w * (i + 0.5),
             rowy + row_h - 3,
             t_num(lang, v),
             LATIN_REGULAR,

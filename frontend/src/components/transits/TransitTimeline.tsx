@@ -196,7 +196,7 @@ function EventBlock({
               {a.planet(ev.planet)}
             </span>{" "}
             <span className="text-ink">{describeEvent(ev, a, t)}</span>
-            <span className="text-mini text-ink-soft num ms-1.5">
+            <span className="text-mini text-ink-soft num ms-1.5 whitespace-nowrap">
               {formatTime(ev.date_local, tz)}
             </span>
           </li>
@@ -224,13 +224,13 @@ function describeEvent(
 ): string {
   switch (ev.event_type) {
     case "sign_ingress":
-      return `${t("transits_enters")} ${a.sign(ev.to_sign ?? "")}`;
+      return t("transits_enters").replace("{0}", a.sign(ev.to_sign ?? ""));
     case "nakshatra_ingress":
-      return `${t("transits_enters")} ${a.nakshatra(ev.to_nakshatra ?? "")} ${t("transits_nakshatra")}`;
+      return t("transits_enters_nakshatra").replace("{0}", a.nakshatra(ev.to_nakshatra ?? ""));
     case "retrograde":
-      return `${t("transits_retrogrades_in")} ${a.sign(ev.in_sign ?? "")}`;
+      return t("transits_retrogrades_in").replace("{0}", a.sign(ev.in_sign ?? ""));
     case "direct":
-      return `${t("transits_direct_in")} ${a.sign(ev.in_sign ?? "")}`;
+      return t("transits_direct_in").replace("{0}", a.sign(ev.in_sign ?? ""));
     default:
       return "";
   }

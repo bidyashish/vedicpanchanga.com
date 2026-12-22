@@ -18,6 +18,9 @@ struct VedicPanchangaApp: App {
                 .environment(premium)
                 .environment(router)
                 .environment(\.layoutDirection, i18n.layoutDirection)
+                // By default a line takes its direction from its first letters, so
+                // an Arabic row of clock times would run left to right.
+                .writingDirection(strategy: .layoutBased)
                 .environment(\.locale, i18n.locale)
                 .preferredColorScheme(theme.colorScheme)
                 .tint(.vpPrimary)

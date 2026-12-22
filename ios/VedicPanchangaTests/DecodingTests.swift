@@ -18,6 +18,19 @@ struct DecodingTests {
         #expect(VPDate.parse(data.sunMoon.sunrise) != nil)
     }
 
+    /// The calendar's Moon-strength card matches these names against its own list.
+    @Test func moonSignsAreTheOnesTheCalendarKnows() throws {
+        let data: PanchangData = try load("panchang")
+        let segments = try #require(data.chandrabalam?.segments)
+        #expect(!segments.isEmpty)
+        for segment in segments {
+            #expect(DayMarker.chandrashtama(segment.rashi) != nil, "unknown sign \(segment.rashi ?? "nil")")
+            let good = (segment.goodRashis ?? []).compactMap(\.rashi)
+            #expect(good.count == 6 && good.allSatisfy(DayMarker.signs.contains))
+        }
+        #expect(DayMarker.chandrashtama("Vrishabha") == "Tula")
+    }
+
     @Test func chart() throws {
         let data: ChartData = try load("chart")
         #expect(data.planetsData.count >= 9)

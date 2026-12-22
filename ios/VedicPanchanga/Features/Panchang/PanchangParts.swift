@@ -71,7 +71,7 @@ struct TransitList: View {
                 layout {
                     Text(label(item)).font(.body.weight(.medium))
                     if item.startsAt == nil { Spacer(minLength: 8) }
-                    Text(item.startsAt.map { "\(ctx.time($0)) → \(ctx.time(end))" } ?? "\(i18n.t("upto")) \(ctx.time(end))")
+                    Text(item.startsAt.map { "\(ctx.time($0)) \(i18n.arrow) \(ctx.time(end))" } ?? i18n.t("upto", ctx.time(end)))
                         .font(.caption.monospacedDigit())
                         .foregroundStyle(.secondary)
                 }

@@ -99,6 +99,8 @@ type I18nContextValue = {
   setLang: (l: LangId) => void;
   /** An in-app path in the current language: `/kundali` -> `/hi/kundali`. */
   href: (path: string) => string;
+  /** "From -> to" arrow in reading direction. Bidi does not mirror arrows. */
+  arrow: string;
 };
 
 const I18nContext = createContext<I18nContextValue>({
@@ -106,6 +108,7 @@ const I18nContext = createContext<I18nContextValue>({
   t: (k) => k,
   setLang: () => {},
   href: (p) => p,
+  arrow: "→",
 });
 
 export function I18nProvider({ children }: { children: ReactNode }) {
@@ -188,6 +191,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
       setLang,
       t: (key: string) => translations[lang]?.[key] ?? translations.en[key] ?? key,
       href: (path: string) => withLang(lang, path),
+      arrow: RTL_LANGS.has(lang) ? "←" : "→",
     }),
     [lang, setLang],
   );

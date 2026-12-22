@@ -16,15 +16,15 @@ export function TransitList({
   labelFn: (it: TransitItem) => string;
   accent?: string;
 }) {
-  const { t } = useI18n();
+  const { t, arrow } = useI18n();
   if (!items?.length) return <div className="meta">-</div>;
   return (
     <ul className="divide-y divide-parchment-200">
       {items.map((it, i) => {
         const endIso = it.ends_at ?? it.end;
         const range = it.starts_at
-          ? `${formatTimeWithDate(it.starts_at, tz, refDate)} → ${formatTimeWithDate(endIso, tz, refDate)}`
-          : `${t("upto")} ${formatTimeWithDate(endIso, tz, refDate)}`;
+          ? `${formatTimeWithDate(it.starts_at, tz, refDate)} ${arrow} ${formatTimeWithDate(endIso, tz, refDate)}`
+          : t("upto").replace("{0}", formatTimeWithDate(endIso, tz, refDate));
         return (
           <li
             key={i}

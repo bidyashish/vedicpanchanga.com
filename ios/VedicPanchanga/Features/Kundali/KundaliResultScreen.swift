@@ -191,7 +191,7 @@ struct ChartOverview: View {
                 Text(input.place.placeName).font(.subheadline).foregroundStyle(.secondary)
             }
             Divider()
-            InfoRow(label: i18n.t("lagna_caption_at"), value: "\(i18n.sign(asc.sign)) \(asc.dms)", tint: .vpPrimary)
+            InfoRow(label: i18n.t("lagna_caption_at"), value: "\(i18n.sign(asc.sign)) \(VPDate.isolate(asc.dms))", tint: .vpPrimary)
             InfoRow(label: i18n.t("lagna_caption_nakshatra"),
                     value: "\(i18n.nakshatra(asc.nakshatra)) · \(i18n.t("lagna_caption_pada")) \(asc.nakshatraPada)")
             InfoRow(label: i18n.t("timezone"), value: chart.birth.timezone)

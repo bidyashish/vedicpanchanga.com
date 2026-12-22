@@ -105,9 +105,9 @@ struct NorthIndianChart: View {
     var onSelect: ((String) -> Void)?
 
     private static let centroids: [CGPoint] = [
-        .init(x: 250, y: 125), .init(x: 125, y: 65), .init(x: 65, y: 125), .init(x: 125, y: 250),
-        .init(x: 65, y: 375), .init(x: 125, y: 435), .init(x: 250, y: 375), .init(x: 375, y: 435),
-        .init(x: 435, y: 375), .init(x: 375, y: 250), .init(x: 435, y: 125), .init(x: 375, y: 65),
+        .init(x: 250, y: 125), .init(x: 125, y: 65), .init(x: 52, y: 125), .init(x: 125, y: 250),
+        .init(x: 52, y: 375), .init(x: 125, y: 435), .init(x: 250, y: 375), .init(x: 375, y: 435),
+        .init(x: 448, y: 375), .init(x: 375, y: 250), .init(x: 448, y: 125), .init(x: 375, y: 65),
     ]
     private static let signSpots: [CGPoint] = [
         .init(x: 250, y: 222), .init(x: 125, y: 104), .init(x: 104, y: 125), .init(x: 222, y: 250),

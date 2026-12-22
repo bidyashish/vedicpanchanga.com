@@ -42,4 +42,14 @@ struct LogicTests {
             #expect(Bundle.main.url(forResource: lang, withExtension: "json") != nil, "missing \(lang).json")
         }
     }
+
+    /// The panchang's days are Gregorian in every language; ar_SA alone would
+    /// give Islamic months and years.
+    @Test func everyLanguageShowsGregorianDatesInLatinDigits() {
+        let day = VPDate.date(day: "2026-12-22", in: VPDate.gmt)!
+        for lang in I18n.languages.map(\.id) + ["fa"] {
+            let text = VPDate.format(day, "d MMMM y", VPDate.gmt, I18n.locale(for: lang))
+            #expect(text.contains("2026") && text.contains("22"), "\(lang): \(text)")
+        }
+    }
 }

@@ -1,6 +1,7 @@
 import { useI18n } from "@/i18n";
 import { useAstro } from "@/i18n/astro";
 import { FOCUS_RING } from "@/components/kundali/DashaParts";
+import { isolateLtr } from "@/lib/format";
 import { planetColor } from "@/lib/planets";
 import type { DrishtiData, FriendshipCode, Friendships, Planet } from "@/types/api";
 
@@ -173,7 +174,7 @@ export function PlanetsTable({ planets, ascendant, drishti, friendships, onSelec
                   </th>
                   <td className="py-2 pe-3 whitespace-nowrap text-start">{a.sign(p.sign)}</td>
                   <td className="py-2 pe-3 num whitespace-nowrap tabular-nums text-start">
-                    {a.num(p.dms)}
+                    {isolateLtr(a.num(p.dms))}
                   </td>
                   <td className="py-2 pe-3 whitespace-nowrap text-start">
                     {a.planet(p.sign_lord)}

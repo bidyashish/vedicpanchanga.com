@@ -1,6 +1,7 @@
 import { useI18n } from "@/i18n";
 import { VedicChart } from "@/components/kundali/VedicChart";
 import { useAstro } from "@/i18n/astro";
+import { isolateLtr } from "@/lib/format";
 import { planetColor } from "@/lib/planets";
 import type { JaiminiChart, Karaka } from "@/types/api";
 
@@ -63,7 +64,7 @@ export function JaiminiSection({ karakas, karakamsa, swamsa }: Props) {
                   </td>
                   <td className="py-2 pe-3 whitespace-nowrap text-start">{a.sign(k.sign)}</td>
                   <td className="py-2 num whitespace-nowrap tabular-nums text-start">
-                    {a.num(k.dms)}
+                    {isolateLtr(a.num(k.dms))}
                   </td>
                 </tr>
               ))}
