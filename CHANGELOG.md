@@ -26,6 +26,7 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- **Premium bought in the iOS app could not follow the buyer to another account.** Someone who subscribed and later signed in a different way was told the subscription belongs to another account, even with Restore purchases. A running App Store subscription now moves to the account that restores it, and the previous account goes back to Free. The D1 backup handles such a move.
 - **iOS app crash during animations** (1.0 build 2). The theme colours were resolved by a main-actor closure that SwiftUI also calls on its background render thread, so any animated screen (first seen on the festivals year arrows) could stop the app. The tone generator's audio callback had the same flaw. The sign-in sheet is also redesigned, and return submits it.
 - **Names left in English in other languages.** Checked every page type on production in all 14 languages. Nakshatra names were in Latin letters in Chinese, Japanese, Russian, Arabic, Persian and Hebrew; tithi, yoga, karana, lunar month, Gowri and karaka names as well in Chinese and Japanese. The Muhurta purpose list, its birth-sign and birth-star pickers, the planet filter on Transits, the cookie notice and the "Home" link on the learn pages were English in every language. All are translated now (22 new keys per locale plus the `astro.ts` name tables).
 - **One `<h1>` on the tool pages.** Muhurta, Transits, Festivals, Calendar and Frequency used an `<h2>` for the page title and had no `<h1>`.

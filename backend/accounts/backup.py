@@ -242,6 +242,25 @@ def _summary(counts: dict[str, int]) -> str:
     return ", ".join(f"{t}={n}" for t, n in counts.items())
 
 
+def _release_moved_subscriptions(snap: sqlite3.Connection) -> None:
+    """Clear App Store ids on D1 rows that no longer hold them locally.
+
+    The column is unique and a subscription can move between accounts, so
+    upserting the new holder before the old one would fail the whole sync.
+    """
+    column = "apple_original_transaction_id"
+    where = f"WHERE {column} IS NOT NULL"
+    local = dict(snap.execute(f"SELECT id, {column} FROM users {where}").fetchall())
+    moved = [
+        r["id"]
+        for r in d1.rows(f"SELECT id, {column} FROM users {where};")
+        if local.get(r["id"]) != r[column]
+    ]
+    for i in range(0, len(moved), DELETE_CHUNK):
+        ids = ", ".join(_literal(v) for v in moved[i : i + DELETE_CHUNK])
+        d1.query(f"UPDATE users SET {column} = NULL WHERE id IN ({ids});")
+
+
 # ── commands ─────────────────────────────────────────────────────────────
 
 
@@ -281,6 +300,7 @@ def run_sync(force: bool = False) -> str:
                 _send(_delete_statements(table, stale))
                 deleted += len(stale)
 
+        _release_moved_subscriptions(snap)
         for table in TABLES:
             cols, rows = data[table]
             if rows:

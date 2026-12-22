@@ -702,6 +702,29 @@ def test_sync_mirrors_inserts_updates_and_deletes(client, fake_d1):
         assert fake_d1.count(table) == len(_local_rows(table))
 
 
+def test_sync_survives_a_subscription_moving_between_accounts(client, fake_d1):
+    ids = sorted(
+        _signup(TestClient(app), f"move-{i}@example.com").json()["user"]["id"]
+        for i in range(2)
+    )
+    # Rows are pushed in id order, so the later id holds it first: the new
+    # holder is then upserted while D1 still has the value on the old one.
+    users.update_billing(
+        ids[1],
+        apple_original_transaction_id="move-1",
+        billing_provider="apple",
+        subscription_status="active",
+        premium_until="2099-01-01T00:00:00+00:00",
+    )
+    backup.run_sync()
+    users.move_apple_subscription("move-1", ids[0])
+    assert backup.run_sync().startswith("synced to D1")
+    held = fake_d1.conn.execute(
+        "SELECT id FROM users WHERE apple_original_transaction_id = 'move-1'"
+    ).fetchall()
+    assert [r["id"] for r in held] == [ids[0]]
+
+
 def test_sync_batches_large_tables(client, fake_d1, monkeypatch):
     monkeypatch.setattr(backup, "MAX_STATEMENT_BYTES", 600)
     monkeypatch.setattr(backup, "DELETE_CHUNK", 3)

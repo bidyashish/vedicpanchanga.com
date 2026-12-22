@@ -94,7 +94,8 @@ bought in either place removes ads in both.
 - The app posts the StoreKit transaction (a JWS signed by Apple) to
   `POST /api/billing/apple/transaction`. The server checks the certificate
   chain against the bundled Apple Root CA G3 and binds the subscription to the
-  signed-in user. Another account presenting the same subscription gets 409.
+  signed-in user. It belongs to one account at a time: "Restore purchases" in
+  another, non-Premium account moves it there and the first goes back to Free.
 - Apple's server notifications keep it current (renewal, expiry, refund).
 - A user with a running Stripe plan cannot also buy in the app (409
   `already_premium`); the app hides the purchase buttons for Premium users.

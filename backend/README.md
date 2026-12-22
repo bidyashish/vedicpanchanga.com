@@ -101,7 +101,7 @@ and `/api/health` are always open; everything else honours `API_KEYS`.
 | POST | `/api/billing/portal` | Stripe customer-portal URL (cancel, change card) |
 | POST | `/api/billing/webhook` | Stripe events, signature-verified, idempotent via `billing_events`; exempt from `API_KEYS` |
 | POST | `/api/auth/apple` | Sign in with Apple `{"identity_token", "name"}` from the iOS app (audience `APPLE_BUNDLE_ID`) or the website (audience `APPLE_SERVICES_ID`); `503 apple_disabled` when neither is set |
-| POST | `/api/billing/apple/transaction` | iOS app: StoreKit transaction JWS `{"signed_transaction"}` for the signed-in user; chain-verified to Apple Root CA G3; `409 apple_subscription_in_use` / `already_premium` |
+| POST | `/api/billing/apple/transaction` | iOS app: StoreKit transaction JWS `{"signed_transaction"}` for the signed-in user; chain-verified to Apple Root CA G3; a running subscription held by another account moves to this one (the other goes back to Free); `409 apple_subscription_in_use` when it has ended or this account is already Premium, `409 already_premium` for a Stripe subscriber |
 | POST | `/api/billing/apple/notifications` | App Store Server Notifications V2 `{"signedPayload"}`; same verification, idempotent via `billing_events`; exempt from `API_KEYS` |
 
 CPU-bound endpoints (`/calculate`, `/get-panchang`, `/find-muhurta`,

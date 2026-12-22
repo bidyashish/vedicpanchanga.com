@@ -7,8 +7,11 @@ only from data Apple signed:
 1. The app buys an auto-renewable subscription and posts the transaction's
    JWS (``Transaction.jwsRepresentation``) to ``POST /billing/apple/transaction``
    while signed in. We verify the JWS and set ``premium_until`` to its
-   ``expiresDate``. The subscription (``originalTransactionId``) is bound to
-   that user; a second account presenting the same one gets 409.
+   ``expiresDate``. The subscription (``originalTransactionId``) belongs to
+   one user at a time. When another account that is not Premium presents it
+   while it is still running ("Restore purchases" after signing in a
+   different way), it moves there and the old account goes back to Free;
+   otherwise that account gets 409 ``apple_subscription_in_use``.
 2. Apple calls ``POST /billing/apple/notifications`` (App Store Server
    Notifications V2) on renewal, expiry, refund and auto-renew changes. Same
    verification, same update. This is what keeps Premium alive when the app
@@ -189,6 +192,11 @@ def _check_transaction(tx: dict[str, Any]) -> str:
     return original_id
 
 
+def _is_running(tx: dict[str, Any]) -> bool:
+    expires = _ms_to_iso(tx.get("expiresDate"))
+    return tx.get("revocationDate") is None and bool(expires) and expires > now_iso()
+
+
 def apply_transaction(
     user: dict[str, Any],
     tx: dict[str, Any],
@@ -249,15 +257,20 @@ def apple_transaction(
         logger.info("App Store transaction rejected: %s", exc)
         raise HTTPException(status_code=400, detail="apple_transaction_invalid")
 
-    owner = users.get_user_by_apple_transaction(original_id)
-    if owner is not None and owner["id"] != user["id"]:
-        raise HTTPException(status_code=409, detail="apple_subscription_in_use")
     if (
         user.get("billing_provider") != "apple"
         and users.is_premium(user)
         and user.get("subscription_status") in _ACTIVE_STATUSES
     ):
         raise HTTPException(status_code=409, detail="already_premium")
+    owner = users.get_user_by_apple_transaction(original_id)
+    if owner is not None and owner["id"] != user["id"]:
+        # The signed transaction only exists on devices of the Apple Account
+        # that pays, so whoever presents a running one may choose the account.
+        if users.is_premium(user) or not _is_running(tx):
+            raise HTTPException(status_code=409, detail="apple_subscription_in_use")
+        users.move_apple_subscription(original_id, user["id"])
+        user = users.get_user_by_id(user["id"]) or user
 
     apply_transaction(user, tx)
     refreshed = users.get_user_by_id(user["id"])

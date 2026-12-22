@@ -472,15 +472,74 @@ def test_untrusted_chain_rejected_by_endpoint(client, fake_root):
     assert client.get("/api/auth/me").json()["user"]["is_premium"] is False
 
 
-def test_subscription_cannot_be_shared_between_accounts(client, fake_root):
-    _signup(client, "iap-first@example.com")
-    assert _submit(client, _tx("400")).status_code == 200
+def _me(client):
+    return client.get("/api/auth/me").json()["user"]
+
+
+def test_running_subscription_moves_to_the_account_that_restores_it(client, fake_root):
+    first = _signup(client, "iap-first@example.com")
+    assert _submit(client, _tx("400", days=20)).status_code == 200
+    users.update_billing(first["id"], cancel_at_period_end=True)
+    until = _me(client)["premium_until"]
+
     other = TestClient(app)
-    _signup(other, "iap-second@example.com")
-    r = _submit(other, _tx("400"))
-    assert r.status_code == 409
-    assert r.json()["detail"] == "apple_subscription_in_use"
-    assert other.get("/api/auth/me").json()["user"]["is_premium"] is False
+    second = _signup(other, "iap-second@example.com")
+    # An older, still running renewal: the recorded period and the
+    # "auto-renew is off" flag travel with the subscription.
+    r = _submit(other, _tx("400", days=5))
+    assert r.status_code == 200, r.text
+    moved = r.json()["user"]
+    assert moved["is_premium"] is True and moved["billing_provider"] == "apple"
+    assert moved["premium_until"] == until and moved["cancel_at_period_end"] is True
+
+    # Never both at once.
+    old = _me(client)
+    assert old["is_premium"] is False and old["billing_provider"] is None
+    assert old["subscription_status"] is None
+
+    # Apple's notifications now follow the new account.
+    _notify(client, "DID_RENEW", _tx("400", days=50), {"autoRenewStatus": 1})
+    assert users.get_user_by_id(second["id"])["premium_until"] > until
+    assert _me(client)["is_premium"] is False
+
+
+def test_subscription_does_not_move_when_ended_or_not_needed(client, fake_root):
+    _signup(client, "iap-keep@example.com")
+    assert _submit(client, _tx("410")).status_code == 200
+
+    other = TestClient(app)
+    _signup(other, "iap-taker@example.com")
+    for tx in (
+        _tx("410", days=-1),
+        _tx("410", revocationDate=_ms(datetime.now(timezone.utc))),
+    ):
+        r = _submit(other, tx)
+        assert r.status_code == 409
+        assert r.json()["detail"] == "apple_subscription_in_use"
+
+    # An account that is already Premium does not take a second one.
+    assert _submit(other, _tx("411")).status_code == 200
+    r = _submit(other, _tx("410"))
+    assert r.status_code == 409 and r.json()["detail"] == "apple_subscription_in_use"
+    assert _me(client)["is_premium"] is True
+
+
+def test_moving_an_old_subscription_keeps_the_stripe_plan(client, fake_root):
+    uid = _signup(client, "iap-now-stripe@example.com")["id"]
+    future = (datetime.now(timezone.utc) + timedelta(days=20)).isoformat()
+    users.update_billing(
+        uid,
+        apple_original_transaction_id="420",
+        premium_until=future,
+        subscription_status="active",
+        billing_provider="stripe",
+    )
+    other = TestClient(app)
+    _signup(other, "iap-from-stripe@example.com")
+    r = _submit(other, _tx("420"))
+    assert r.status_code == 200 and r.json()["user"]["is_premium"] is True
+    kept = _me(client)
+    assert kept["is_premium"] is True and kept["billing_provider"] == "stripe"
 
 
 def test_revoked_and_expired_transactions_give_no_premium(client, fake_root):

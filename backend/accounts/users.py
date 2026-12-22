@@ -277,6 +277,49 @@ def update_billing(
         conn.execute(f"UPDATE users SET {', '.join(sets)} WHERE id = ?", args)
 
 
+def move_apple_subscription(original_id: str, to_user_id: str) -> None:
+    """Hand an App Store subscription, with the Premium state it gave, from the
+    account holding it to another one. The old account goes back to Free."""
+    with connect() as conn:
+        # Take the write lock before reading: two workers may race here.
+        conn.execute("BEGIN IMMEDIATE")
+        owner = conn.execute(
+            "SELECT * FROM users WHERE apple_original_transaction_id = ?",
+            (original_id,),
+        ).fetchone()
+        if owner is None or owner["id"] == to_user_id:
+            return
+        if owner["billing_provider"] != "apple":
+            # Its Premium now comes from Stripe: only release the old App Store id.
+            conn.execute(
+                "UPDATE users SET apple_original_transaction_id = NULL WHERE id = ?",
+                (owner["id"],),
+            )
+            return
+        conn.execute(
+            """UPDATE users
+               SET apple_original_transaction_id = NULL, billing_provider = NULL,
+                   subscription_status = NULL, premium_until = NULL,
+                   cancel_at_period_end = 0
+               WHERE id = ?""",
+            (owner["id"],),
+        )
+        conn.execute(
+            """UPDATE users
+               SET apple_original_transaction_id = ?, billing_provider = 'apple',
+                   subscription_status = ?, premium_until = ?,
+                   cancel_at_period_end = ?
+               WHERE id = ?""",
+            (
+                original_id,
+                owner["subscription_status"],
+                owner["premium_until"],
+                owner["cancel_at_period_end"],
+                to_user_id,
+            ),
+        )
+
+
 # ── derived state ────────────────────────────────────────────────────────
 
 
