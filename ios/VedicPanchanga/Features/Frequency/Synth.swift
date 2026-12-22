@@ -86,7 +86,8 @@ final class Synth {
         if !attached {
             let core = core
             let format = AVAudioFormat(standardFormatWithSampleRate: 44100, channels: 2)!
-            let node = AVAudioSourceNode(format: format) { _, _, frameCount, audioBufferList in
+            // Runs on the audio thread: `@Sendable` keeps it off the main actor.
+            let node = AVAudioSourceNode(format: format) { @Sendable _, _, frameCount, audioBufferList in
                 core.render(frames: Int(frameCount), sampleRate: 44100,
                             buffers: UnsafeMutableAudioBufferListPointer(audioBufferList))
                 return noErr

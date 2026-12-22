@@ -4,7 +4,10 @@ import UIKit
 /// The website's colour tokens (frontend/src/index.css), light and dark.
 extension Color {
     private static func dyn(_ light: (Double, Double, Double), _ dark: (Double, Double, Double)) -> Color {
-        Color(uiColor: UIColor { traits in
+        // SwiftUI resolves colours on its background render thread during
+        // animations. `@Sendable` keeps the closure off the main actor (the
+        // project default), where Swift would trap on that call.
+        Color(uiColor: UIColor { @Sendable traits in
             let c = traits.userInterfaceStyle == .dark ? dark : light
             return UIColor(red: c.0 / 255, green: c.1 / 255, blue: c.2 / 255, alpha: 1)
         })

@@ -126,7 +126,7 @@ struct TagCloud: View {
 }
 
 /// Minimal left-to-right wrapping layout (follows the layout direction).
-struct FlowLayout: Layout {
+nonisolated struct FlowLayout: Layout {
     var spacing: CGFloat = 6
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {

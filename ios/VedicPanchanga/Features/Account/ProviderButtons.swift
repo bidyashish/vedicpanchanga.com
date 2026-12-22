@@ -12,6 +12,8 @@ struct ProviderButtons: View {
 
     @Binding var busy: Bool
     @Binding var errorKey: String?
+    /// Outside a list the Google button needs its own background to match Apple's.
+    var filled = false
 
     /// Whether any button would render for this server configuration.
     static func available(_ config: AuthConfig?) -> Bool {
@@ -39,7 +41,8 @@ struct ProviderButtons: View {
                 }
             } label: {
                 Label(i18n.t("app_google"), systemImage: "g.circle.fill")
-                    .fontWeight(.medium).frame(maxWidth: .infinity, minHeight: 32)
+                    .fontWeight(.medium).frame(maxWidth: .infinity, minHeight: filled ? 48 : 32)
+                    .background(filled ? Color(.secondarySystemGroupedBackground) : .clear, in: .rect(cornerRadius: 12))
             }
         }
     }

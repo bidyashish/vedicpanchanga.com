@@ -18,34 +18,37 @@ struct AuthSheet: View {
     @State private var busy = false
     @State private var errorKey: String?
     @State private var resetSent = false
+    @FocusState private var passwordFocused: Bool
 
     private var config: AuthConfig? { account.config }
 
     var body: some View {
         NavigationStack {
-            Form {
-                Section {
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text(i18n.t(reasonKey ?? "auth_modal_blurb")).font(.subheadline).foregroundStyle(.secondary)
+            ScrollView {
+                VStack(spacing: 20) {
+                    header
+                    if config?.emailPassword ?? false { emailForm }
+                    if let errorKey {
+                        Label(i18n.t(errorKey), systemImage: "exclamationmark.circle.fill")
+                            .font(.subheadline).foregroundStyle(Color.vpDanger)
+                            .frame(maxWidth: .infinity, alignment: .leading)
                     }
-                    .listRowBackground(Color.clear)
-                    .listRowInsets(EdgeInsets())
+                    if mode != .forgot && ProviderButtons.available(config) {
+                        if config?.emailPassword ?? false { orDivider }
+                        VStack(spacing: 12) { ProviderButtons(busy: $busy, errorKey: $errorKey, filled: true) }
+                    }
+                    if config?.emailPassword ?? false { modeSwitch }
+                    Text(termsNotice).font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
                 }
-                if mode != .forgot && ProviderButtons.available(config) {
-                    Section { ProviderButtons(busy: $busy, errorKey: $errorKey) }
-                }
-                if config?.emailPassword ?? false { emailForm }
-                if let errorKey {
-                    Section { Text(i18n.t(errorKey)).foregroundStyle(Color.vpDanger).font(.subheadline) }
-                }
-                Section {
-                    Text(termsNotice).font(.footnote).foregroundStyle(.secondary)
-                        .listRowBackground(Color.clear)
-                }
+                .frame(maxWidth: 440)
+                .padding(.horizontal, 24)
+                .padding(.bottom, 24)
+                .frame(maxWidth: .infinity)
             }
+            .scrollDismissesKeyboard(.interactively)
+            .pageBackground()
             .disabled(busy)
             .overlay { if busy { ProgressView(i18n.t("auth_working")).padding(20).background(.regularMaterial, in: .rect(cornerRadius: 16)) } }
-            .navigationTitle(i18n.t(mode == .signUp ? "auth_modal_title_signup" : mode == .forgot ? "auth_forgot_title" : "auth_modal_title_signin"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -62,39 +65,92 @@ struct AuthSheet: View {
         return (try? AttributedString(markdown: text)) ?? AttributedString(text)
     }
 
-    @ViewBuilder
+    private var title: String {
+        i18n.t(mode == .signUp ? "auth_modal_title_signup" : mode == .forgot ? "auth_forgot_title" : "auth_modal_title_signin")
+    }
+
+    private var header: some View {
+        VStack(spacing: 10) {
+            Image(systemName: mode == .forgot ? "key.fill" : "sun.horizon.fill")
+                .font(.system(size: 32)).foregroundStyle(Color.vpPrimary)
+                .frame(width: 72, height: 72)
+                .background(Color.vpPrimary.opacity(0.14), in: .circle)
+                .accessibilityHidden(true)
+            Text(title).font(.title2.bold()).accessibilityAddTraits(.isHeader)
+            Text(i18n.t(mode == .forgot ? (resetSent ? "auth_reset_sent" : "auth_forgot_hint") : reasonKey ?? "auth_modal_blurb"))
+                .font(.subheadline).foregroundStyle(.secondary)
+        }
+        .multilineTextAlignment(.center)
+        .frame(maxWidth: .infinity)
+    }
+
+    private var orDivider: some View {
+        HStack(spacing: 12) {
+            VStack { Divider() }
+            Text(i18n.t("auth_or")).font(.footnote).foregroundStyle(.secondary)
+            VStack { Divider() }
+        }
+    }
+
+    private func field(_ content: some View) -> some View {
+        content
+            .padding(.horizontal, 16)
+            .frame(minHeight: 50)
+            .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 14))
+            .overlay { RoundedRectangle(cornerRadius: 14).strokeBorder(Color(.separator).opacity(0.5)) }
+    }
+
     private var emailForm: some View {
-        Section {
-            TextField(i18n.t("auth_email"), text: $email)
+        VStack(spacing: 12) {
+            if mode == .signUp {
+                field(TextField(i18n.t("auth_name"), text: $name).textContentType(.name))
+            }
+            field(TextField(i18n.t("auth_email"), text: $email)
                 .textContentType(.emailAddress).keyboardType(.emailAddress)
-                .textInputAutocapitalization(.never).autocorrectionDisabled()
+                .textInputAutocapitalization(.never).autocorrectionDisabled())
             if mode != .forgot {
-                SecureField(i18n.t(mode == .signUp ? "auth_new_password" : "auth_password"), text: $password)
-                    .textContentType(mode == .signUp ? .newPassword : .password)
+                // Not `.newPassword`: the strong-password suggestion swallows typed characters.
+                field(SecureField(i18n.t(mode == .signUp ? "auth_new_password" : "auth_password"), text: $password)
+                    .textContentType(.password)
+                    .focused($passwordFocused))
             }
             if mode == .signUp {
-                TextField(i18n.t("auth_name"), text: $name).textContentType(.name)
+                Text(i18n.t("auth_password_hint")).font(.footnote).foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 4)
             }
-        } footer: {
-            if mode == .signUp { Text(i18n.t("auth_password_hint")) }
-            if mode == .forgot { Text(i18n.t(resetSent ? "auth_reset_sent" : "auth_forgot_hint")) }
-        }
-        Section {
+            if mode == .signIn && (config?.passwordReset ?? false) {
+                Button(i18n.t("auth_forgot")) { switchTo(.forgot) }
+                    .font(.subheadline)
+                    .frame(maxWidth: .infinity, alignment: .trailing)
+            }
             Button(action: submit) {
                 Text(i18n.t(mode == .signUp ? "auth_create_account" : mode == .forgot ? "auth_send_reset" : "auth_sign_in"))
-                    .fontWeight(.semibold).frame(maxWidth: .infinity)
+                    .fontWeight(.semibold).frame(maxWidth: .infinity, minHeight: 34)
             }
-            .disabled(email.isEmpty || (mode != .forgot && password.isEmpty))
+            .buttonStyle(.borderedProminent)
+            .buttonBorderShape(.roundedRectangle(radius: 14))
+            .disabled(!canSubmit)
+        }
+        // The keyboard covers the button, so return submits too.
+        .submitLabel(.go)
+        .onSubmit { if canSubmit { submit() } else if !email.isEmpty { passwordFocused = true } }
+    }
+
+    private var canSubmit: Bool { !email.isEmpty && (mode == .forgot || !password.isEmpty) }
+
+    /// The line that moves between signing in and signing up.
+    private var modeSwitch: some View {
+        Group {
             switch mode {
             case .signIn:
                 Button(i18n.t("auth_no_account") + " " + i18n.t("auth_sign_up")) { switchTo(.signUp) }
-                if config?.passwordReset ?? false { Button(i18n.t("auth_forgot")) { switchTo(.forgot) } }
             case .signUp:
                 Button(i18n.t("auth_have_account") + " " + i18n.t("auth_sign_in")) { switchTo(.signIn) }
             case .forgot:
                 Button(i18n.t("auth_back_to_sign_in")) { switchTo(.signIn) }
             }
         }
+        .font(.subheadline.weight(.medium))
     }
 
     private func switchTo(_ new: Mode) {

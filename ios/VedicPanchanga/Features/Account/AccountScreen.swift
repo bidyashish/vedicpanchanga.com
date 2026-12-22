@@ -65,7 +65,7 @@ struct AccountScreen: View {
     @ViewBuilder
     private func profile(_ user: AuthUser) -> some View {
         Section {
-            if let name = user.name, !name.isEmpty { LabeledContent(i18n.t("native_name").components(separatedBy: " (")[0], value: name) }
+            if let name = user.name, !name.isEmpty { LabeledContent(i18n.t("auth_name").components(separatedBy: "(")[0].trimmingCharacters(in: .whitespaces), value: name) }
             LabeledContent(i18n.t("auth_email"), value: user.email)
         } header: {
             Text(i18n.t("acct_signed_in_as"))
@@ -138,7 +138,7 @@ struct AccountScreen: View {
             if user.hasPassword {
                 SecureField(i18n.t("acct_current_password"), text: $currentPassword).textContentType(.password)
             }
-            SecureField(i18n.t("auth_new_password"), text: $newPassword).textContentType(.newPassword)
+            SecureField(i18n.t("auth_new_password"), text: $newPassword).textContentType(.password)
             Button(i18n.t(user.hasPassword ? "acct_change_password" : "auth_set_password")) {
                 Task {
                     busy = true
@@ -162,7 +162,7 @@ struct AccountScreen: View {
         } header: {
             Text(i18n.t("acct_security"))
         } footer: {
-            Text(i18n.t(user.hasPassword ? "auth_password_hint" : "acct_set_password_hint"))
+            Text(i18n.t(user.hasPassword || user.provider != "google" ? "auth_password_hint" : "acct_set_password_hint"))
         }
     }
 }

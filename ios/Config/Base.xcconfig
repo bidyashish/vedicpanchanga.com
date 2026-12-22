@@ -6,7 +6,7 @@
 
 PRODUCT_BUNDLE_IDENTIFIER = com.vedicpanchanga.app
 MARKETING_VERSION = 1.0.0
-CURRENT_PROJECT_VERSION = 1
+CURRENT_PROJECT_VERSION = 2
 
 // Sent as "X-API-Key" on every request. The production API answers 401
 // without it (backend/auth.py, API_KEYS). Empty is fine against a local
