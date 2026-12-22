@@ -11,7 +11,7 @@ export function PrivacyPage() {
     applySeo({
       title: "Privacy Policy · Vedic Panchanga",
       description:
-        "Privacy Policy for vedicpanchanga.com - how we handle calculations, optional accounts and saved charts, the session cookie, Stripe payments and Google AdSense advertising.",
+        "Privacy Policy for vedicpanchanga.com - how we handle calculations, optional accounts and saved charts, the session cookie, Stripe and App Store payments and Google AdSense advertising.",
       canonical: "https://vedicpanchanga.com/privacy",
     });
     window.scrollTo({ top: 0, behavior: "auto" });
@@ -23,7 +23,7 @@ export function PrivacyPage() {
         <h1 className="font-serif text-2xl sm:text-3xl text-ink font-semibold tracking-tight">
           Privacy Policy
         </h1>
-        <p className="text-mini text-ink-soft">Last updated: October 2026</p>
+        <p className="text-mini text-ink-soft">Last updated: December 2026</p>
         <nav className="pt-2 flex flex-wrap justify-center gap-x-3 gap-y-1 text-mini">
           <a href={localHref("/")} className="text-saffron hover:text-saffron-dark">
             Home
@@ -49,9 +49,9 @@ export function PrivacyPage() {
             <strong>vedicpanchanga.com</strong> ("we", "our", "the site") is a commercial,
             advertising-supported service that provides Vedic astrological calculations (panchang,
             kundali, muhurta). Every calculator works without an account. An optional free account
-            (Google or email) lets you save charts, and an optional paid Premium plan removes
-            advertising. This policy explains what information is processed when you use the site
-            and how it is handled.
+            (Apple, Google or email) lets you save charts, and an optional paid Premium plan removes
+            advertising. This policy explains what information is processed when you use the site or
+            the Vedic Panchanga app for iPhone and iPad, and how it is handled.
           </p>
           <p>
             By using the site you agree to this Privacy Policy and to the{" "}
@@ -71,7 +71,8 @@ export function PrivacyPage() {
           <p>
             We do not run analytics that profile individual visitors and do not sell, rent, or share
             personal data with data brokers. We never see or store your card number: payments are
-            handled entirely by Stripe (see below). We do not send marketing email.
+            handled entirely by Stripe on the website and by Apple in the app (see below). We do not
+            send marketing email.
           </p>
         </div>
       </Section>
@@ -92,14 +93,33 @@ export function PrivacyPage() {
         </div>
       </Section>
 
+      <Section title="The iPhone and iPad App">
+        <div className="space-y-3 text-meta text-ink leading-relaxed">
+          <p>
+            The app uses the same backend and the same accounts as the website. It shows no
+            advertising, contains no analytics or tracking code and does not track you across other
+            companies' apps or websites.
+          </p>
+          <p>
+            If you tap "use current location" and allow it, the app reads your location once and
+            sends the coordinates to our backend to compute the timings for that place. You can
+            search for a city instead. City search and place names in the app come from Apple Maps.
+            Until you pick a place, the app suggests one from the approximate location of your IP
+            address.
+          </p>
+        </div>
+      </Section>
+
       <Section title="Account Data (Optional)">
         <div className="space-y-3 text-meta text-ink leading-relaxed">
           <p>If you create an account, we store the following on our server:</p>
           <ul className="list-disc ps-5 space-y-1">
             <li>
               <strong>Profile:</strong> your email address, the display name and profile picture
-              provided by Google (if you sign in with Google), your Google account identifier, and
-              the dates you joined and last signed in.
+              provided by Google (if you sign in with Google) or the name you choose to share with
+              Apple (if you sign in with Apple), your Google or Apple account identifier, the token
+              we need to revoke Sign in with Apple when you delete your account, and the dates you
+              joined and last signed in.
             </li>
             <li>
               <strong>Password:</strong> if you sign up with email, only a salted scrypt hash of
@@ -112,8 +132,8 @@ export function PrivacyPage() {
             </li>
             <li>
               <strong>Billing references:</strong> if you subscribe, your Stripe customer and
-              subscription identifiers, subscription status and the date your current period ends.
-              No card data is stored on our systems.
+              subscription identifiers or your App Store transaction identifier, subscription status
+              and the date your current period ends. No card data is stored on our systems.
             </li>
             <li>
               <strong>Password reset tokens:</strong> a hashed, single-use token valid for one hour
@@ -127,9 +147,10 @@ export function PrivacyPage() {
           </p>
           <p>
             <strong>Deleting your account</strong> (Account page, "Delete account") removes your
-            profile, saved charts and billing references immediately and cancels any active
-            subscription. The deletion reaches the Cloudflare copy within 15 minutes; its 30-day
-            history then ages out.
+            profile, saved charts and billing references immediately and cancels a subscription
+            bought on the website. A subscription bought in the app is billed by Apple and only you
+            can cancel it, in your Apple Account settings. The deletion reaches the Cloudflare copy
+            within 15 minutes; its 30-day history then ages out.
           </p>
         </div>
       </Section>
@@ -175,6 +196,21 @@ export function PrivacyPage() {
               .
             </li>
             <li>
+              <strong>Apple</strong> - if you choose "Sign in with Apple", Apple shares your name
+              (if you allow it) and your email address or a private relay address with us. Apple
+              also processes subscriptions bought in the app, and sends us the subscription's status
+              and expiry date but no payment details. See{" "}
+              <a
+                href="https://www.apple.com/legal/privacy/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-saffron hover:text-saffron-dark underline"
+              >
+                Apple's privacy policy
+              </a>
+              .
+            </li>
+            <li>
               <strong>Resend</strong> - delivers our transactional email (password resets only).
               Resend processes the recipient address and message under{" "}
               <a
@@ -188,8 +224,8 @@ export function PrivacyPage() {
               .
             </li>
             <li>
-              <strong>Stripe</strong> - processes Premium payments. Card details are entered on
-              Stripe's hosted checkout page and never touch our servers. See{" "}
+              <strong>Stripe</strong> - processes Premium payments on the website. Card details are
+              entered on Stripe's hosted checkout page and never touch our servers. See{" "}
               <a
                 href="https://stripe.com/privacy"
                 target="_blank"

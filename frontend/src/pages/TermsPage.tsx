@@ -23,7 +23,7 @@ export function TermsPage() {
         <h1 className="font-serif text-2xl sm:text-3xl text-ink font-semibold tracking-tight">
           Terms of Use
         </h1>
-        <p className="text-mini text-ink-soft">Last updated: October 2026</p>
+        <p className="text-mini text-ink-soft">Last updated: December 2026</p>
         <nav className="pt-2 flex flex-wrap justify-center gap-x-3 gap-y-1 text-mini">
           <a href={localHref("/")} className="text-saffron hover:text-saffron-dark">
             Home
@@ -78,8 +78,8 @@ export function TermsPage() {
         <div className="space-y-3 text-meta text-ink leading-relaxed">
           <ul className="list-disc ps-5 space-y-1">
             <li>
-              You may sign up with Google or with an email address and password. You must be at
-              least 13 years old (16 in the EEA / UK) to create an account.
+              You may sign up with Apple, Google or with an email address and password. You must be
+              at least 13 years old (16 in the EEA / UK) to create an account.
             </li>
             <li>
               You are responsible for keeping your credentials confidential and for all activity
@@ -91,7 +91,8 @@ export function TermsPage() {
             </li>
             <li>
               You can delete your account at any time from the Account page. Deletion is immediate
-              and permanent and cancels any active subscription.
+              and permanent and cancels a subscription bought on the website. A subscription bought
+              in the iPhone or iPad app must be cancelled in your Apple Account settings.
             </li>
             <li>
               We may suspend or close accounts that breach these Terms, abuse the service or remain
@@ -121,19 +122,21 @@ export function TermsPage() {
           <ul className="list-disc ps-5 space-y-1">
             <li>
               <strong>Billing.</strong> Premium is a recurring subscription billed monthly or yearly
-              through Stripe. The price, currency and any applicable taxes are shown on the checkout
-              page before you confirm.
+              through Stripe on the website or through your Apple Account in the iPhone and iPad
+              app. The price, currency and any applicable taxes are shown before you confirm.
             </li>
             <li>
               <strong>Renewal and cancellation.</strong> Your plan renews automatically at the end
               of each period until you cancel. Cancel at any time from the Account page ("Manage
-              billing"); you keep Premium until the end of the period already paid for and are not
-              charged again.
+              billing") or, if you subscribed in the app, in your Apple Account settings at least 24
+              hours before the period ends; you keep Premium until the end of the period already
+              paid for and are not charged again.
             </li>
             <li>
               <strong>Refunds.</strong> Payments for a period that has started are non-refundable
               except where the law requires otherwise or where we have failed to provide the
-              service. If something went wrong, contact{" "}
+              service. Refunds for purchases made in the app are decided by Apple. If something went
+              wrong, contact{" "}
               <a
                 href={`mailto:${SUPPORT_EMAIL}`}
                 className="text-saffron hover:text-saffron-dark underline"
